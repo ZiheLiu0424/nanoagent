@@ -505,6 +505,12 @@ def analyze(comparison_roots, task0_root, dataset_root, allow_partial=False, sup
                      "final/report/runtime-dependency-resolution.json"):
         if (ROOT / relative).exists():
             static_sources.append(file_record(ROOT / relative))
+    for folder, pattern in ((ROOT / "final/evidence/terminal-setup", "*preflight.json"),
+                            (ROOT / "final/evidence/terminal-sessions", "session-*.json")):
+        static_sources.extend(file_record(path) for path in sorted(folder.glob(pattern)))
+    for relative in ("final/packaging/REBUILD_ENVIRONMENT.md", "final/packaging/rebuild-dependencies.txt"):
+        if (ROOT / relative).exists():
+            static_sources.append(file_record(ROOT / relative))
     plan = read(dataset_root / "plan.json")
     cases = {c["case_id"]: c for name in ("evaluation.jsonl", "controls.jsonl")
              for c in [json.loads(line) for line in (dataset_root / name).read_text().splitlines() if line]}

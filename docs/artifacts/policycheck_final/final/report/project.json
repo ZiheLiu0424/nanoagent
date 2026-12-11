@@ -4,7 +4,7 @@
     "zl237"
   ],
   "individual_project": true,
-  "code_repository_url": "https://github.com/ZiheLiu0424/nanoagent/tree/codex/policycheck-verified-history",
+  "code_repository_url": "https://github.com/ZiheLiu0424/nanoagent/tree/codex/policycheck-final-evaluation/docs/artifacts/policycheck_final",
   "pull_request_url": "https://github.com/RUSH-LAB/nanoagent/pull/62",
   "canvas_status": "Not performed by this report generator.",
   "auxiliary_model_note": "A later supplementary google/gemini-2.5-flash-lite baseline exploration covered all five tasks. Its subsequent paired attempt stopped after 32 of 210 planned positions and is retained as an incomplete reliability/compatibility probe, not a completed second-model efficacy comparison. Provider empty responses, missing submissions and a local usage-rollback admission stop are disclosed separately; these do not isolate intrinsic model competence.",
@@ -26,10 +26,17 @@
   "runtime_preflight_notes": [
     "The early root .venv, RUSH VM, and later .runtime-final-direct complete-runtime preflights recorded NanoAgent 0.7.0 and source-manifest SHA-256 4c3c15a1057477c6f17ca3c7f30de12de0aa58914b7fa74889b2a1719a76e2fe. Each checked all five independent input verifiers and the isolated helper import path without model calls. The early local environment was preparation evidence, not the direct-provider experiment interpreter.",
     "Nine selected runtime files match upstream production commit 189454718dad10404b92147b52dc07b3e6a8e598 byte-for-byte, as retained in final/evidence/runtime-source-comparison.json. This selected-file check does not assert equality of every upstream file or all dependency versions.",
-    "The early root .venv preflight listed SlimConfig 0.19.0. The RUSH VM preflight listed 0.20.1. The actual direct-provider environment .runtime-final-direct puts the app dependency directory ahead of the fallback root environment: its preflight enumerated both distributions, while the retained post-run isolated import resolves app SlimConfig 0.20.1. This confirms the selected dependency boundary without claiming every transitive dependency or both execution environments are identical."
+    "The early root .venv preflight listed SlimConfig 0.19.0. The RUSH VM preflight listed 0.20.1. The actual direct-provider environment .runtime-final-direct puts the app dependency directory ahead of the fallback root environment: its preflight enumerated both distributions, while the retained post-run isolated import resolves app SlimConfig 0.20.1. This confirms the selected dependency boundary without claiming every transitive dependency or both execution environments are identical.",
+    "Later fresh-session restoration used a bounded reconstruction of observed dependency versions. The old duplicate distribution inventory lacks effective import paths and full package hashes, so new preflight success does not prove byte-identical transitive dependencies across all sessions; Section 5 describes this limitation."
   ],
   "pull_request_status": "Draft; evaluation update pending",
   "reproduction_url": null,
   "reproduction_status": "Complete reproduction bundle release not yet confirmed.",
-  "pull_request_scope": "Core harness example files; full datasets, experiment evidence, analysis and PDF tools are distributed separately."
+  "pull_request_scope": "Core harness example files; full datasets, experiment evidence, analysis and PDF tools are distributed separately.",
+  "code_checkin_note": "Complete evaluation source and mandatory offline audit fixtures are checked in on the fork evaluation branch. Upstream PR 62 remains the four-file core history example. Full primary raw evidence and the PDF are delivered in the separate release bundle.",
+  "session_recovery_notes": [
+    "After 80 primary request positions had completed, the batch in session 02 stopped normally at its call-headroom boundary. The retained CLI receipt reports 132 model calls and cost_usd 0.0168945. Its session status is interrupted because the idle session was manually cancelled after the batch stopped; this is not a recorded task-request failure. The CLI cost is a session measurement, not a cumulative key-accounting invoice, and is not added to account snapshots.",
+    "An official resume then reported that the old workspace could not be restored. The operator restored all 80 completed request records and existing history from the retained local backup into a fresh authenticated session, without rerunning completed requests. The full NanoAgent source digest, model identifier, settings, planned inputs and four frozen experiment sources were preserved.",
+    "The fresh VM required a bounded reconstruction of 43 dependency requirements from the old observed distribution inventory. For httpx, idna, pydantic and pydantic-core the old inventory listed duplicate versions but did not retain actual selected import paths or package-file hashes. Matching selected version labels cannot establish that every session used byte-identical dependencies. The reconstruction procedure is documented separately from executed preflight receipts in final/packaging/REBUILD_ENVIRONMENT.md."
+  ]
 }

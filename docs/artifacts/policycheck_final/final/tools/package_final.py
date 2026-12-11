@@ -43,10 +43,15 @@ EVIDENCE_FILES = {
     "direct-runtime-preflight.json", "events.jsonl", "failure-trace.json", "hit-verification.json",
     "input.json", "interruption.json", "model-calls.json", "platform-capabilities.json", "prompt.json",
     "protocol.json", "recovery.json", "reproduction-validation.json", "result.json", "runtime-preflight.json",
+    "rebuild-runtime-preflight.json", "rebuild-dependency-resolution.json", "rebuild-environment.json",
     "runtime-source-comparison.json", "runtime.log", "session.json", "source-freeze-v2.json", "source-freeze.json",
     "state.json", "summary.csv", "supplementary.json", "verification.json",
 }
-PR_FILES = {"MAPPING.md", "pr-body.md", "validation.json", "validation-tests.log", "validation-lint.log"}
+SESSION_EVIDENCE = re.compile(
+    r"session-\d+(?:-(?:final|runtime-preflight|consecutive-mcp-check|rebuild))?\.json"
+)
+PR_FILES = {"MAPPING.md", "pr-body.md", "validation.json", "validation-tests.log", "validation-lint.log",
+            "evaluation-validation.json", "publication.json"}
 BLOCKED_PARTS = {
     ".git", ".venv", ".tools", ".upstream", ".codex", ".aws", "private-setup", "dist", "node_modules",
     "__pycache__", ".pytest_cache", ".ruff_cache", ".mypy_cache", "history", "workspace",
@@ -125,8 +130,12 @@ def allowed(value, profile="full"):
                         or value == "final/evidence/comparison/model_1-v2/protocol.json")
         if profile != "full" and not code_fixture:
             return False
+        if len(parts) == 4 and re.fullmatch(r"harness-session-\d+", parts[2]):
+            # Official raw terminal/event streams are not our redacted task
+            # traces; generic key scanning alone is not a reason to publish them.
+            return path.name in {"result.json", "accounting.json"}
         return ((len(parts) == 3 or parts[2] in EVIDENCE_ROOTS)
-                and (path.name in EVIDENCE_FILES or re.fullmatch(r"session-\d+\.json", path.name) is not None
+                and (path.name in EVIDENCE_FILES or SESSION_EVIDENCE.fullmatch(path.name) is not None
                      or "_batch_launcher" in parts and re.fullmatch(r"\d{8}T\d{6}Z-[a-f0-9]+\.json", path.name)))
     if profile != "full":
         return False

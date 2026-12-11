@@ -115,6 +115,13 @@ runtime source copies, `.git`, `.tools`, `.upstream`, caches, per-run workspaces
 history caches, prior ZIPs, and `final/dist` itself. Only selected historical
 test proof is included; account/login screenshots and unrelated milestone
 artifacts are not recursively copied.
+Official harness `terminal.log` and `events.jsonl` are also excluded: unlike the
+measurement client's task traces, those streams do not necessarily pass through
+its redactor. Only the separately reviewed official `result.json` and
+`accounting.json`, along with the extracted non-sensitive session summaries, are
+eligible. The allowlist aims to cover required analysis sources, not every
+existing evidence file. The evaluation validation and eventual publication
+receipts under `final/pr/` are eligible only for the full release.
 
 The script was validated with synthetic fixture tests. Creating a release ZIP,
 running fresh-extraction tests, publishing a GitHub release, and uploading the

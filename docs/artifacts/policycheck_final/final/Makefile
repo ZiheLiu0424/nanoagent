@@ -37,7 +37,7 @@ help:
 	  'No target performs paid model calls or uploads a submission.'
 
 install:
-	"$(UV)" sync --frozen --project .
+	"$(UV)" sync --frozen --python 3.12 --project .
 
 test:
 	$(RUN) -m pytest final/tests final/report/test_analysis.py -q

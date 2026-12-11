@@ -18,6 +18,43 @@ ROOT = Path(__file__).resolve().parents[2]
 LABELS = {"pc-coverage-timeline": "Coverage timeline", "pc-claim-allocation": "Claim allocation",
           "pc-payment-ledger": "Payment ledger", "pc-evidence-audit": "Evidence audit",
           "pc-recheck-planner": "Recheck planner"}
+TASK_INTERPRETATIONS = {
+    "pc-coverage-timeline": (
+        "In this dataset, A' moves a claim across a policy-version boundary and has a different verified answer. "
+        "That date change requires selecting the applicable policy version and effective fields again; only an exact "
+        "repeat is eligible for reuse.",
+        "The independent verifier still rederives the date-sensitive coverage decision on a hit. Correct missing-coverage "
+        "or conflict findings can count as successful outputs. The cross-session t2 timing difference is additionally "
+        "examined by the four-trial sensitivity table, so the full latency reduction is not assigned solely to reuse."),
+    "pc-claim-allocation": (
+        "A' increases one allowed amount by one cent, and the dataset audit confirms that the required allocation changes. "
+        "The changed request must recompute cent rounding, deductible and coinsurance components, and applicable caps; "
+        "an apparently small numerical edit is not treated as the same input.",
+        "For verified hits, the skipped work is another agent execution around the allocation tool. The verifier still "
+        "checks the arithmetic and conservation of allowed cents. These sequence times include the original and "
+        "changed-cent computations, so they describe repeated-input orchestration rather than an arithmetic approximation."),
+    "pc-payment-ledger": (
+        "A' advances the inclusive as_of cutoff, changing the eligible event set and verified ledger result. The new cutoff "
+        "must therefore be recomputed; reusing the earlier balance would omit newly eligible events even when the other "
+        "claim and transaction fields are unchanged.",
+        "The measured sequence includes execution at both cutoffs and their exact repeats. Independent checking on a hit "
+        "still reconstructs included, excluded, duplicate and reversed event sets and verifies the balance. This result "
+        "concerns the supplied immutable transaction data; it does not establish safe reuse for an untracked live ledger."),
+    "pc-evidence-audit": (
+        "A' changes source text while retaining the old quote, and the verified evidence conclusion changes. A safe lookup "
+        "must include the source material as well as the quote: the unchanged quote alone cannot justify reusing the "
+        "earlier audit outcome.",
+        "These times include the new source-text audit and its repeat. A correctly reported mismatch or conflicting source "
+        "can be a successful task result when its reason and summary are verified. The efficiency claim therefore concerns "
+        "repeated production of the correct structured audit, not a higher rate of approving evidence."),
+    "pc-recheck-planner": (
+        "A' changes the affected field from payments to policy, producing a different DAG invalidation closure in every "
+        "paired fixture. The planner must recompute which nodes rerun and which are reusable instead of carrying the "
+        "previous field's closure into the changed request.",
+        "The full-sequence times include both changed-field plans. On a hit, the independent verifier still checks the "
+        "exact rerun/reuse sets and dependency precedence. Multiple valid topological execution orders are accepted, so "
+        "task success does not depend on matching one stored reference ordering."),
+}
 
 
 def number(value, digits=1):
@@ -267,6 +304,9 @@ def build(analysis_path, metadata_path, output):
       "RUSH terminal and local direct-provider results are not pooled, and no cross-environment latency comparison "
       "is used to attribute an improvement. Any additional environment is a separately labeled robustness check, "
       "not a replacement for an unavailable RUSH app model.")
+    p("Fixed conditions mean the same frozen task inputs, NanoAgent implementation, model identifier, model "
+      "settings and four experiment source files. They do not establish identical network/provider state "
+      "throughout the study or byte-identical transitive dependencies across every restored VM session.")
     p("For the direct-provider environment, a GET /key budget-admission check runs before every actual model "
       "dispatch in both arms. Its network cost is inside request wall time. A verified history hit dispatches "
       "no model and therefore performs no admission request. Saved wall time in that environment includes "
@@ -297,6 +337,14 @@ def build(analysis_path, metadata_path, output):
           "Its latency difference cannot be attributed entirely to result reuse. Section 8 retains the primary "
           "five-trial result and adds a four-trial sensitivity analysis excluding that pair; neither result "
           "erases the archived interruption.")
+    if metadata.get("session_recovery_notes"):
+        h("Later session boundary and bounded dependency reconstruction", 3)
+        for note in metadata["session_recovery_notes"]:
+            p(escape(note))
+        p("Later planned session changes occur at complete paired-sequence boundaries. Apart from the "
+          "explicitly identified coverage t2 pair, both arms of a pair remain in the same session. This limits "
+          "within-pair session confounding but cannot prove that conditions across all trials or tasks were "
+          "identical. The original five-trial inputs and ordering are retained.")
 
     h("6. Harness Modifications")
     p("The implementation adds a bounded VerifiedHistory module plus a comparison controller selecting baseline "
@@ -326,12 +374,20 @@ def build(analysis_path, metadata_path, output):
       "network delay, prompt caching and process startup can affect results even at temperature zero. Matching "
       "inputs/settings, alternating arm order and retaining all failures reduce avoidable confounding. The single "
       "fresh control per task/model/arm diagnoses cold overhead but has no repeated-trial uncertainty estimate.")
+    if metadata.get("session_recovery_notes"):
+        p("A later VM reconstruction introduces an additional dependency-provenance limitation: old metadata "
+          "enumerated multiple versions for some packages without retaining effective import paths. Selecting "
+          "versions from that enumeration and passing a new preflight does not retrospectively prove byte "
+          "equality of the old and restored dependency environments.")
     p("The fixture families rotate across the five trials, so their standard deviation combines input-size/structure "
       "variation with runtime variability; it is not an isolated estimate of stochastic variation for one identical "
       "input. Pairing ensures that each baseline/modified comparison uses the same fixture. Additional repeated "
       "identical-fixture trials would be needed for a stronger stability claim.")
 
     h("8. Experimental Results")
+    p("Each use case below reports its actual full-sequence measurements and the input change that tests invalidation. "
+      "Positive paired reductions denote lower use or latency; negative values denote regressions. The cold controls "
+      "and reported variability remain relevant to interpretation of any timing difference.")
     for model in analysis["models"]:
         h(model, 2)
         p("Execution environment: " + escape(analysis.get("environments", {}).get(model, "not_recorded")), "SmallFinal")
@@ -361,6 +417,7 @@ def build(analysis_path, metadata_path, output):
                 mean_sd(g["paired_percent_reduction"]["wall_s"], 1) + "%"] for g in groups], [88, 75, 75, 75, 108, 107])
         for g in groups:
             a, b = g["arms"]["baseline"], g["arms"]["modified"]
+            change_interpretation, timing_interpretation = TASK_INTERPRETATIONS[g["plugin"]]
             h(LABELS[g["plugin"]], 3)
             p(f"Across the five {escape(LABELS[g['plugin']].lower())} sequences, baseline token use was "
               f"{escape(mean_sd(a['metrics']['total_tokens'], 0))} per sequence, compared with "
@@ -368,14 +425,11 @@ def build(analysis_path, metadata_path, output):
               f"Mean paired token reduction was {number(g['paired_percent_reduction']['total_tokens']['mean'])}%. "
               f"Baseline and modified success were {a['successes']}/{a['requests']} and "
               f"{b['successes']}/{b['requests']}; the modified arm recorded {b['history_hits']} verified hits. "
-              "Correct domain findings such as missing coverage or conflicting evidence count as task success "
-              "when the full output passes its independent verifier.")
+              + escape(change_interpretation))
             p(f"Measured sequence latency was {escape(mean_sd(a['metrics']['wall_s'], 2))} seconds in the baseline "
               f"and {escape(mean_sd(b['metrics']['wall_s'], 2))} seconds with reuse. "
               f"The mean paired latency reduction was {number(g['paired_percent_reduction']['wall_s']['mean'])}%. "
-              "This comparison includes the cold and changed requests rather than measuring only the fast hits. "
-              "Any negative reduction denotes a regression; variation and the cold control must be considered "
-              "before attributing every timing difference to the history mechanism.")
+              + escape(timing_interpretation))
         controls = [g for g in analysis["groups"] if g["model"] == model and g["kind"] == "zero_repeat"]
         h("Fresh-request controls", 3)
         table(["Task", "Baseline tokens", "Reuse tokens", "Baseline seconds", "Reuse seconds"],

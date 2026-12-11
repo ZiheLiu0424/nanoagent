@@ -130,6 +130,32 @@ def test_original_plugin_package_metadata_is_included_in_frozen_source_tree():
         assert package.allowed(path, "full")
 
 
+def test_session_evidence_accepts_only_numbered_known_suffixes_in_full_profile():
+    names = (
+        "terminal-setup/session-03-runtime-preflight.json",
+        "terminal-setup/session-03-consecutive-mcp-check.json",
+        "terminal-setup/session-03-rebuild.json",
+        "terminal-sessions/session-02-final.json",
+        "terminal-sessions/session-04.json",
+        "terminal-sessions/session-04-final.json",
+    )
+    for name in names:
+        path = "final/evidence/" + name
+        assert package.allowed(path, "full")
+        assert not package.allowed(path, "code")
+    for name in ("session-03-secrets.json", "session-03-anything.json", "session-latest-final.json", "unrelated.json"):
+        assert not package.allowed("final/evidence/terminal-setup/" + name, "full")
+    for name in ("result.json", "accounting.json"):
+        path = "final/evidence/harness-session-04/" + name
+        assert package.allowed(path, "full")
+        assert not package.allowed(path, "code")
+    for name in ("private.json", "terminal.log", "events.jsonl"):
+        assert not package.allowed("final/evidence/harness-session-04/" + name, "full")
+    for name in ("evaluation-validation.json", "publication.json"):
+        assert package.allowed("final/pr/" + name, "full")
+        assert not package.allowed("final/pr/" + name, "code")
+
+
 def test_zip_roundtrip_crc_hash_and_empty_env(tmp_path):
     _, archive = archive_fixture(tmp_path)
     target = tmp_path / "extracted"
