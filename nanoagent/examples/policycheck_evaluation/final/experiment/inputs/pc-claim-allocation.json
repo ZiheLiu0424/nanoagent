@@ -1,0 +1,39 @@
+{
+  "claims": [
+    {
+      "claim_id": "health",
+      "category": "health",
+      "line_items": [
+        {
+          "line_id": "visit",
+          "billed_cents": 20000,
+          "allowed_cents": 18000
+        },
+        {
+          "line_id": "lab",
+          "billed_cents": 5000,
+          "allowed_cents": 2000
+        }
+      ],
+      "deductible_cents": 10000,
+      "deductible_used_cents": 6000,
+      "coinsurance_bps": 2000,
+      "limit_cents": 10000
+    },
+    {
+      "claim_id": "auto",
+      "category": "auto",
+      "line_items": [
+        {
+          "line_id": "repair",
+          "billed_cents": 25000,
+          "allowed_cents": 20000
+        }
+      ],
+      "deductible_cents": 5000,
+      "deductible_used_cents": 0,
+      "coinsurance_bps": 0,
+      "limit_cents": 50000
+    }
+  ]
+}

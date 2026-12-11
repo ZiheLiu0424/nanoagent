@@ -1,0 +1,21 @@
+{
+  "executed_at": "2026-12-11T18:32:43.756877+00:00",
+  "files_copied": 599,
+  "historical_run_fixtures": 19,
+  "interpreter": "/Users/ziheliu/Documents/ChatGPT/Policy Check/final/.venv/bin/python",
+  "path_constraint": "system directories only; uv must be discovered beside selected venv Python",
+  "probe_positions": 32,
+  "profile": "code",
+  "returncode": 2,
+  "schema": "policycheck.fresh-code-copy-test/v1",
+  "source_freeze_matches": {
+    "baseline.py": true,
+    "comparison.py": true,
+    "history.py": true,
+    "openrouter_gateway.py": true
+  },
+  "stderr": "make: *** [test] Error 1\n",
+  "stdout": "cd .. && \"/Users/ziheliu/Documents/ChatGPT/Policy Check/final/.venv/bin/python\" -m pytest final/tests final/report/test_analysis.py -q\n........................................................................ [ 37%]\n........................................................................ [ 74%]\n..............................................F..                        [100%]\n=================================== FAILURES ===================================\n_ test_current_plugin_tree_matches_recorded_protocol_and_proves_validator_sources _\n\n    def test_current_plugin_tree_matches_recorded_protocol_and_proves_validator_sources():\n        protocol = A.read(ROOT / \"final/evidence/comparison/model_1-v2/protocol.json\")\n>       sources = A.audit_static_sources(ROOT / \"final/datasets\", ROOT / \"plugins\", [protocol])\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nfinal/report/test_analysis.py:195: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ndataset_root = PosixPath('/private/var/folders/pl/t89cnpwj6lz4gl4_t_h506680000gn/T/policycheck-code-fresh-xd85s1wb/final/datasets')\nplugin_root = PosixPath('/private/var/folders/pl/t89cnpwj6lz4gl4_t_h506680000gn/T/policycheck-code-fresh-xd85s1wb/plugins')\nprotocols = [{'schema': 'policycheck.paired-protocol/v1', 'version': 'policycheck-final-history/0.1.0', 'model': 'deepseek/deepseek-v4-flash-0731', 'model_slot': 'model_1', ...}]\n\n    def audit_static_sources(dataset_root, plugin_root, protocols):\n        \"\"\"Reject drift before importing a plugin or using a public dataset argument.\"\"\"\n        manifest_path = dataset_root / \"manifest.json\"\n        manifest = read(manifest_path)\n        sources = [file_record(manifest_path)]\n        for name in (\"evaluation.jsonl\", \"controls.jsonl\", \"plan.json\"):\n            path = dataset_root / name\n            proof = file_record(path)\n            if {k: proof[k] for k in (\"sha256\", \"bytes\")} != manifest[\"files\"].get(name):\n                raise ValueError(\"public dataset bytes differ from frozen manifest: \" + name)\n            sources.append(proof)\n        for plugin in PLUGIN_LABELS:\n            source_hash, proof = current_plugin_source(plugin_root / plugin)\n            if not proof or any(protocol[\"sources\"].get(plugin) != source_hash for protocol in protocols):\n>               raise ValueError(\"current plugin/verifier source differs from frozen protocol: \" + plugin)\nE               ValueError: current plugin/verifier source differs from frozen protocol: pc-coverage-timeline\n\nfinal/tools/analyze_results.py:87: ValueError\n=========================== short test summary info ============================\nFAILED final/report/test_analysis.py::test_current_plugin_tree_matches_recorded_protocol_and_proves_validator_sources\n1 failed, 192 passed in 13.57s\n",
+  "task0_groups": 5,
+  "test_command": "make -C final test PYTHON=<root final/.venv/bin/python>"
+}

@@ -1,0 +1,904 @@
+{
+  "session": {
+    "id": "388490ad-e4f6-4761-ad7b-c31490998a3b",
+    "pluginId": "pc-coverage-timeline",
+    "title": "Run the \"resolve-coverage\" agent task exactly once with the JSON arguments below",
+    "createdAt": "2026-12-11T17:05:43.638Z",
+    "updatedAt": "2026-12-11T17:05:58.231Z",
+    "archivedAt": null,
+    "runs": 1,
+    "cost": 0,
+    "usage": {
+      "durationS": {
+        "sum": 11.812978625064716,
+        "count": 1
+      },
+      "modelS": {
+        "sum": 8.58994241594337,
+        "count": 1
+      },
+      "toolsS": {
+        "sum": 3.2223220000742003,
+        "count": 1
+      },
+      "inputTokens": {
+        "sum": 5697,
+        "count": 1
+      },
+      "outputTokens": {
+        "sum": 641,
+        "count": 1
+      },
+      "cost": {
+        "sum": 0,
+        "count": 1
+      }
+    },
+    "running": null,
+    "chat": [
+      {
+        "prompt": "Run the \"resolve-coverage\" agent task exactly once with the JSON arguments below. Use that exact task name; do not use any task ending in \"-local\". Keep the arguments unchanged. Report the task's actual verifier result.\n{\"policies\":[{\"policy_id\":\"P\",\"version_id\":\"v1\",\"category\":\"health\",\"effective_from\":\"2026-01-01\",\"effective_to\":\"2026-07-01\",\"terms\":{\"deductible_cents\":10000,\"coinsurance_bps\":2000,\"limit_cents\":100000}},{\"policy_id\":\"P\",\"version_id\":\"v2\",\"category\":\"health\",\"effective_from\":\"2026-07-01\",\"effective_to\":null,\"terms\":{\"deductible_cents\":20000,\"coinsurance_bps\":1500,\"limit_cents\":200000}}],\"endorsements\":[{\"endorsement_id\":\"e1\",\"policy_id\":\"P\",\"category\":\"health\",\"effective_from\":\"2026-06-01\",\"effective_to\":\"2026-08-01\",\"overrides\":[{\"field\":\"deductible_cents\",\"value\":5000}]},{\"endorsement_id\":\"e2\",\"policy_id\":\"P\",\"category\":\"health\",\"effective_from\":\"2026-07-01\",\"effective_to\":null,\"overrides\":[{\"field\":\"limit_cents\",\"value\":120000}]}],\"claims\":[{\"claim_id\":\"before\",\"policy_id\":\"P\",\"category\":\"health\",\"event_date\":\"2026-06-30\"},{\"claim_id\":\"boundary\",\"policy_id\":\"P\",\"category\":\"health\",\"event_date\":\"2026-07-01\"},{\"claim_id\":\"missing\",\"policy_id\":\"Q\",\"category\":\"health\",\"event_date\":\"2026-07-01\"}]}",
+        "answer": "I ran the `resolve-coverage` task once with the exact arguments provided. The verifier result was **valid (score 1.0)** — \"every coverage resolution matches the independent temporal audit.\"\n\nResolutions:\n- **before** (2026-06-30): selected v1 + endorsement e1 → deductible 5000, coinsurance 2000, limit 100000\n- **boundary** (2026-07-01): selected v2 + endorsements e1, e2 → deductible 5000, coinsurance 1500, limit 120000\n- **missing** (policy Q): status missing, no candidate versions",
+        "tools": [
+          {
+            "name": "resolve-coverage",
+            "arguments": {
+              "policies": [
+                {
+                  "policy_id": "P",
+                  "version_id": "v1",
+                  "category": "health",
+                  "effective_from": "2026-01-01",
+                  "effective_to": "2026-07-01",
+                  "terms": {
+                    "deductible_cents": 10000,
+                    "coinsurance_bps": 2000,
+                    "limit_cents": 100000
+                  }
+                },
+                {
+                  "policy_id": "P",
+                  "version_id": "v2",
+                  "category": "health",
+                  "effective_from": "2026-07-01",
+                  "effective_to": null,
+                  "terms": {
+                    "deductible_cents": 20000,
+                    "coinsurance_bps": 1500,
+                    "limit_cents": 200000
+                  }
+                }
+              ],
+              "endorsements": [
+                {
+                  "endorsement_id": "e1",
+                  "policy_id": "P",
+                  "category": "health",
+                  "effective_from": "2026-06-01",
+                  "effective_to": "2026-08-01",
+                  "overrides": [
+                    {
+                      "field": "deductible_cents",
+                      "value": 5000
+                    }
+                  ]
+                },
+                {
+                  "endorsement_id": "e2",
+                  "policy_id": "P",
+                  "category": "health",
+                  "effective_from": "2026-07-01",
+                  "effective_to": null,
+                  "overrides": [
+                    {
+                      "field": "limit_cents",
+                      "value": 120000
+                    }
+                  ]
+                }
+              ],
+              "claims": [
+                {
+                  "claim_id": "before",
+                  "policy_id": "P",
+                  "category": "health",
+                  "event_date": "2026-06-30"
+                },
+                {
+                  "claim_id": "boundary",
+                  "policy_id": "P",
+                  "category": "health",
+                  "event_date": "2026-07-01"
+                },
+                {
+                  "claim_id": "missing",
+                  "policy_id": "Q",
+                  "category": "health",
+                  "event_date": "2026-07-01"
+                }
+              ]
+            },
+            "output": "{\"output\": {\"resolutions\": [{\"claim_id\": \"before\", \"status\": \"selected\", \"candidate_version_ids\": [\"v1\"], \"version_id\": \"v1\", \"endorsement_ids\": [\"e1\"], \"conflicting_fields\": [], \"terms\": {\"deductible_cents\": 5000, \"coinsurance_bps\": 2000, \"limit_cents\": 100000}}, {\"claim_id\": \"boundary\", \"status\": \"selected\", \"candidate_version_ids\": [\"v2\"], \"version_id\": \"v2\", \"endorsement_ids\": [\"e1\", \"e2\"], \"conflicting_fields\": [], \"terms\": {\"deductible_cents\": 5000, \"coinsurance_bps\": 1500, \"limit_cents\": 120000}}, {\"claim_id\": \"missing\", \"status\": \"missing\", \"candidate_version_ids\": [], \"version_id\": null, \"endorsement_ids\": [], \"conflicting_fields\": [], \"terms\": null}]}, \"verdict\": {\"valid\": true, \"score\": 1.0, \"message\": \"every coverage resolution matches the independent temporal audit\", \"details\": {\"claims\": 3}}}",
+            "isError": false
+          }
+        ],
+        "activity": [
+          {
+            "kind": "thought",
+            "text": "The user wants me to run the \"resolve-coverage\" task exactly once with the given JSON arguments, and report the actual verifier result. Let me call the resolve-coverage tool with the exact arguments."
+          },
+          {
+            "kind": "task",
+            "name": "resolve-coverage",
+            "steps": [
+              {
+                "name": "resolve_coverage",
+                "isError": false
+              },
+              {
+                "name": "submit",
+                "isError": false
+              }
+            ],
+            "thinking": "Let me analyze this task. I need to call resolve_coverage with the task input, then submit its complete structured output.\n\nLet me call resolve_coverage with the provided input.The resolve_coverage tool returned the complete structured output. Now I need to submit it as the task result.",
+            "text": "The policy coverage timeline has been resolved and submitted. Summary of the results:\n\n- **before** (2026-06-30): Selected base version **v1** with endorsement **e1** (deductible override to $50.00). Terms: deductible $50.00, coinsurance 20%, limit $1,000.00.\n- **boundary** (2026-07-01): Selected base version **v2** with endorsements **e1** and **e2** (deductible $50.00, limit $1,200.00). Terms: deductible $50.00, coinsurance 15%, limit $1,200.00.\n- **missing** (policy Q): No matching policy version — status **missing** with no terms."
+          }
+        ],
+        "metrics": {
+          "model": "deepseek/deepseek-v4-flash-0731",
+          "cost": 0.00034895,
+          "usage": {
+            "prompt_tokens": 5697,
+            "completion_tokens": 641,
+            "total_tokens": 6338,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "reasoning_tokens": 43
+          },
+          "ttft_s": 1.6751656250562519,
+          "generation_s": 1.680717624956742,
+          "duration_s": 11.812978625064716,
+          "model_s": 8.58994241594337,
+          "tools_s": 3.2223220000742003
+        },
+        "error": null,
+        "version": "0.1.0",
+        "graph": {
+          "nodes": [
+            {
+              "id": "message",
+              "type": "user_message",
+              "kind": "value",
+              "label": "User message",
+              "value": "Run the \"resolve-coverage\" agent task exactly once with the JSON arguments below. Use that exact task name; do not use any task ending in \"-local\". Keep the arguments unchanged. Report the task's actual verifier result.\n{\"policies\":[{\"policy_id\":\"P\",\"version_id\":\"v1\",\"category\":\"health\",\"effective_from\":\"2026-01-01\",\"effective_to\":\"2026-07-01\",\"terms\":{\"deductible_cents\":10000,\"coinsurance_bps\":2000,\"limit_cents\":100000}},{\"policy_id\":\"P\",\"version_id\":\"v2\",\"category\":\"health\",\"effective_from\":\"2026-07-01\",\"effective_to\":null,\"terms\":{\"deductible_cents\":20000,\"coinsurance_bps\":1500,\"limit_cents\":200000}}],\"endorsements\":[{\"endorsement_id\":\"e1\",\"policy_id\":\"P\",\"category\":\"health\",\"effective_from\":\"2026-06-01\",\"effective_to\":\"2026-08-01\",\"overrides\":[{\"field\":\"deductible_cents\",\"value\":5000}]},{\"endorsement_id\":\"e2\",\"policy_id\":\"P\",\"category\":\"health\",\"effective_from\":\"2026-07-01\",\"effective_to\":null,\"overrides\":[{\"field\":\"limit_cents\",\"value\":120000}]}],\"claims\":[{\"claim_id\":\"before\",\"policy_id\":\"P\",\"category\":\"health\",\"event_date\":\"2026-06-30\"},{\"claim_id\":\"boundary\",\"policy_id\":\"P\",\"category\":\"health\",\"event_date\":\"2026-07-01\"},{\"claim_id\":\"missing\",\"policy_id\":\"Q\",\"category\":\"health\",\"event_date\":\"2026-07-01\"}]}"
+            },
+            {
+              "id": "system",
+              "type": "system_prompt",
+              "kind": "value",
+              "label": "System prompt",
+              "value": "You are an assistant embedded in a collaborative knowledge application.\nFollow the application's additional instructions and answer the user directly.\n\nYou operate the Policy Coverage Timeline plugin through its tasks: each of your tools is one task. Turn what the user asks into the input of the task that does it, and call that task; ask the user only for what you cannot work out. The page shows the user each task's result and whether it passed its check, so do not repeat the result: say in a sentence or two what you did. Files the tasks save stay in the user's workspace; refer to them by their paths there."
+            },
+            {
+              "id": "steps[0]",
+              "type": "agent_reply",
+              "kind": "call",
+              "label": "Model request",
+              "isError": false,
+              "running": false,
+              "modelCalls": [
+                {
+                  "kind": "agent",
+                  "duration_s": 3.064148125005886,
+                  "ttft_s": 1.6751482500694692,
+                  "generation_s": 1.3889998749364167,
+                  "output_tokens_per_second": 362.8510045928343,
+                  "usage": {
+                    "prompt_tokens": 2497,
+                    "completion_tokens": 504,
+                    "total_tokens": 3001,
+                    "cached_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "reasoning_tokens": 42
+                  },
+                  "cost": 0.00017525,
+                  "error": null
+                }
+              ]
+            },
+            {
+              "id": "steps[0].reasoning",
+              "type": "thinking",
+              "kind": "value",
+              "label": "Thinking",
+              "value": "The user wants me to run the \"resolve-coverage\" task exactly once with the given JSON arguments, and report the actual verifier result. Let me call the resolve-coverage tool with the exact arguments."
+            },
+            {
+              "id": "calls[0].arguments",
+              "type": "tool_call",
+              "kind": "value",
+              "label": "resolve-coverage call",
+              "value": {
+                "policies": [
+                  {
+                    "policy_id": "P",
+                    "version_id": "v1",
+                    "category": "health",
+                    "effective_from": "2026-01-01",
+                    "effective_to": "2026-07-01",
+                    "terms": {
+                      "deductible_cents": 10000,
+                      "coinsurance_bps": 2000,
+                      "limit_cents": 100000
+                    }
+                  },
+                  {
+                    "policy_id": "P",
+                    "version_id": "v2",
+                    "category": "health",
+                    "effective_from": "2026-07-01",
+                    "effective_to": null,
+                    "terms": {
+                      "deductible_cents": 20000,
+                      "coinsurance_bps": 1500,
+                      "limit_cents": 200000
+                    }
+                  }
+                ],
+                "endorsements": [
+                  {
+                    "endorsement_id": "e1",
+                    "policy_id": "P",
+                    "category": "health",
+                    "effective_from": "2026-06-01",
+                    "effective_to": "2026-08-01",
+                    "overrides": [
+                      {
+                        "field": "deductible_cents",
+                        "value": 5000
+                      }
+                    ]
+                  },
+                  {
+                    "endorsement_id": "e2",
+                    "policy_id": "P",
+                    "category": "health",
+                    "effective_from": "2026-07-01",
+                    "effective_to": null,
+                    "overrides": [
+                      {
+                        "field": "limit_cents",
+                        "value": 120000
+                      }
+                    ]
+                  }
+                ],
+                "claims": [
+                  {
+                    "claim_id": "before",
+                    "policy_id": "P",
+                    "category": "health",
+                    "event_date": "2026-06-30"
+                  },
+                  {
+                    "claim_id": "boundary",
+                    "policy_id": "P",
+                    "category": "health",
+                    "event_date": "2026-07-01"
+                  },
+                  {
+                    "claim_id": "missing",
+                    "policy_id": "Q",
+                    "category": "health",
+                    "event_date": "2026-07-01"
+                  }
+                ]
+              },
+              "incomplete": false
+            },
+            {
+              "id": "calls[0]",
+              "type": "task",
+              "kind": "call",
+              "label": "resolve-coverage",
+              "isError": false,
+              "running": false,
+              "duration_s": 7.584703834028915
+            },
+            {
+              "id": "calls[0]/input",
+              "type": "task_input",
+              "kind": "value",
+              "label": "Task input",
+              "value": {
+                "policies": [
+                  {
+                    "policy_id": "P",
+                    "version_id": "v1",
+                    "category": "health",
+                    "effective_from": "2026-01-01",
+                    "effective_to": "2026-07-01",
+                    "terms": {
+                      "deductible_cents": 10000,
+                      "coinsurance_bps": 2000,
+                      "limit_cents": 100000
+                    }
+                  },
+                  {
+                    "policy_id": "P",
+                    "version_id": "v2",
+                    "category": "health",
+                    "effective_from": "2026-07-01",
+                    "effective_to": null,
+                    "terms": {
+                      "deductible_cents": 20000,
+                      "coinsurance_bps": 1500,
+                      "limit_cents": 200000
+                    }
+                  }
+                ],
+                "endorsements": [
+                  {
+                    "endorsement_id": "e1",
+                    "policy_id": "P",
+                    "category": "health",
+                    "effective_from": "2026-06-01",
+                    "effective_to": "2026-08-01",
+                    "overrides": [
+                      {
+                        "field": "deductible_cents",
+                        "value": 5000
+                      }
+                    ]
+                  },
+                  {
+                    "endorsement_id": "e2",
+                    "policy_id": "P",
+                    "category": "health",
+                    "effective_from": "2026-07-01",
+                    "effective_to": null,
+                    "overrides": [
+                      {
+                        "field": "limit_cents",
+                        "value": 120000
+                      }
+                    ]
+                  }
+                ],
+                "claims": [
+                  {
+                    "claim_id": "before",
+                    "policy_id": "P",
+                    "category": "health",
+                    "event_date": "2026-06-30"
+                  },
+                  {
+                    "claim_id": "boundary",
+                    "policy_id": "P",
+                    "category": "health",
+                    "event_date": "2026-07-01"
+                  },
+                  {
+                    "claim_id": "missing",
+                    "policy_id": "Q",
+                    "category": "health",
+                    "event_date": "2026-07-01"
+                  }
+                ]
+              },
+              "parent": "calls[0]"
+            },
+            {
+              "id": "calls[0]/system",
+              "type": "system_prompt",
+              "kind": "value",
+              "label": "System prompt",
+              "value": "You work one task with the Policy Coverage Timeline plugin's tools. Every file a tool saves goes into your workspace; paths you pass to tools are relative to it.\n\nTask: Audit structured records and submit the complete verified policy coverage timeline result.\nCall resolve_coverage with the task input, then submit its complete structured output. Do not invent records or alter source values. Every result is checked independently by deterministic code.\n\nWhen the task is done, call submit with its result.",
+              "parent": "calls[0]"
+            },
+            {
+              "id": "calls[0]/steps[0]",
+              "type": "agent_reply",
+              "kind": "call",
+              "label": "Model request",
+              "isError": false,
+              "running": false,
+              "modelCalls": [
+                {
+                  "kind": "agent",
+                  "duration_s": 1.5727010839618742,
+                  "ttft_s": 0.5283130840398371,
+                  "generation_s": 1.0443879999220371,
+                  "output_tokens_per_second": 476.8342800158326,
+                  "usage": {
+                    "prompt_tokens": 2269,
+                    "completion_tokens": 498,
+                    "total_tokens": 2767,
+                    "cached_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "reasoning_tokens": 36
+                  },
+                  "cost": 0.00016325,
+                  "error": null
+                }
+              ],
+              "parent": "calls[0]"
+            },
+            {
+              "id": "calls[0]/steps[0].reasoning",
+              "type": "thinking",
+              "kind": "value",
+              "label": "Thinking",
+              "value": "Let me analyze this task. I need to call resolve_coverage with the task input, then submit its complete structured output.\n\nLet me call resolve_coverage with the provided input.",
+              "parent": "calls[0]"
+            },
+            {
+              "id": "calls[0]/calls[0].arguments",
+              "type": "tool_call",
+              "kind": "value",
+              "label": "resolve_coverage call",
+              "value": {
+                "policies": [
+                  {
+                    "policy_id": "P",
+                    "version_id": "v1",
+                    "category": "health",
+                    "effective_from": "2026-01-01",
+                    "effective_to": "2026-07-01",
+                    "terms": {
+                      "deductible_cents": 10000,
+                      "coinsurance_bps": 2000,
+                      "limit_cents": 100000
+                    }
+                  },
+                  {
+                    "policy_id": "P",
+                    "version_id": "v2",
+                    "category": "health",
+                    "effective_from": "2026-07-01",
+                    "effective_to": null,
+                    "terms": {
+                      "deductible_cents": 20000,
+                      "coinsurance_bps": 1500,
+                      "limit_cents": 200000
+                    }
+                  }
+                ],
+                "endorsements": [
+                  {
+                    "endorsement_id": "e1",
+                    "policy_id": "P",
+                    "category": "health",
+                    "effective_from": "2026-06-01",
+                    "effective_to": "2026-08-01",
+                    "overrides": [
+                      {
+                        "field": "deductible_cents",
+                        "value": 5000
+                      }
+                    ]
+                  },
+                  {
+                    "endorsement_id": "e2",
+                    "policy_id": "P",
+                    "category": "health",
+                    "effective_from": "2026-07-01",
+                    "effective_to": null,
+                    "overrides": [
+                      {
+                        "field": "limit_cents",
+                        "value": 120000
+                      }
+                    ]
+                  }
+                ],
+                "claims": [
+                  {
+                    "claim_id": "before",
+                    "policy_id": "P",
+                    "category": "health",
+                    "event_date": "2026-06-30"
+                  },
+                  {
+                    "claim_id": "boundary",
+                    "policy_id": "P",
+                    "category": "health",
+                    "event_date": "2026-07-01"
+                  },
+                  {
+                    "claim_id": "missing",
+                    "policy_id": "Q",
+                    "category": "health",
+                    "event_date": "2026-07-01"
+                  }
+                ]
+              },
+              "incomplete": false,
+              "parent": "calls[0]"
+            },
+            {
+              "id": "calls[0]/calls[0]",
+              "type": "tool",
+              "kind": "call",
+              "label": "resolve_coverage",
+              "isError": false,
+              "running": false,
+              "parent": "calls[0]",
+              "duration_s": 1.0533133749850094
+            },
+            {
+              "id": "calls[0]/calls[0].output",
+              "type": "tool_result",
+              "kind": "value",
+              "label": "resolve_coverage result",
+              "value": "{\"resolutions\": [{\"claim_id\": \"before\", \"status\": \"selected\", \"candidate_version_ids\": [\"v1\"], \"version_id\": \"v1\", \"endorsement_ids\": [\"e1\"], \"conflicting_fields\": [], \"terms\": {\"deductible_cents\": 5000, \"coinsurance_bps\": 2000, \"limit_cents\": 100000}}, {\"claim_id\": \"boundary\", \"status\": \"selected\", \"candidate_version_ids\": [\"v2\"], \"version_id\": \"v2\", \"endorsement_ids\": [\"e1\", \"e2\"], \"conflicting_fields\": [], \"terms\": {\"deductible_cents\": 5000, \"coinsurance_bps\": 1500, \"limit_cents\": 120000}}, {\"claim_id\": \"missing\", \"status\": \"missing\", \"candidate_version_ids\": [], \"version_id\": null, \"endorsement_ids\": [], \"conflicting_fields\": [], \"terms\": null}]}",
+              "parent": "calls[0]"
+            },
+            {
+              "id": "calls[0]/steps[1]",
+              "type": "agent_reply",
+              "kind": "call",
+              "label": "Model request",
+              "isError": false,
+              "running": false,
+              "modelCalls": [
+                {
+                  "kind": "agent",
+                  "duration_s": 1.2486329580424353,
+                  "ttft_s": 0.7442845000186935,
+                  "generation_s": 0.5043484580237418,
+                  "output_tokens_per_second": 547.2406936297355,
+                  "usage": {
+                    "prompt_tokens": 2999,
+                    "completion_tokens": 276,
+                    "total_tokens": 3275,
+                    "cached_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "reasoning_tokens": 22
+                  },
+                  "cost": 0.00017755,
+                  "error": null
+                }
+              ],
+              "parent": "calls[0]"
+            },
+            {
+              "id": "calls[0]/steps[1].reasoning",
+              "type": "thinking",
+              "kind": "value",
+              "label": "Thinking",
+              "value": "The resolve_coverage tool returned the complete structured output. Now I need to submit it as the task result.",
+              "parent": "calls[0]"
+            },
+            {
+              "id": "calls[0]/calls[1].arguments",
+              "type": "task_output",
+              "kind": "value",
+              "label": "Task output (submitted)",
+              "value": {
+                "resolutions": [
+                  {
+                    "claim_id": "before",
+                    "status": "selected",
+                    "candidate_version_ids": [
+                      "v1"
+                    ],
+                    "version_id": "v1",
+                    "endorsement_ids": [
+                      "e1"
+                    ],
+                    "conflicting_fields": [],
+                    "terms": {
+                      "deductible_cents": 5000,
+                      "coinsurance_bps": 2000,
+                      "limit_cents": 100000
+                    }
+                  },
+                  {
+                    "claim_id": "boundary",
+                    "status": "selected",
+                    "candidate_version_ids": [
+                      "v2"
+                    ],
+                    "version_id": "v2",
+                    "endorsement_ids": [
+                      "e1",
+                      "e2"
+                    ],
+                    "conflicting_fields": [],
+                    "terms": {
+                      "deductible_cents": 5000,
+                      "coinsurance_bps": 1500,
+                      "limit_cents": 120000
+                    }
+                  },
+                  {
+                    "claim_id": "missing",
+                    "status": "missing",
+                    "candidate_version_ids": [],
+                    "version_id": null,
+                    "endorsement_ids": [],
+                    "conflicting_fields": [],
+                    "terms": null
+                  }
+                ]
+              },
+              "incomplete": false,
+              "parent": "calls[0]"
+            },
+            {
+              "id": "calls[0]/calls[1]",
+              "type": "tool",
+              "kind": "call",
+              "label": "submit",
+              "isError": false,
+              "running": false,
+              "parent": "calls[0]",
+              "duration_s": 0.0012848329497501254
+            },
+            {
+              "id": "calls[0]/calls[1].output",
+              "type": "tool_result",
+              "kind": "value",
+              "label": "submit result",
+              "value": "Submitted.",
+              "parent": "calls[0]"
+            },
+            {
+              "id": "calls[0]/steps[2]",
+              "type": "agent_reply",
+              "kind": "call",
+              "label": "Model request",
+              "isError": false,
+              "running": false,
+              "modelCalls": [
+                {
+                  "kind": "agent",
+                  "duration_s": 1.541870457935147,
+                  "ttft_s": 0.7678877499420196,
+                  "generation_s": 0.7739827079931274,
+                  "output_tokens_per_second": 213.18305731639825,
+                  "usage": {
+                    "prompt_tokens": 3287,
+                    "completion_tokens": 165,
+                    "total_tokens": 3452,
+                    "cached_tokens": 2816,
+                    "cache_write_tokens": 0,
+                    "reasoning_tokens": 0
+                  },
+                  "cost": 0.00018085000000000003,
+                  "error": null
+                }
+              ],
+              "parent": "calls[0]"
+            },
+            {
+              "id": "calls[0]/steps[2].content",
+              "type": "agent_message",
+              "kind": "value",
+              "label": "Response",
+              "value": "The policy coverage timeline has been resolved and submitted. Summary of the results:\n\n- **before** (2026-06-30): Selected base version **v1** with endorsement **e1** (deductible override to $50.00). Terms: deductible $50.00, coinsurance 20%, limit $1,000.00.\n- **boundary** (2026-07-01): Selected base version **v2** with endorsements **e1** and **e2** (deductible $50.00, limit $1,200.00). Terms: deductible $50.00, coinsurance 15%, limit $1,200.00.\n- **missing** (policy Q): No matching policy version — status **missing** with no terms.",
+              "parent": "calls[0]"
+            },
+            {
+              "id": "calls[0]/verify",
+              "type": "verifier",
+              "kind": "call",
+              "label": "Output check",
+              "isError": false,
+              "parent": "calls[0]"
+            },
+            {
+              "id": "calls[0]/verdict",
+              "type": "verdict",
+              "kind": "value",
+              "label": "Verdict",
+              "value": {
+                "valid": true,
+                "score": 1,
+                "message": "every coverage resolution matches the independent temporal audit",
+                "details": {
+                  "claims": 3
+                }
+              },
+              "parent": "calls[0]"
+            },
+            {
+              "id": "calls[0].output",
+              "type": "tool_result",
+              "kind": "value",
+              "label": "resolve-coverage result",
+              "value": "{\"output\": {\"resolutions\": [{\"claim_id\": \"before\", \"status\": \"selected\", \"candidate_version_ids\": [\"v1\"], \"version_id\": \"v1\", \"endorsement_ids\": [\"e1\"], \"conflicting_fields\": [], \"terms\": {\"deductible_cents\": 5000, \"coinsurance_bps\": 2000, \"limit_cents\": 100000}}, {\"claim_id\": \"boundary\", \"status\": \"selected\", \"candidate_version_ids\": [\"v2\"], \"version_id\": \"v2\", \"endorsement_ids\": [\"e1\", \"e2\"], \"conflicting_fields\": [], \"terms\": {\"deductible_cents\": 5000, \"coinsurance_bps\": 1500, \"limit_cents\": 120000}}, {\"claim_id\": \"missing\", \"status\": \"missing\", \"candidate_version_ids\": [], \"version_id\": null, \"endorsement_ids\": [], \"conflicting_fields\": [], \"terms\": null}]}, \"verdict\": {\"valid\": true, \"score\": 1.0, \"message\": \"every coverage resolution matches the independent temporal audit\", \"details\": {\"claims\": 3}}}"
+            },
+            {
+              "id": "steps[1]",
+              "type": "agent_reply",
+              "kind": "call",
+              "label": "Model request",
+              "isError": false,
+              "running": false,
+              "modelCalls": [
+                {
+                  "kind": "agent",
+                  "duration_s": 1.1625897909980267,
+                  "ttft_s": 0.8708720409777015,
+                  "generation_s": 0.2917177500203252,
+                  "output_tokens_per_second": 469.63203298549587,
+                  "usage": {
+                    "prompt_tokens": 3200,
+                    "completion_tokens": 137,
+                    "total_tokens": 3337,
+                    "cached_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "reasoning_tokens": 1
+                  },
+                  "cost": 0.0001737,
+                  "error": null
+                }
+              ]
+            },
+            {
+              "id": "steps[1].content",
+              "type": "agent_message",
+              "kind": "value",
+              "label": "Response",
+              "value": "I ran the `resolve-coverage` task once with the exact arguments provided. The verifier result was **valid (score 1.0)** — \"every coverage resolution matches the independent temporal audit.\"\n\nResolutions:\n- **before** (2026-06-30): selected v1 + endorsement e1 → deductible 5000, coinsurance 2000, limit 100000\n- **boundary** (2026-07-01): selected v2 + endorsements e1, e2 → deductible 5000, coinsurance 1500, limit 120000\n- **missing** (policy Q): status missing, no candidate versions"
+            }
+          ],
+          "edges": [
+            {
+              "from": "system",
+              "to": "steps[0]",
+              "relation": "used"
+            },
+            {
+              "from": "message",
+              "to": "steps[0]",
+              "relation": "used"
+            },
+            {
+              "from": "steps[0]",
+              "to": "steps[0].reasoning",
+              "relation": "generated"
+            },
+            {
+              "from": "steps[0]",
+              "to": "calls[0].arguments",
+              "relation": "generated"
+            },
+            {
+              "from": "calls[0].arguments",
+              "to": "calls[0]",
+              "relation": "used"
+            },
+            {
+              "from": "calls[0]/system",
+              "to": "calls[0]/steps[0]",
+              "relation": "used"
+            },
+            {
+              "from": "calls[0]/input",
+              "to": "calls[0]/steps[0]",
+              "relation": "used"
+            },
+            {
+              "from": "calls[0]/steps[0]",
+              "to": "calls[0]/steps[0].reasoning",
+              "relation": "generated"
+            },
+            {
+              "from": "calls[0]/steps[0]",
+              "to": "calls[0]/calls[0].arguments",
+              "relation": "generated"
+            },
+            {
+              "from": "calls[0]/calls[0].arguments",
+              "to": "calls[0]/calls[0]",
+              "relation": "used"
+            },
+            {
+              "from": "calls[0]/calls[0]",
+              "to": "calls[0]/calls[0].output",
+              "relation": "generated"
+            },
+            {
+              "from": "calls[0]/steps[0]",
+              "to": "calls[0]/steps[1]",
+              "relation": "continued"
+            },
+            {
+              "from": "calls[0]/calls[0].output",
+              "to": "calls[0]/steps[1]",
+              "relation": "used"
+            },
+            {
+              "from": "calls[0]/steps[1]",
+              "to": "calls[0]/steps[1].reasoning",
+              "relation": "generated"
+            },
+            {
+              "from": "calls[0]/steps[1]",
+              "to": "calls[0]/calls[1].arguments",
+              "relation": "generated"
+            },
+            {
+              "from": "calls[0]/calls[1].arguments",
+              "to": "calls[0]/calls[1]",
+              "relation": "used"
+            },
+            {
+              "from": "calls[0]/calls[1]",
+              "to": "calls[0]/calls[1].output",
+              "relation": "generated"
+            },
+            {
+              "from": "calls[0]/steps[1]",
+              "to": "calls[0]/steps[2]",
+              "relation": "continued"
+            },
+            {
+              "from": "calls[0]/calls[1].output",
+              "to": "calls[0]/steps[2]",
+              "relation": "used"
+            },
+            {
+              "from": "calls[0]/steps[2]",
+              "to": "calls[0]/steps[2].content",
+              "relation": "generated"
+            },
+            {
+              "from": "calls[0]/input",
+              "to": "calls[0]/verify",
+              "relation": "used"
+            },
+            {
+              "from": "calls[0]/calls[1].arguments",
+              "to": "calls[0]/verify",
+              "relation": "used"
+            },
+            {
+              "from": "calls[0]/verify",
+              "to": "calls[0]/verdict",
+              "relation": "generated"
+            },
+            {
+              "from": "calls[0]",
+              "to": "calls[0].output",
+              "relation": "generated"
+            },
+            {
+              "from": "steps[0]",
+              "to": "steps[1]",
+              "relation": "continued"
+            },
+            {
+              "from": "calls[0].output",
+              "to": "steps[1]",
+              "relation": "used"
+            },
+            {
+              "from": "steps[1]",
+              "to": "steps[1].content",
+              "relation": "generated"
+            }
+          ]
+        }
+      }
+    ],
+    "calls": [
+      {
+        "at": "2026-12-11T17:05:59.091Z",
+        "kind": "app",
+        "task": null,
+        "model": "deepseek/deepseek-v4-flash-0731",
+        "cost": 0,
+        "estimated": false,
+        "inputTokens": 5697,
+        "outputTokens": 641,
+        "ttftS": 1.6751656250562519,
+        "generationS": 1.680717624956742,
+        "durationS": 11.812978625064716
+      }
+    ]
+  }
+}

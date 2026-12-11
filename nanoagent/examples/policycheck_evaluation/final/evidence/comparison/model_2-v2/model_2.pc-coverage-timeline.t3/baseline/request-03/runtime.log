@@ -1,0 +1,23 @@
+agent run failed
+Traceback (most recent call last):
+  File "/Users/ziheliu/Library/Application Support/lab.mochi.lab/app/2026-11-23T03-56-59-663Z-7ac1754/mochi-lab/nanoagent/site/nanoagent/core/agent.py", line 433, in run
+    reply = await self._model.query(transcript, self._tool_specs, **stream)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ziheliu/Documents/ChatGPT/Policy Check/final/experiment/baseline.py", line 351, in query
+    admission = await admission
+                ^^^^^^^^^^^^^^^
+  File "/Users/ziheliu/Documents/ChatGPT/Policy Check/final/experiment/openrouter_gateway.py", line 222, in before_call
+    return await asyncio.to_thread(self._before_call_sync, messages, tools)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ziheliu/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ziheliu/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ziheliu/Documents/ChatGPT/Policy Check/final/experiment/openrouter_gateway.py", line 202, in _before_call_sync
+    spent = self._validate_progress(snapshot)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ziheliu/Documents/ChatGPT/Policy Check/final/experiment/openrouter_gateway.py", line 194, in _validate_progress
+    raise BudgetExceeded("budget guard observed a usage rollback; inspect account before continuing")
+BudgetExceeded: budget guard observed a usage rollback; inspect account before continuing

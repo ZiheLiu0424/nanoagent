@@ -1,0 +1,342 @@
+{
+  "label": "exact-unicode-and-empty-value",
+  "task": "audit-evidence-local",
+  "runner": "tool",
+  "arguments": {
+    "documents": [
+      {
+        "document_id": "policy",
+        "pages": [
+          {
+            "page": 1,
+            "text": "owner=王明\nnote=\ncode=a=b\nowner=王明"
+          }
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "unicode",
+        "document_id": "policy",
+        "page": 1,
+        "key": "owner",
+        "value": "王明",
+        "quote": "owner=王明"
+      },
+      {
+        "fact_id": "empty",
+        "document_id": "policy",
+        "page": 1,
+        "key": "note",
+        "value": "",
+        "quote": "note="
+      },
+      {
+        "fact_id": "equals",
+        "document_id": "policy",
+        "page": 1,
+        "key": "code",
+        "value": "a=b",
+        "quote": "code=a=b"
+      }
+    ]
+  },
+  "expected": {
+    "findings": [
+      {
+        "fact_id": "unicode",
+        "status": "supported",
+        "observed_values": [
+          "王明"
+        ]
+      },
+      {
+        "fact_id": "empty",
+        "status": "supported",
+        "observed_values": [
+          ""
+        ]
+      },
+      {
+        "fact_id": "equals",
+        "status": "supported",
+        "observed_values": [
+          "a=b"
+        ]
+      }
+    ],
+    "supported_count": 3,
+    "rejected_count": 0
+  },
+  "output": {
+    "findings": [
+      {
+        "fact_id": "unicode",
+        "status": "supported",
+        "observed_values": [
+          "王明"
+        ]
+      },
+      {
+        "fact_id": "empty",
+        "status": "supported",
+        "observed_values": [
+          ""
+        ]
+      },
+      {
+        "fact_id": "equals",
+        "status": "supported",
+        "observed_values": [
+          "a=b"
+        ]
+      }
+    ],
+    "supported_count": 3,
+    "rejected_count": 0
+  },
+  "verdict": {
+    "valid": true,
+    "score": 1.0,
+    "message": "All source lines, field values, statuses, and counts verified",
+    "details": {}
+  },
+  "events": [
+    {
+      "event": "task.started",
+      "data": {
+        "task": "audit-evidence-local"
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "input",
+          "type": "task_input",
+          "kind": "value",
+          "label": "Task input",
+          "value": {
+            "documents": [
+              {
+                "document_id": "policy",
+                "pages": [
+                  {
+                    "page": 1,
+                    "text": "owner=王明\nnote=\ncode=a=b\nowner=王明"
+                  }
+                ]
+              }
+            ],
+            "facts": [
+              {
+                "fact_id": "unicode",
+                "document_id": "policy",
+                "page": 1,
+                "key": "owner",
+                "value": "王明",
+                "quote": "owner=王明"
+              },
+              {
+                "fact_id": "empty",
+                "document_id": "policy",
+                "page": 1,
+                "key": "note",
+                "value": "",
+                "quote": "note="
+              },
+              {
+                "fact_id": "equals",
+                "document_id": "policy",
+                "page": 1,
+                "key": "code",
+                "value": "a=b",
+                "quote": "code=a=b"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "calls[0]",
+          "type": "tool",
+          "kind": "call",
+          "label": "audit_evidence",
+          "isError": false
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "input",
+          "to": "calls[0]",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "output",
+          "type": "task_output",
+          "kind": "value",
+          "label": "Task output",
+          "value": {
+            "findings": [
+              {
+                "fact_id": "unicode",
+                "status": "supported",
+                "observed_values": [
+                  "王明"
+                ]
+              },
+              {
+                "fact_id": "empty",
+                "status": "supported",
+                "observed_values": [
+                  ""
+                ]
+              },
+              {
+                "fact_id": "equals",
+                "status": "supported",
+                "observed_values": [
+                  "a=b"
+                ]
+              }
+            ],
+            "supported_count": 3,
+            "rejected_count": 0
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "calls[0]",
+          "to": "output",
+          "relation": "generated"
+        }
+      }
+    },
+    {
+      "event": "task.result",
+      "data": {
+        "response": {
+          "findings": [
+            {
+              "fact_id": "unicode",
+              "status": "supported",
+              "observed_values": [
+                "王明"
+              ]
+            },
+            {
+              "fact_id": "empty",
+              "status": "supported",
+              "observed_values": [
+                ""
+              ]
+            },
+            {
+              "fact_id": "equals",
+              "status": "supported",
+              "observed_values": [
+                "a=b"
+              ]
+            }
+          ],
+          "supported_count": 3,
+          "rejected_count": 0
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "verify",
+          "type": "verifier",
+          "kind": "call",
+          "label": "Output check",
+          "isError": false
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "input",
+          "to": "verify",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "output",
+          "to": "verify",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "verdict",
+          "type": "verdict",
+          "kind": "value",
+          "label": "Verdict",
+          "value": {
+            "valid": true,
+            "score": 1.0,
+            "message": "All source lines, field values, statuses, and counts verified",
+            "details": {}
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "verify",
+          "to": "verdict",
+          "relation": "generated"
+        }
+      }
+    },
+    {
+      "event": "task.verdict",
+      "data": {
+        "valid": true,
+        "score": 1.0,
+        "message": "All source lines, field values, statuses, and counts verified",
+        "details": {}
+      }
+    }
+  ]
+}

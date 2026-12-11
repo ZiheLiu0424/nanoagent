@@ -1,0 +1,243 @@
+{
+  "plugin": "pc-coverage-timeline",
+  "task": "resolve-coverage",
+  "sessionId": "388490ad-e4f6-4761-ad7b-c31490998a3b",
+  "checkedAt": "2026-12-11T17:06:21.101Z",
+  "passed": true,
+  "checks": {
+    "sessionPlugin": true,
+    "finished": true,
+    "noRunError": true,
+    "publishedVersion": true,
+    "promptUnchanged": true,
+    "exactlyOneMainTask": true,
+    "onlyRequestedTask": true,
+    "noLocalTask": true,
+    "taskSucceeded": true,
+    "inputMatches": true,
+    "outputMatches": true,
+    "verifierValid": true,
+    "computeToolUsed": true,
+    "internalModelCalls": true
+  },
+  "verdict": {
+    "valid": true,
+    "score": 1,
+    "message": "every coverage resolution matches the independent temporal audit",
+    "details": {
+      "claims": 3
+    }
+  },
+  "output": {
+    "resolutions": [
+      {
+        "claim_id": "before",
+        "status": "selected",
+        "candidate_version_ids": [
+          "v1"
+        ],
+        "version_id": "v1",
+        "endorsement_ids": [
+          "e1"
+        ],
+        "conflicting_fields": [],
+        "terms": {
+          "deductible_cents": 5000,
+          "coinsurance_bps": 2000,
+          "limit_cents": 100000
+        }
+      },
+      {
+        "claim_id": "boundary",
+        "status": "selected",
+        "candidate_version_ids": [
+          "v2"
+        ],
+        "version_id": "v2",
+        "endorsement_ids": [
+          "e1",
+          "e2"
+        ],
+        "conflicting_fields": [],
+        "terms": {
+          "deductible_cents": 5000,
+          "coinsurance_bps": 1500,
+          "limit_cents": 120000
+        }
+      },
+      {
+        "claim_id": "missing",
+        "status": "missing",
+        "candidate_version_ids": [],
+        "version_id": null,
+        "endorsement_ids": [],
+        "conflicting_fields": [],
+        "terms": null
+      }
+    ]
+  },
+  "internalModelEvidence": {
+    "graphCalls": [
+      {
+        "nodeId": "calls[0]/steps[0]",
+        "kind": "agent",
+        "duration_s": 1.5727010839618742,
+        "ttft_s": 0.5283130840398371,
+        "generation_s": 1.0443879999220371,
+        "output_tokens_per_second": 476.8342800158326,
+        "usage": {
+          "prompt_tokens": 2269,
+          "completion_tokens": 498,
+          "total_tokens": 2767,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 36
+        },
+        "cost": 0.00016325,
+        "error": null
+      },
+      {
+        "nodeId": "calls[0]/steps[1]",
+        "kind": "agent",
+        "duration_s": 1.2486329580424353,
+        "ttft_s": 0.7442845000186935,
+        "generation_s": 0.5043484580237418,
+        "output_tokens_per_second": 547.2406936297355,
+        "usage": {
+          "prompt_tokens": 2999,
+          "completion_tokens": 276,
+          "total_tokens": 3275,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 22
+        },
+        "cost": 0.00017755,
+        "error": null
+      },
+      {
+        "nodeId": "calls[0]/steps[2]",
+        "kind": "agent",
+        "duration_s": 1.541870457935147,
+        "ttft_s": 0.7678877499420196,
+        "generation_s": 0.7739827079931274,
+        "output_tokens_per_second": 213.18305731639825,
+        "usage": {
+          "prompt_tokens": 3287,
+          "completion_tokens": 165,
+          "total_tokens": 3452,
+          "cached_tokens": 2816,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "cost": 0.00018085000000000003,
+        "error": null
+      }
+    ],
+    "streamCalls": [
+      {
+        "kind": "tool",
+        "duration_s": 1.5727010839618742,
+        "ttft_s": 0.5283130840398371,
+        "generation_s": 1.0443879999220371,
+        "output_tokens_per_second": 476.8342800158326,
+        "usage": {
+          "prompt_tokens": 2269,
+          "completion_tokens": 498,
+          "total_tokens": 2767,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 36
+        },
+        "cost": 0.00016325,
+        "failed": false
+      },
+      {
+        "kind": "tool",
+        "duration_s": 1.2486329580424353,
+        "ttft_s": 0.7442845000186935,
+        "generation_s": 0.5043484580237418,
+        "output_tokens_per_second": 547.2406936297355,
+        "usage": {
+          "prompt_tokens": 2999,
+          "completion_tokens": 276,
+          "total_tokens": 3275,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 22
+        },
+        "cost": 0.00017755,
+        "failed": false
+      },
+      {
+        "kind": "tool",
+        "duration_s": 1.541870457935147,
+        "ttft_s": 0.7678877499420196,
+        "generation_s": 0.7739827079931274,
+        "output_tokens_per_second": 213.18305731639825,
+        "usage": {
+          "prompt_tokens": 3287,
+          "completion_tokens": 165,
+          "total_tokens": 3452,
+          "cached_tokens": 2816,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "cost": 0.00018085000000000003,
+        "failed": false
+      }
+    ]
+  },
+  "model": "deepseek/deepseek-v4-flash-0731",
+  "providerCostUsd": 0.0008706,
+  "outerAgentCostUsd": 0.00034895,
+  "taskAgentCostUsd": 0.00052165,
+  "providerUsage": {
+    "prompt_tokens": 14252,
+    "completion_tokens": 1580,
+    "total_tokens": 15832,
+    "cached_tokens": 2816,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 101
+  },
+  "costAccounting": {
+    "source": "SSE agent/run.completed data.metrics.cost",
+    "completeCallCostUsd": 0.0008706,
+    "graphCallCostUsd": 0.0008706,
+    "totalMatchesCallSum": true,
+    "totalMatchesGraphSum": true,
+    "componentsMatchTotal": true
+  },
+  "metrics": {
+    "model": "deepseek/deepseek-v4-flash-0731",
+    "cost": 0.00034895,
+    "usage": {
+      "prompt_tokens": 5697,
+      "completion_tokens": 641,
+      "total_tokens": 6338,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 43
+    },
+    "ttft_s": 1.6751656250562519,
+    "generation_s": 1.680717624956742,
+    "duration_s": 11.812978625064716,
+    "model_s": 8.58994241594337,
+    "tools_s": 3.2223220000742003
+  },
+  "platformCalls": [
+    {
+      "at": "2026-12-11T17:05:59.091Z",
+      "kind": "app",
+      "task": null,
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "cost": 0,
+      "estimated": false,
+      "inputTokens": 5697,
+      "outputTokens": 641,
+      "ttftS": 1.6751656250562519,
+      "generationS": 1.680717624956742,
+      "durationS": 11.812978625064716
+    }
+  ],
+  "costNote": "providerCostUsd is the runtime-reported total of outer plus task model calls; do not add taskAgentCostUsd again. Persisted metrics.cost covers only the outer agent. Platform session/call costs may be zero for desktop runs. This is not an OpenRouter billing receipt or a hard spending cap."
+}

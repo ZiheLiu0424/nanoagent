@@ -1,0 +1,101 @@
+{
+  "schema": "policycheck.paired-protocol/v1",
+  "version": "policycheck-final-history/0.1.0",
+  "model": "google/gemini-2.5-flash-lite",
+  "model_slot": "model_2",
+  "execution_environment": "independent_openrouter_api",
+  "gateway_metadata": {
+    "provider": "OpenRouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "model_metadata": {
+      "id": "google/gemini-2.5-flash-lite",
+      "canonical_slug": "google/gemini-2.5-flash-lite",
+      "context_length": 1048576,
+      "pricing": {
+        "prompt": "0.0000001",
+        "completion": "0.0000004",
+        "image": "0.0000001",
+        "audio": "0.0000003",
+        "input_audio_cache": "0.00000003",
+        "web_search": "0.014",
+        "internal_reasoning": "0.0000004",
+        "input_cache_read": "0.00000001",
+        "input_cache_write": "0.0000000833333333333333"
+      },
+      "top_provider": {
+        "context_length": 1048576,
+        "max_completion_tokens": 65535,
+        "is_moderated": false
+      },
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ]
+    },
+    "run_budget_usd": "0.50",
+    "required_key_cap_usd": "0.50",
+    "provider_key_reset_allowed": false,
+    "platform_experiment": false
+  },
+  "settings": {
+    "temperature": 0,
+    "max_tokens": 16384,
+    "max_steps": 8,
+    "max_model_calls": 8,
+    "token_limit": 100000,
+    "request_timeout_s": 180,
+    "task_timeout_s": 120,
+    "wall_timeout_s": 600
+  },
+  "dataset_manifest_sha256": "c34bc7e7403fe977570a7d8224927656ab7daf3443e37a208551986ee90a2412",
+  "dataset_files": {
+    "evaluation.jsonl": {
+      "bytes": 63422,
+      "sha256": "9a50307815f6374284ca021fdf07da8a6619c7caf5008b1e926fb649921b3774"
+    },
+    "controls.jsonl": {
+      "bytes": 11783,
+      "sha256": "f52420198fe4b801af7110747a783a2812969132251c41fe031208b3f03dda84"
+    },
+    "plan.json": {
+      "bytes": 31480,
+      "sha256": "d674b56475870aff3bd3e301a704a7be1acb66df90b152972e956a40aa749fcc"
+    }
+  },
+  "plan_sha256": "a68cb8dbe91b61b140aff9a86e0de91bc39cbad99c5659f8522d832f1e0af5cc",
+  "original_harness": {
+    "version": "0.7.0",
+    "selected_source_hashes": {
+      "core/agent.py": "467e422d27b03b9e2d1c2fbb8c78b74c335b94bcc44531674c64068e44e86308",
+      "plugin/tasks.py": "27adee21888e553090ae004716b6be27684bc9b25704218779785b9603be55f6",
+      "plugin/runtime.py": "5248ce523ff856b1ba9f1178514400d0d88eab1f94cddf0b874f36b9b1efe96c",
+      "plugin/verifier.py": "2212b5a2f37b5805d4b93a8efd06561a3d0e6c7f1f14e0237536c8a1448eda3c",
+      "runtime/model.py": "08ad5986b19c76bfe4722e6926ba6ed574b22622a54df9e058fccef7d33372ba",
+      "runtime/config.py": "86fc57cba4a76d56bab24b5f5fa975691000714dc92ea7a685e49dd729fb9f57",
+      "inference/providers.py": "e2ec7d3299514c4fb0da354219d52d4599334b7f7737fb570e588ac546d79022",
+      "inference/backends/sglang.py": "d13e1aadbea591c58fe04f7dab0c578257da4e81d39170162b41ee42ad048da4",
+      "profiler/__init__.py": "fc43e642787a4858664bdc34eace6837d2d5c354a5753936dd49825509caa0a7"
+    },
+    "selected_source_sha256": "1aaf0e71527189e29f8fd4d3689da00d6503e3ca76bc9740bae8412d6755264f"
+  },
+  "controller_sha256": "dfa0b98167453cc48a429e62722ea6a90a8eea57cd24933e8ed7f24a2fd0a8ce",
+  "baseline_sha256": "0423dfddc4eafd607d56c6a364dc9421a53db0e9c2e4706310676c315387a90b",
+  "history_sha256": "77b83142f98305c75eb75018a16e031c09c0b697df4e6f68b53e8dfe623773c2",
+  "independent_gateway_sha256": "0f6be9708b2f42c1d9577999181ef06066b4d3af76456004517ddd4044d3050e",
+  "sources": {
+    "pc-coverage-timeline": "b96b1f177dcf4052c500c9b27df5e39e969e7495a3fd15e96a780c74b27bec86",
+    "pc-claim-allocation": "082ed55f806da05c07213a920f1f27796c541df0ea2ee7506c5e84f368bb6d07",
+    "pc-payment-ledger": "b185408045524d12566d227cd28229908bb32cf39bfbd2b4ff6a7e4b33dca444",
+    "pc-evidence-audit": "1b62b5a23e1fc815c8e8c92640d16efb0a853b6986ca90489c13d235de9cdc22",
+    "pc-recheck-planner": "30fa9fdd54ca8f257c07b0705d9424f0d0931394b2fcebbf8c9deef8fa570595"
+  }
+}

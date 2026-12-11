@@ -1,0 +1,25 @@
+{
+  "plugin_id": "pc-recheck-planner",
+  "pytest": {
+    "tests": 73,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "local_runs": 5,
+  "run_files": [
+    "run-0.json",
+    "run-1.json",
+    "run-2.json",
+    "run-3.json",
+    "run-4.json"
+  ],
+  "mutations": 53,
+  "mutations_rejected": 53,
+  "accepted_mutations": [],
+  "package_sha256": "3c55d78a9c7e4f29e83381a6ea0c58ba663330594a6d79ca7dd5c0425cdbff0d",
+  "package_bytes": 59875,
+  "manifest": "passed",
+  "package_inspection": "passed",
+  "reproducible_package": true
+}

@@ -1,0 +1,21 @@
+agent run failed
+Traceback (most recent call last):
+  File "/Users/ziheliu/Library/Application Support/lab.mochi.lab/app/2026-11-23T03-56-59-663Z-7ac1754/mochi-lab/nanoagent/site/nanoagent/core/agent.py", line 433, in run
+    reply = await self._model.query(transcript, self._tool_specs, **stream)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ziheliu/Documents/ChatGPT/Policy Check/final/experiment/baseline.py", line 365, in query
+    reply = await self.original.query(messages, tools, on_delta=on_delta)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ziheliu/Library/Application Support/lab.mochi.lab/app/2026-11-23T03-56-59-663Z-7ac1754/mochi-lab/nanoagent/site/nanoagent/runtime/model.py", line 82, in query
+    response = await self._backend.generate(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ziheliu/Library/Application Support/lab.mochi.lab/app/2026-11-23T03-56-59-663Z-7ac1754/mochi-lab/nanoagent/site/nanoagent/inference/backends/sglang.py", line 247, in generate
+    return await self._consume_stream(stream, on_delta)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ziheliu/Library/Application Support/lab.mochi.lab/app/2026-11-23T03-56-59-663Z-7ac1754/mochi-lab/nanoagent/site/nanoagent/inference/backends/sglang.py", line 322, in _consume_stream
+    async for chunk in stream:
+  File "/Users/ziheliu/Library/Application Support/lab.mochi.lab/app/2026-11-23T03-56-59-663Z-7ac1754/mochi-lab/nanoagent/.venv/lib/python3.12/site-packages/openai/_streaming.py", line 158, in __aiter__
+    async for item in self._iterator:
+  File "/Users/ziheliu/Library/Application Support/lab.mochi.lab/app/2026-11-23T03-56-59-663Z-7ac1754/mochi-lab/nanoagent/.venv/lib/python3.12/site-packages/openai/_streaming.py", line 205, in __stream__
+    raise APIError(
+openai.APIError: Provider returned an empty response

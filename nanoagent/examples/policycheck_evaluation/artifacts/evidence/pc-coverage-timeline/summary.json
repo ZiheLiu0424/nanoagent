@@ -1,0 +1,23 @@
+{
+  "plugin_id": "pc-coverage-timeline",
+  "pytest": {
+    "tests": 53,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "local_runs": 3,
+  "run_files": [
+    "run-0.json",
+    "run-1.json",
+    "run-2.json"
+  ],
+  "mutations": 62,
+  "mutations_rejected": 62,
+  "accepted_mutations": [],
+  "package_sha256": "cde8943a35935db4f2c9d1edcf4002dce472021f343096ade81475efad788db0",
+  "package_bytes": 61306,
+  "manifest": "passed",
+  "package_inspection": "passed",
+  "reproducible_package": true
+}

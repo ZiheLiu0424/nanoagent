@@ -1,0 +1,2429 @@
+{
+  "schema": "policycheck.code-delivery/v1",
+  "files": {
+    "artifacts/evidence/pc-claim-allocation/lock-check.log": {
+      "sha256": "d43767111ee118219236cae7191df8513da3dda26eab15f75ccd242c4531b2e7",
+      "bytes": 123
+    },
+    "artifacts/evidence/pc-claim-allocation/manifest.json": {
+      "sha256": "ce9511c98b154a5107ca354295229756238814b8f238f2ceb6677f1fd18255fb",
+      "bytes": 2790
+    },
+    "artifacts/evidence/pc-claim-allocation/mutations.json": {
+      "sha256": "aaf135296fa5e8b03d1f90d8031909b8a6e2f972ff3531db6cdaf2e3cf728e6c",
+      "bytes": 63427
+    },
+    "artifacts/evidence/pc-claim-allocation/pytest.log": {
+      "sha256": "77a9b69eeee4749433e9055887532c2898be077716cf4283a4d4d2d8f6fec810",
+      "bytes": 325
+    },
+    "artifacts/evidence/pc-claim-allocation/pytest.xml": {
+      "sha256": "7018d769ea17730e0e231a27f094fdb0e3737cc5157f8e09951156784afbfe91",
+      "bytes": 7126
+    },
+    "artifacts/evidence/pc-claim-allocation/ruff.log": {
+      "sha256": "96709e96de4c78b71ba9bfeac5a5e60fd71e5df5f1f7de424e6feaeca4434fc4",
+      "bytes": 139
+    },
+    "artifacts/evidence/pc-claim-allocation/run-0.json": {
+      "sha256": "76ca2212b3571627e7329006f1dce9209afa113d8487e6900f4167e6da77a8b2",
+      "bytes": 8820
+    },
+    "artifacts/evidence/pc-claim-allocation/run-1.json": {
+      "sha256": "2e09b9ca78e836b28680037bba80362ad14616f9ef2e779eb008543725047f40",
+      "bytes": 8332
+    },
+    "artifacts/evidence/pc-claim-allocation/run-2.json": {
+      "sha256": "eb67fa0afea5040ca99a2a7da23b155fbc9f110066032edee60cac3134c2aa2e",
+      "bytes": 5619
+    },
+    "artifacts/evidence/pc-claim-allocation/source-sha256.json": {
+      "sha256": "61d173430246006ca18aa7dfdb506df0ddc0e7ed9592d095914262f6163b0d60",
+      "bytes": 2419
+    },
+    "artifacts/evidence/pc-claim-allocation/summary.json": {
+      "sha256": "5398873dd238afcc4994a94923bec9b292ed0fa57ee82f4a1e64c1ca1165bab9",
+      "bytes": 503
+    },
+    "artifacts/evidence/pc-coverage-timeline/lock-check.log": {
+      "sha256": "789767bc9b1e48a1efb572a565d6836ff882c39f669fffd3014a0367c50ae464",
+      "bytes": 124
+    },
+    "artifacts/evidence/pc-coverage-timeline/manifest.json": {
+      "sha256": "3379ede98d6d057f3b33fc3b399113b33d6b8d77086b1cd39a643b73bf280add",
+      "bytes": 2795
+    },
+    "artifacts/evidence/pc-coverage-timeline/mutations.json": {
+      "sha256": "d56c4156012f37c51ffcea9cd1dec6aef8f843af1847c980553f1f2edf060adc",
+      "bytes": 64569
+    },
+    "artifacts/evidence/pc-coverage-timeline/pytest.log": {
+      "sha256": "0b900ec4ddb9d96dd50d5f7438600e32cbb6562165c24c0ffcb8629c0a45e71a",
+      "bytes": 326
+    },
+    "artifacts/evidence/pc-coverage-timeline/pytest.xml": {
+      "sha256": "b1bd6d908d382189ba0d1c833b218f55e3ccbbb17fb55df12ecf40c76a38e660",
+      "bytes": 6461
+    },
+    "artifacts/evidence/pc-coverage-timeline/ruff.log": {
+      "sha256": "96709e96de4c78b71ba9bfeac5a5e60fd71e5df5f1f7de424e6feaeca4434fc4",
+      "bytes": 139
+    },
+    "artifacts/evidence/pc-coverage-timeline/run-0.json": {
+      "sha256": "5c49b222575dc307d3c4fdd5f3abbf8c5febeba0816fcf0fed0b17a03eb21c49",
+      "bytes": 12208
+    },
+    "artifacts/evidence/pc-coverage-timeline/run-1.json": {
+      "sha256": "773f9dbadb7aa394f019d9b62ab068c363c26674d99b29cf6b05964f9d175863",
+      "bytes": 9241
+    },
+    "artifacts/evidence/pc-coverage-timeline/run-2.json": {
+      "sha256": "f306db7fb4e4ce6f42b4727c98e55989c61fe37524fcb9c805eb8960434f73a5",
+      "bytes": 8801
+    },
+    "artifacts/evidence/pc-coverage-timeline/source-sha256.json": {
+      "sha256": "5247087d698e1f44bb0a70c28e964e942179b1fecaec4c912b62e6e9fae30bf2",
+      "bytes": 2435
+    },
+    "artifacts/evidence/pc-coverage-timeline/summary.json": {
+      "sha256": "6d356e93e95a0a90faaa15f65b0629416375bd0d228a56616d3bd76880f504fe",
+      "bytes": 504
+    },
+    "artifacts/evidence/pc-evidence-audit/lock-check.log": {
+      "sha256": "d43767111ee118219236cae7191df8513da3dda26eab15f75ccd242c4531b2e7",
+      "bytes": 123
+    },
+    "artifacts/evidence/pc-evidence-audit/manifest.json": {
+      "sha256": "637d56e79cf74e632291bdd175c475340f677446c92f5f6363621de9235334ca",
+      "bytes": 2629
+    },
+    "artifacts/evidence/pc-evidence-audit/mutations.json": {
+      "sha256": "9d524f4453353c42f8b32f06c6ba8e34d946f7966b9f740941c13df2fb1d8265",
+      "bytes": 85130
+    },
+    "artifacts/evidence/pc-evidence-audit/pytest.log": {
+      "sha256": "77621dc510fcda0058346a6e89d90506038b1d225ab26e5ac78ffb5978bbd144",
+      "bytes": 323
+    },
+    "artifacts/evidence/pc-evidence-audit/pytest.xml": {
+      "sha256": "efd7339c5560333570787c3329a9822c67126966ebc80b0817bb714b2ac8b5ee",
+      "bytes": 6152
+    },
+    "artifacts/evidence/pc-evidence-audit/ruff.log": {
+      "sha256": "96709e96de4c78b71ba9bfeac5a5e60fd71e5df5f1f7de424e6feaeca4434fc4",
+      "bytes": 139
+    },
+    "artifacts/evidence/pc-evidence-audit/run-0.json": {
+      "sha256": "cd0520950b8961126f6f6f3109804a093e997c64c9fe7faad018b1914a7120e7",
+      "bytes": 12593
+    },
+    "artifacts/evidence/pc-evidence-audit/run-1.json": {
+      "sha256": "6404ca8bd0c79ebe3a73161081ed1b18b000921be98dcbab368666bb3a9e7801",
+      "bytes": 5356
+    },
+    "artifacts/evidence/pc-evidence-audit/run-2.json": {
+      "sha256": "5c6d2e9e9702e8c40afa898ce7acb79020b82047428eee8c0600a99e7ec2ece4",
+      "bytes": 7295
+    },
+    "artifacts/evidence/pc-evidence-audit/run-3.json": {
+      "sha256": "f99abd63239ec1039763ac74599fba2c969400094c50eb94ef405b7f85b31144",
+      "bytes": 3650
+    },
+    "artifacts/evidence/pc-evidence-audit/source-sha256.json": {
+      "sha256": "130f5bc4fa7f727fc99ee5873bbea3fd323ad375ee09e5a5f5c87f12e42d7ec1",
+      "bytes": 2139
+    },
+    "artifacts/evidence/pc-evidence-audit/summary.json": {
+      "sha256": "3ed64cd784065900829821b22b3092d88e69ae3c056781270db820f4af646ee8",
+      "bytes": 519
+    },
+    "artifacts/evidence/pc-payment-ledger/lock-check.log": {
+      "sha256": "d43767111ee118219236cae7191df8513da3dda26eab15f75ccd242c4531b2e7",
+      "bytes": 123
+    },
+    "artifacts/evidence/pc-payment-ledger/manifest.json": {
+      "sha256": "5228bd0e53c28aef1dae59072b6ae8d40806c5411376bd2a56c999473dc66383",
+      "bytes": 2623
+    },
+    "artifacts/evidence/pc-payment-ledger/mutations.json": {
+      "sha256": "cc08d85b26ffb6daa9ddabdb88fa3e84f4ed7de2a7620b8cdae1d2a50d916649",
+      "bytes": 43036
+    },
+    "artifacts/evidence/pc-payment-ledger/pytest.log": {
+      "sha256": "fcd90eb153535aed38cf63b68d1be9083767b5e08aa45a09eeea936211212b7f",
+      "bytes": 323
+    },
+    "artifacts/evidence/pc-payment-ledger/pytest.xml": {
+      "sha256": "84f71fc57e8ecf96893918c668e196de6c9cb46d9d6e32126b1ab7b7bcfbf672",
+      "bytes": 6374
+    },
+    "artifacts/evidence/pc-payment-ledger/ruff.log": {
+      "sha256": "96709e96de4c78b71ba9bfeac5a5e60fd71e5df5f1f7de424e6feaeca4434fc4",
+      "bytes": 139
+    },
+    "artifacts/evidence/pc-payment-ledger/run-0.json": {
+      "sha256": "01a06d659384eeafd79c1dd867f9efc9b2f785f5c7a4ca646b6dcfc9a5c7683b",
+      "bytes": 8431
+    },
+    "artifacts/evidence/pc-payment-ledger/run-1.json": {
+      "sha256": "f2e482a698d15f8faa2df77d5b3abc5088dc89d846381f246b9c9294b32b3f39",
+      "bytes": 5964
+    },
+    "artifacts/evidence/pc-payment-ledger/run-2.json": {
+      "sha256": "ee2d856a0dd6bd2bb0bca4f22df71294bb56c003352ce37045e26b04fa990c39",
+      "bytes": 6543
+    },
+    "artifacts/evidence/pc-payment-ledger/run-3.json": {
+      "sha256": "d21fb73d19ff144064cc7bcab8faca5cafb96da289cd8a25b4a51270d4d7333f",
+      "bytes": 3465
+    },
+    "artifacts/evidence/pc-payment-ledger/source-sha256.json": {
+      "sha256": "f80835460a0eeb65189aa841557fe756121e2f56cba044a321310b813f784361",
+      "bytes": 2139
+    },
+    "artifacts/evidence/pc-payment-ledger/summary.json": {
+      "sha256": "3e2548f1650297fd0546720fc508f40fa8faa0f4f53a6c2a60f9feabd1157a8e",
+      "bytes": 519
+    },
+    "artifacts/evidence/pc-recheck-planner/lock-check.log": {
+      "sha256": "d43767111ee118219236cae7191df8513da3dda26eab15f75ccd242c4531b2e7",
+      "bytes": 123
+    },
+    "artifacts/evidence/pc-recheck-planner/manifest.json": {
+      "sha256": "75a47420ff1f996a34c99f8aa54d22d4380e9bfd598955a619c66e5e6a92e3c3",
+      "bytes": 3546
+    },
+    "artifacts/evidence/pc-recheck-planner/mutations.json": {
+      "sha256": "1e0ef668850cd4cf32c15ebef489ac1cc8a78ad530d07ed191263f256d401936",
+      "bytes": 23645
+    },
+    "artifacts/evidence/pc-recheck-planner/pytest.log": {
+      "sha256": "17f9aeead40a877e9eac9ad9ce5e66dbfca6711efef86148b94035e1a12cedc3",
+      "bytes": 404
+    },
+    "artifacts/evidence/pc-recheck-planner/pytest.xml": {
+      "sha256": "813be11dd2fad81177a5bbb385faaa829a00357c0718b1fe5bc40f45bd767701",
+      "bytes": 9648
+    },
+    "artifacts/evidence/pc-recheck-planner/ruff.log": {
+      "sha256": "96709e96de4c78b71ba9bfeac5a5e60fd71e5df5f1f7de424e6feaeca4434fc4",
+      "bytes": 139
+    },
+    "artifacts/evidence/pc-recheck-planner/run-0.json": {
+      "sha256": "4b489c03d9a7e8e8a7bbb37966e9c540a626a7383058e375d2112dac82857224",
+      "bytes": 5629
+    },
+    "artifacts/evidence/pc-recheck-planner/run-1.json": {
+      "sha256": "bda681e25a241a142667c7ff41a053bb40cf25bc5033ddc6aad98cc15da0a419",
+      "bytes": 6037
+    },
+    "artifacts/evidence/pc-recheck-planner/run-2.json": {
+      "sha256": "2e5d0586abf37bc8ae019f11630b405856ecc68733262a90b4907cd1b51aa64a",
+      "bytes": 5284
+    },
+    "artifacts/evidence/pc-recheck-planner/run-3.json": {
+      "sha256": "0e812cb0d766bde24f91c53064fdb8f6b3d0ad8cee8fb7892f4ccb8090e9bbd2",
+      "bytes": 3916
+    },
+    "artifacts/evidence/pc-recheck-planner/run-4.json": {
+      "sha256": "b2d1790e4740525d0b421c3a4155ca7937fb5ba246b21b1a45c7b186dd7312dc",
+      "bytes": 4752
+    },
+    "artifacts/evidence/pc-recheck-planner/source-sha256.json": {
+      "sha256": "84535479f514539deff193c3b5bebacdd44676115047343dd9f27c025b4f8ee9",
+      "bytes": 2388
+    },
+    "artifacts/evidence/pc-recheck-planner/summary.json": {
+      "sha256": "c12c53d18c84d9796d5ba93179311f0593e799d6e367245d3325b3878d9f8af3",
+      "bytes": 538
+    },
+    "artifacts/evidence/summary.json": {
+      "sha256": "6419b33ec0e1d5626cde774551f1d4996d7e8e7d1ac0408ff5fea3498220037f",
+      "bytes": 3832
+    },
+    "final/Makefile": {
+      "sha256": "3689ecbd201a448f5beff4c6cda8c81f36c842f0407d009d24a83aa8cbeb6bad",
+      "bytes": 2646
+    },
+    "final/README.md": {
+      "sha256": "5f82e3860386eb3f3c6e76cab9c1e0f777a0eb80975d42ab0e007db37735e2ec",
+      "bytes": 4787
+    },
+    "final/REPRODUCING.md": {
+      "sha256": "4e857a7300f4c95819caf26d5a7fa870c6ad9e29051d952c6e5e31ff4fc34b6c",
+      "bytes": 11661
+    },
+    "final/datasets/README.md": {
+      "sha256": "9fb4dbdfa6692ce720460c7c040f50caa931733fa834ea2f48f62800c7c3d0bb",
+      "bytes": 5801
+    },
+    "final/datasets/controls.jsonl": {
+      "sha256": "f52420198fe4b801af7110747a783a2812969132251c41fe031208b3f03dda84",
+      "bytes": 11783
+    },
+    "final/datasets/development.jsonl": {
+      "sha256": "0864ca34f4a34a84f44136ac9345814989b5a277355516fa7a64206c5dec4339",
+      "bytes": 3469
+    },
+    "final/datasets/evaluation.jsonl": {
+      "sha256": "9a50307815f6374284ca021fdf07da8a6619c7caf5008b1e926fb649921b3774",
+      "bytes": 63422
+    },
+    "final/datasets/manifest.json": {
+      "sha256": "c34bc7e7403fe977570a7d8224927656ab7daf3443e37a208551986ee90a2412",
+      "bytes": 6102
+    },
+    "final/datasets/oracle/answers.jsonl": {
+      "sha256": "b7439e09806bdaf95ae807022d46546ab40730a5db60224277c7e840dbd9d910",
+      "bytes": 48088
+    },
+    "final/datasets/oracle/safety-controls.jsonl": {
+      "sha256": "c82d67f907a41e78ffcc330c470b55472b9dfa32bed30a227e585dcef6b7dfd7",
+      "bytes": 6371
+    },
+    "final/datasets/oracle/verification.json": {
+      "sha256": "9ac6230c9c4b2ea26b15d59db58525b38bccf191683014cb1536eb609cf13ee7",
+      "bytes": 16641
+    },
+    "final/datasets/plan.json": {
+      "sha256": "d674b56475870aff3bd3e301a704a7be1acb66df90b152972e956a40aa749fcc",
+      "bytes": 31480
+    },
+    "final/docs/dataset-audit.md": {
+      "sha256": "460d50c00fec85f5f99d2065b39a5722a154410d7c36e7c9eabb32608c4fb9a6",
+      "bytes": 14934
+    },
+    "final/docs/final-preflight-audit.md": {
+      "sha256": "083759a56dd31f2c5602c806f733d6c856d10100d93863b04e3ee1bdd8d76827",
+      "bytes": 8670
+    },
+    "final/docs/harness-audit.md": {
+      "sha256": "ca8fa9aa3328d1aba3cc0cca050c916324edf9cf526939c3b4831ec44fce077a",
+      "bytes": 17710
+    },
+    "final/docs/historical-task0.csv": {
+      "sha256": "3b3eeaf978aedaea9fa5448b76c9771c5f47d43796131acf028c7bdcef86f8b0",
+      "bytes": 3047
+    },
+    "final/docs/setup-attempts.json": {
+      "sha256": "6ce6ba07840a3c2d659f586b63db3fb541714790e71799dcacda310b79171ba8",
+      "bytes": 967
+    },
+    "final/evidence/comparison/model_1-v2/protocol.json": {
+      "sha256": "4ff400d691ca7aca6c914f7f9d5a153dd4bababec48b691997953c0d70e7c4a3",
+      "bytes": 3008
+    },
+    "final/evidence/comparison/model_2-v2/cost-ledger.json": {
+      "sha256": "0d11d8d5b0b2439ca14b1594fd87666c0a00cb77ebdd3650bd8144dea9b62857",
+      "bytes": 38122
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/agent.json": {
+      "sha256": "5f787b0e446d138312db9b53a1a36d0f5970b9eff25feffc3536f5d480859bf3",
+      "bytes": 12371
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/comparison.json": {
+      "sha256": "2315598ae24b9df7df1e75b964f5fa525914346bbd01492cd97dbd5670460f0c",
+      "bytes": 3694
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/events.jsonl": {
+      "sha256": "9bf46ce528948404683a4377327477395ba328a213c6afc90b682a66066a89f2",
+      "bytes": 46531
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/input.json": {
+      "sha256": "222e9dc57a5df04d886c5d3b6b44332b39ed2259f86e45de762cd4c0359afa68",
+      "bytes": 1119
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/model-calls.json": {
+      "sha256": "8c01bfe38460f460d690eae878a4863056ca014a30d42047e9fe8de572994d9d",
+      "bytes": 3404
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/prompt.json": {
+      "sha256": "4e1600d8fa852c9d153fc52d6cc4c018959cc4d2526e9985b55ddf96fccb4f1b",
+      "bytes": 1831
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/result.json": {
+      "sha256": "bff7235291a0d210da2d21881d6a4f77717465e517fa0d8490fcde1ae71c242c",
+      "bytes": 3416
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/state.json": {
+      "sha256": "9c4c0161ac2bda482408edfaaf0667bfd4397fc4d25ac8136ad2487af60e1fa4",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/agent.json": {
+      "sha256": "13be48536b87c9a097261b9ae7c776b1c0435718f40a23cef3caec99c2b93458",
+      "bytes": 12390
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/comparison.json": {
+      "sha256": "e709740facd7f55c389377991f61c91c7c352324271bc4333416e2f78711691e",
+      "bytes": 3708
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/events.jsonl": {
+      "sha256": "198a32197433b02f392e6e899c105d7f271b1cc48762e41b3a05076fe5b88754",
+      "bytes": 46548
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/input.json": {
+      "sha256": "222e9dc57a5df04d886c5d3b6b44332b39ed2259f86e45de762cd4c0359afa68",
+      "bytes": 1119
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/model-calls.json": {
+      "sha256": "f67d78275554ed758ccb37f1eee03ddceff0bc613f3dad7d183a87e080dc42da",
+      "bytes": 3410
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/prompt.json": {
+      "sha256": "4e1600d8fa852c9d153fc52d6cc4c018959cc4d2526e9985b55ddf96fccb4f1b",
+      "bytes": 1831
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/result.json": {
+      "sha256": "6d9229af316ab2b278e7b541862bc565bb564c04c4596a68c0be514dd8f290af",
+      "bytes": 3422
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/state.json": {
+      "sha256": "5707b60419dbc03ebd19a13064a784ca7f0bcc480d9c8380f0b577e7fde74ad6",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/agent.json": {
+      "sha256": "9172e52c7738ee7d1af380b9f7edc8a475fde70cbbff155767b3a2af85ea18da",
+      "bytes": 147575
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/comparison.json": {
+      "sha256": "f775bf0735fec06f194fa7c740d77dcce857dc0a46affa7f385e9ce2a9ecc70e",
+      "bytes": 3751
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/events.jsonl": {
+      "sha256": "68f3d8f125b71b93cea26f0515a285f48aa6a9f9c5cb1cd0311dc1c2995a9fda",
+      "bytes": 495600
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/failure-trace.json": {
+      "sha256": "c02c741d46426b586a8640394ab06ccdcdd4a8800e7914140c9fd88cc9689704",
+      "bytes": 1286
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/input.json": {
+      "sha256": "732631d52e3bd366a49794cdaeeb6a2eeb8ccaff4d275e1971f0a25f37981de3",
+      "bytes": 1119
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/model-calls.json": {
+      "sha256": "5b9fe192254b060a8df9f04e9515b125ac94ee351e80d9acf9ab4ded2a86a832",
+      "bytes": 70649
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/prompt.json": {
+      "sha256": "938bfe9a11cadc571f9e640885246dab956e9e17bded298787a590a07b4232b2",
+      "bytes": 1831
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/result.json": {
+      "sha256": "7c90140a64fb3d7b0ad58c6b3bcaf0a0e558e193fd624252886c971d4c0cd279",
+      "bytes": 3470
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/runtime.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/state.json": {
+      "sha256": "5a27c5e7547901f1d3be0b99387124b546453611bd4d215484bb88207a9ba2fe",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/agent.json": {
+      "sha256": "a6f0a7fea12fde35655232123d53c2bcd49c8d6b46ec590458b7a9c918599fee",
+      "bytes": 147590
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/comparison.json": {
+      "sha256": "08006463a26a44fb1ec5725120352bc02c4ba8a40db36e73ad980d6e02b14361",
+      "bytes": 3756
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/events.jsonl": {
+      "sha256": "2db7ecd486450947b515066a42d09258c8ecd2967f3ed874a56aca38c90b8a3b",
+      "bytes": 495666
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/failure-trace.json": {
+      "sha256": "c02c741d46426b586a8640394ab06ccdcdd4a8800e7914140c9fd88cc9689704",
+      "bytes": 1286
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/input.json": {
+      "sha256": "732631d52e3bd366a49794cdaeeb6a2eeb8ccaff4d275e1971f0a25f37981de3",
+      "bytes": 1119
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/model-calls.json": {
+      "sha256": "efa57349c5367650a9df644bd121efd865706c284d569b23f7dff0a94540c1e6",
+      "bytes": 70652
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/prompt.json": {
+      "sha256": "938bfe9a11cadc571f9e640885246dab956e9e17bded298787a590a07b4232b2",
+      "bytes": 1831
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/result.json": {
+      "sha256": "60fb287485ebf63d0fe582228e83b6652b109aa31cf615d21834a558479d8791",
+      "bytes": 3468
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/runtime.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/state.json": {
+      "sha256": "5ab2256f9ac2a850e751be303d20ff779b1bfef0724ad79040138991b5baec1f",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/agent.json": {
+      "sha256": "f01af116f7bf7b83293aa467a97ebe970d201ef74f45fcc849db597a292f162b",
+      "bytes": 12390
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/comparison.json": {
+      "sha256": "df40ceff2696286754757af1e785eeeae78947734e29434d581512418bdedefe",
+      "bytes": 3712
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/events.jsonl": {
+      "sha256": "1070e5ccf4a3ec1916d39fae45dd4384f8c7d1200bf68685ab6857ec4280d829",
+      "bytes": 46570
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/input.json": {
+      "sha256": "222e9dc57a5df04d886c5d3b6b44332b39ed2259f86e45de762cd4c0359afa68",
+      "bytes": 1119
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/model-calls.json": {
+      "sha256": "66f6ab1c8879f565da8fb24eaba074e080ea799371588da25c9d3440808a932f",
+      "bytes": 3409
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/prompt.json": {
+      "sha256": "4e1600d8fa852c9d153fc52d6cc4c018959cc4d2526e9985b55ddf96fccb4f1b",
+      "bytes": 1831
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/result.json": {
+      "sha256": "63974acd704a25382d055ab789a296b8c036d61bd28e02afd24d1d066b2a455d",
+      "bytes": 3434
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/state.json": {
+      "sha256": "996bbc6164b6e0abe0090a95788067bd1157e477dd56912e91440021b250df8e",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/agent.json": {
+      "sha256": "9e442b1e471f4bedd375f28dfed1009ce671fd2f3d7ac25914228f13bdcbcdae",
+      "bytes": 12389
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/comparison.json": {
+      "sha256": "a30a4bd4b3e2fe06b599026b21975ed8d4d09f9404f9b73d33dad7d4ca072ef0",
+      "bytes": 3720
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/events.jsonl": {
+      "sha256": "6cd8583875f35a8cce68314da71dc7e73046b4aa3a74b7cd4ddc5b4f2748bb51",
+      "bytes": 46568
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/input.json": {
+      "sha256": "222e9dc57a5df04d886c5d3b6b44332b39ed2259f86e45de762cd4c0359afa68",
+      "bytes": 1119
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/model-calls.json": {
+      "sha256": "f490de8fc0ac18cb117128dc5afbb89f98c3807a11220eaebc268b4e6e8d9434",
+      "bytes": 3410
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/prompt.json": {
+      "sha256": "4e1600d8fa852c9d153fc52d6cc4c018959cc4d2526e9985b55ddf96fccb4f1b",
+      "bytes": 1831
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/result.json": {
+      "sha256": "37a234f8de9dbff0e10765f9e0bfbe1b6bd092985641fd05a1873f7dcceb53bb",
+      "bytes": 3434
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/state.json": {
+      "sha256": "7fcd33e6cd81e17ac9fb4e2560377de598ef37e2e83a153ec4342653a6ea6efb",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/agent.json": {
+      "sha256": "1ce7aeac0c0f9ed0e7284af57dd214cb9aa725fef2555b8f398224bb8c3fb37a",
+      "bytes": 147589
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/comparison.json": {
+      "sha256": "e25fa258f33d737f8c73266186f194c6fdfd84d2ad90d8659b70511c1935d39b",
+      "bytes": 3766
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/events.jsonl": {
+      "sha256": "927cedf113716c6444b3c4702aedd3339a813f059396c11f81db0ccf999b229a",
+      "bytes": 495656
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/failure-trace.json": {
+      "sha256": "c02c741d46426b586a8640394ab06ccdcdd4a8800e7914140c9fd88cc9689704",
+      "bytes": 1286
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/input.json": {
+      "sha256": "732631d52e3bd366a49794cdaeeb6a2eeb8ccaff4d275e1971f0a25f37981de3",
+      "bytes": 1119
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/model-calls.json": {
+      "sha256": "b0b4aec8db9661147179e380e406b8e6a0c67fb4872b5ecc809e06e5709709e9",
+      "bytes": 70652
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/prompt.json": {
+      "sha256": "938bfe9a11cadc571f9e640885246dab956e9e17bded298787a590a07b4232b2",
+      "bytes": 1831
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/result.json": {
+      "sha256": "785581818b3b8d8ffe7dea8d3f1d86c6dc5ee34cbb40e8085246c0f7c0907bd2",
+      "bytes": 3485
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/runtime.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/state.json": {
+      "sha256": "6a6cface2b67c69816ab6c8c943655168626e5e0f8bd7999a18238b494f8b3cd",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/agent.json": {
+      "sha256": "e1782f80c6308786f4eba0da864b3c4c6f9892b9a853802e4ebcdac3f9769874",
+      "bytes": 147593
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/comparison.json": {
+      "sha256": "c8dd421412f77bde3645cb0b68736f40fdaa022b818251a91f1c10641f208cdb",
+      "bytes": 3773
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/events.jsonl": {
+      "sha256": "5df624ca29707bd15a3324e8957afb118a2634a3466411ee37c7af5a49c361e4",
+      "bytes": 495662
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/failure-trace.json": {
+      "sha256": "c02c741d46426b586a8640394ab06ccdcdd4a8800e7914140c9fd88cc9689704",
+      "bytes": 1286
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/input.json": {
+      "sha256": "732631d52e3bd366a49794cdaeeb6a2eeb8ccaff4d275e1971f0a25f37981de3",
+      "bytes": 1119
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/model-calls.json": {
+      "sha256": "9708113ce12b69e577e11812bbf87723dde0f0d352af9305fcdb0828471c9ff8",
+      "bytes": 70654
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/prompt.json": {
+      "sha256": "938bfe9a11cadc571f9e640885246dab956e9e17bded298787a590a07b4232b2",
+      "bytes": 1831
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/result.json": {
+      "sha256": "a4ea6be734629271a540767c1abf5c8a0763c2ec679b60acca87cd0935053bbc",
+      "bytes": 3485
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/runtime.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/state.json": {
+      "sha256": "ef26d1b837dba9529ee70302d8d9fff658bbc26a9b3a4a01809300bef3817b2c",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/agent.json": {
+      "sha256": "928946d232826d68cda8093be5667ef36213ffd5761bd3eb7fdd1a30b4a7c430",
+      "bytes": 19743
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/comparison.json": {
+      "sha256": "9e85362c15dc85d2c276bfc43816f2572998c13f70415cbd0a2582dee74eb85b",
+      "bytes": 3699
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/events.jsonl": {
+      "sha256": "8865e9e8d5f6a5071dca3aae04775f759ed44089556c26e1c5ec1c0b9495521f",
+      "bytes": 62829
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/input.json": {
+      "sha256": "a06a2925723f41fef6fbb8cefe52e7cd720fe85efecf04fe4b8803ac76f2b763",
+      "bytes": 2614
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/model-calls.json": {
+      "sha256": "c81f758013693db2bcfb0a947e8112c206fc4c39f624c3f2c518a471c8ee56ba",
+      "bytes": 5105
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/prompt.json": {
+      "sha256": "9662592db8e70c2d9595ba31622d3e3dd33764d84884485a702d86fafcf63dd9",
+      "bytes": 3527
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/result.json": {
+      "sha256": "6ba0186430f7f0d39b15452e1d9a8ca9499429987186e96e3fc70a2c72339157",
+      "bytes": 3420
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/state.json": {
+      "sha256": "dca799f4ccbbbe6795cf58ce940e356ac1da326aad7947572bb5db5a9bc92648",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/agent.json": {
+      "sha256": "66d49e9e99df6b822dc823944cccd157f54dd2e5f51d465eda132df48fce5ea2",
+      "bytes": 19749
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/comparison.json": {
+      "sha256": "fe829ca5978e5d362356cae7e03306fbd8ffaa4c5678b86cb7aa1f418cf42206",
+      "bytes": 3707
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/events.jsonl": {
+      "sha256": "89d6bdc8c048692db0d84453e510d3034470e0563505bf904c79b2af913e9385",
+      "bytes": 62827
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/input.json": {
+      "sha256": "a06a2925723f41fef6fbb8cefe52e7cd720fe85efecf04fe4b8803ac76f2b763",
+      "bytes": 2614
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/model-calls.json": {
+      "sha256": "a1df722c65f90a06be8d994290bda7c4c01cf61fc77279730b76517995454d1a",
+      "bytes": 5103
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/prompt.json": {
+      "sha256": "9662592db8e70c2d9595ba31622d3e3dd33764d84884485a702d86fafcf63dd9",
+      "bytes": 3527
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/result.json": {
+      "sha256": "71f7dd28fec66087925ddf15c13208c4d082b7b420d5b71b1f228b04647a6da4",
+      "bytes": 3420
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/state.json": {
+      "sha256": "2d5e9e9fca1538c1f18260ecd017eaad83d8e44109923e8b7d8e5a40148d71bd",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/agent.json": {
+      "sha256": "2668bceb2e89bb32933f6e4f3e3a63952d1f58abf69041530b51192f66d71972",
+      "bytes": 20879
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/comparison.json": {
+      "sha256": "066c5a5b8683da6c036d6f0936a06f606bc4178ba45d2ad4f08576df7d126cd0",
+      "bytes": 3751
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/events.jsonl": {
+      "sha256": "e89f3346f19552f9cea11df92d7c830933251fccbb3ead59072ebd5d57d4bef9",
+      "bytes": 66699
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/failure-trace.json": {
+      "sha256": "c02c741d46426b586a8640394ab06ccdcdd4a8800e7914140c9fd88cc9689704",
+      "bytes": 1286
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/input.json": {
+      "sha256": "90ee5cff83b51c084cc4d45207e0dabbfde9c0fee4af7e3eb566547a6a864d92",
+      "bytes": 2614
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/model-calls.json": {
+      "sha256": "2724178b9c97e3c3f1e4a2aa488b1b1a6149a4384cdaac986663cdaa34474eec",
+      "bytes": 5338
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/prompt.json": {
+      "sha256": "de1e17636ca355611df616b9b9525d27673842c490a3b9be92030694da6d8be6",
+      "bytes": 3527
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/result.json": {
+      "sha256": "0b9b6a56660354cff4a51461cc656b89a9f5614148b07cacba68a717f1a32bb2",
+      "bytes": 3469
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/runtime.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/state.json": {
+      "sha256": "2d514d7333fd295d08a6b3c6a20be78d0b1f6de16e62043f60ad6369a403063b",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/agent.json": {
+      "sha256": "765083dbd72c634e6b4caaa985eed5fa41d67f8c637adb1950f43de44844f972",
+      "bytes": 20880
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/comparison.json": {
+      "sha256": "4ecb85170aa89e671e5f5b3fc4e93472143e1918c16ad80be576c4fa666de5ef",
+      "bytes": 3760
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/events.jsonl": {
+      "sha256": "b404e37503720328f29772137d8c720c88584aef65aabf7acfeae83624cd71e7",
+      "bytes": 66702
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/failure-trace.json": {
+      "sha256": "c02c741d46426b586a8640394ab06ccdcdd4a8800e7914140c9fd88cc9689704",
+      "bytes": 1286
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/input.json": {
+      "sha256": "90ee5cff83b51c084cc4d45207e0dabbfde9c0fee4af7e3eb566547a6a864d92",
+      "bytes": 2614
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/model-calls.json": {
+      "sha256": "48c6aacf153bc55e3ef888899615ef44d6bffc7db2c491dc4118204f96f2077b",
+      "bytes": 5337
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/prompt.json": {
+      "sha256": "de1e17636ca355611df616b9b9525d27673842c490a3b9be92030694da6d8be6",
+      "bytes": 3527
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/result.json": {
+      "sha256": "33cdd567784e364d16fb0574e564f2ca42867ca3e633bdeb4b881aa1f92bcf54",
+      "bytes": 3471
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/runtime.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/state.json": {
+      "sha256": "dd21abb860e102ed6671a6970a10f2c50a4d6ce800c2b30a05203c162110d1d2",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/agent.json": {
+      "sha256": "b5376214241681f2d05bae96aae99d84b0462ea62504d93b2cd5cbf9c1eddc7c",
+      "bytes": 19736
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/comparison.json": {
+      "sha256": "4f63178de97cf0177e7d25936203b2031ff3e53271869cb188ea20dd358c8721",
+      "bytes": 3712
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/events.jsonl": {
+      "sha256": "89966ab7c3344e823d746b24f1d2f638369379e65d0e01b4616ff3d6ac973bbd",
+      "bytes": 62813
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/input.json": {
+      "sha256": "a06a2925723f41fef6fbb8cefe52e7cd720fe85efecf04fe4b8803ac76f2b763",
+      "bytes": 2614
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/model-calls.json": {
+      "sha256": "8ac7c4a190d2f15836d034601f9082a69f86b6142a08a4ac3ced085c16c8cb06",
+      "bytes": 5100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/prompt.json": {
+      "sha256": "9662592db8e70c2d9595ba31622d3e3dd33764d84884485a702d86fafcf63dd9",
+      "bytes": 3527
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/result.json": {
+      "sha256": "b01c4d0043e4485d1be895ef3e2a9a082a90af4fc2bbf1e2b84fcb2c949b1a2a",
+      "bytes": 3433
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/state.json": {
+      "sha256": "b9e65a407b2b1cc803cd64c13faa33f5224f749c02544d6a06ba58876e6c21a6",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/agent.json": {
+      "sha256": "4ce5ed6f86afbb37d1d67d316bc9a52981d80e26659773400c9c3c4821bd93e6",
+      "bytes": 19751
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/comparison.json": {
+      "sha256": "c55bd6a31d6d03ccfaf927469329ee4faeebe6c771121de3213fa62130e275ba",
+      "bytes": 3722
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/events.jsonl": {
+      "sha256": "9488c66f3c151a590f755cf613a603e969e9c703f3186fa2617cda67e5cce79b",
+      "bytes": 62825
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/input.json": {
+      "sha256": "a06a2925723f41fef6fbb8cefe52e7cd720fe85efecf04fe4b8803ac76f2b763",
+      "bytes": 2614
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/model-calls.json": {
+      "sha256": "ae5d517ba477620867e25acc6abbac3f9ed10a9db10b2fb1bce758ec802573ad",
+      "bytes": 5103
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/prompt.json": {
+      "sha256": "9662592db8e70c2d9595ba31622d3e3dd33764d84884485a702d86fafcf63dd9",
+      "bytes": 3527
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/result.json": {
+      "sha256": "823c0b94d53a64de85455c77e4a9d5aaaa079e0901a1dec81abd06786d478a33",
+      "bytes": 3435
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/state.json": {
+      "sha256": "7d86e08c6be25ab66464041de30331e718fdf55857338f30f28887313d32a121",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/agent.json": {
+      "sha256": "bb1a1cbf968c5c12510748a7ba0fcac1f401a66b217ef4caa98224933e9a136f",
+      "bytes": 20863
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/comparison.json": {
+      "sha256": "ffb1b6a8accdc9428d9fa86a6b26aa06f4495c777fd35e2c2e2f712365411e8e",
+      "bytes": 3764
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/events.jsonl": {
+      "sha256": "1e7a49eb3b2ba501c1609cffad57667b86f5c60a9f379ec756a0bea5a3cdaec4",
+      "bytes": 66685
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/failure-trace.json": {
+      "sha256": "c02c741d46426b586a8640394ab06ccdcdd4a8800e7914140c9fd88cc9689704",
+      "bytes": 1286
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/input.json": {
+      "sha256": "90ee5cff83b51c084cc4d45207e0dabbfde9c0fee4af7e3eb566547a6a864d92",
+      "bytes": 2614
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/model-calls.json": {
+      "sha256": "9dcf0ff3f6c49ecfaba13648121dbbeb3b90d1b514075edbf28aeb0a58b37394",
+      "bytes": 5330
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/prompt.json": {
+      "sha256": "de1e17636ca355611df616b9b9525d27673842c490a3b9be92030694da6d8be6",
+      "bytes": 3527
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/result.json": {
+      "sha256": "e32f0cf08602f85e3a5475db278249a762c31c485a09d08cfc48e7aa29c23515",
+      "bytes": 3482
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/runtime.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/state.json": {
+      "sha256": "112602d1a3b8254c0fa4565eb5341a85c8143b724d86f255a774bcd91ee2aadf",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/agent.json": {
+      "sha256": "a0429a539d914f6ff71da364341e04845c1a9cfd936acbba2c3dbc6e67f132d8",
+      "bytes": 20878
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/comparison.json": {
+      "sha256": "db98cfc059f983b5e150e5205c0a5a7034888c1531f852ba58f6914310f29127",
+      "bytes": 3774
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/events.jsonl": {
+      "sha256": "e171b73a5ba431ea74a70301227ff1dd3e02991ab49c2bb536164f37ad49592c",
+      "bytes": 66701
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/failure-trace.json": {
+      "sha256": "c02c741d46426b586a8640394ab06ccdcdd4a8800e7914140c9fd88cc9689704",
+      "bytes": 1286
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/input.json": {
+      "sha256": "90ee5cff83b51c084cc4d45207e0dabbfde9c0fee4af7e3eb566547a6a864d92",
+      "bytes": 2614
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/model-calls.json": {
+      "sha256": "117eaf5e04c6131270e79110d878a09add13144fe40007e7913df85ecae45c85",
+      "bytes": 5336
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/prompt.json": {
+      "sha256": "de1e17636ca355611df616b9b9525d27673842c490a3b9be92030694da6d8be6",
+      "bytes": 3527
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/result.json": {
+      "sha256": "d8eda6af77be87838f1fe677aea9f26ee4d5282a386a51b85a12408ff74f66ef",
+      "bytes": 3485
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/runtime.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/state.json": {
+      "sha256": "88dbf66c0c105708665847e02a95190863d274eb27e5c6de4294d5d53004a6d6",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/agent.json": {
+      "sha256": "8f77b32e59cb42ffbfbf1d5b1347cd7087c271c5f31b62061b81bdbc3f10d3c4",
+      "bytes": 23652
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/comparison.json": {
+      "sha256": "164958d9f424a72a101697e581e95142ca8fd2a3ea06a28d29f94731bacf3d92",
+      "bytes": 3737
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/events.jsonl": {
+      "sha256": "a2863138482c3a6a2cad5d227acb8e91c4058e1297cc3f7e33e2fdcb37cf362d",
+      "bytes": 56183
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/failure-trace.json": {
+      "sha256": "c02c741d46426b586a8640394ab06ccdcdd4a8800e7914140c9fd88cc9689704",
+      "bytes": 1286
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/input.json": {
+      "sha256": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+      "bytes": 4717
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/model-calls.json": {
+      "sha256": "76c30e87e6cf1195a35ba71190c29edfb3d9fd9d4bf4400100b378bb1ee1a08a",
+      "bytes": 4763
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/prompt.json": {
+      "sha256": "f24d9356addd49d17f2a023e73283fbf25146d705dfb5b85a429a2c02e0f159e",
+      "bytes": 5912
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/result.json": {
+      "sha256": "33543f213affd08f45d85b96db9023553c9adf1f894792f96bc2bb07f8b0b5d4",
+      "bytes": 3459
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/runtime.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/state.json": {
+      "sha256": "8812f762cd58348ebbbc70052f5d2fe58cb73352a512aa8706792e2ac1e449a4",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/agent.json": {
+      "sha256": "2932cabfd4a41afa4653fc6121d5d4770d2900f18a48b41fe500da08dbd58009",
+      "bytes": 23650
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/comparison.json": {
+      "sha256": "dcbe0a3a38b7a7887e64c35e2f79b2ec77430e43cf725a6b7f1480e6d2db2ca5",
+      "bytes": 3746
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/events.jsonl": {
+      "sha256": "38430a106b71ee3364abc37fa11a128d7bfddb7ab1cb6cc5e88f85eaa15d60e7",
+      "bytes": 56180
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/failure-trace.json": {
+      "sha256": "c02c741d46426b586a8640394ab06ccdcdd4a8800e7914140c9fd88cc9689704",
+      "bytes": 1286
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/input.json": {
+      "sha256": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+      "bytes": 4717
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/model-calls.json": {
+      "sha256": "9dcaa9c54d10976b880c06cecb5362d132edee64285ee393fbaf1cf78e0c9aeb",
+      "bytes": 4766
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/prompt.json": {
+      "sha256": "f24d9356addd49d17f2a023e73283fbf25146d705dfb5b85a429a2c02e0f159e",
+      "bytes": 5912
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/result.json": {
+      "sha256": "0669d15f16035d12953c88d034898185ba8d6237928570408b779de57a906328",
+      "bytes": 3460
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/runtime.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/state.json": {
+      "sha256": "a7e96e0d3b7df261527565e81532573781d72cc706c1bd6cdc0dee9c6fd86d1a",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/agent.json": {
+      "sha256": "0db490e1b511b18eda910759bede898d8394441432e2accef2d81e9319530eb4",
+      "bytes": 31405
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/comparison.json": {
+      "sha256": "de2eac0f9b9e3b216fb83b35365e51f36fccc77fc578d49d9646c804c67d1a2d",
+      "bytes": 3710
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/events.jsonl": {
+      "sha256": "863201a2340b394619a4d780b5aa6c2478967d0a098f7fe6961dd880b59883f7",
+      "bytes": 88266
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/input.json": {
+      "sha256": "a5fb0e9dea4473a92a325cd4e6975f07a38bc321fb9d1c4b235c723c53faa2e4",
+      "bytes": 4717
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/model-calls.json": {
+      "sha256": "0c823c9897e78c69dd35ab86ab25cc2490b40a57813a59b02c06f6bafa3d052d",
+      "bytes": 7806
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/prompt.json": {
+      "sha256": "c232ff9919245ff171a43d962bb2eba89a95ead9f55e892047fb9f8557982480",
+      "bytes": 5912
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/result.json": {
+      "sha256": "fcd9dda99501c7e756faf7afebbc8819ab191c843d9995c28add3606ed6fd466",
+      "bytes": 3429
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/state.json": {
+      "sha256": "2f61dfc549cd4c13599cd5ab70c203ba7eb8f60d88d4aa64a6da8b587fbbd7b5",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/agent.json": {
+      "sha256": "cdaaa5d21b97a3cb1e0346f2d71c27110984fb85b04a3545814fd6e98c5a316b",
+      "bytes": 31407
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/comparison.json": {
+      "sha256": "09dfdcabfb9a502e54b06df1f21a54cc9a515578c01008451fb549d214d9c487",
+      "bytes": 3717
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/events.jsonl": {
+      "sha256": "06ebcd23151e68816f4dbdb44ff3a28e0bafcec5c5ccbdbfc00778bd087f7993",
+      "bytes": 88271
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/input.json": {
+      "sha256": "a5fb0e9dea4473a92a325cd4e6975f07a38bc321fb9d1c4b235c723c53faa2e4",
+      "bytes": 4717
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/model-calls.json": {
+      "sha256": "bc87ff377942c6dd1903d3305b7f5b0262efd7583f09f898a1d798949a32149b",
+      "bytes": 7807
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/prompt.json": {
+      "sha256": "c232ff9919245ff171a43d962bb2eba89a95ead9f55e892047fb9f8557982480",
+      "bytes": 5912
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/result.json": {
+      "sha256": "af7f29042eaedafb7239dbd9c8fe1a0821f48c9ba1e3278caf9d1a500152d296",
+      "bytes": 3429
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/state.json": {
+      "sha256": "dd62895e1e56b0364c40778ba56147f5df23fce5da1bd93c526d16f2eadaef00",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/agent.json": {
+      "sha256": "7f2f929f36f385c9c8308d5fe9fddd0c0ee47467437670a6dd0ed638344ab67c",
+      "bytes": 23648
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/comparison.json": {
+      "sha256": "432ba4a5a1331872a907904e0ac34e5150ac733cb0c9c40838e1ebf85e45c778",
+      "bytes": 3751
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/events.jsonl": {
+      "sha256": "19b2b4e50deb75868df6604d6cf98df64ff58442fd60b1c2c2e421388c396f7b",
+      "bytes": 56189
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/failure-trace.json": {
+      "sha256": "c02c741d46426b586a8640394ab06ccdcdd4a8800e7914140c9fd88cc9689704",
+      "bytes": 1286
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/input.json": {
+      "sha256": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+      "bytes": 4717
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/model-calls.json": {
+      "sha256": "9cd272dbfc5caab8e157059f067b6e610377c0e178c1171af8d738202b1515b1",
+      "bytes": 4764
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/prompt.json": {
+      "sha256": "f24d9356addd49d17f2a023e73283fbf25146d705dfb5b85a429a2c02e0f159e",
+      "bytes": 5912
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/result.json": {
+      "sha256": "dad3f23812c05aa9adb33faabd6356778341a9bf43f96992072c897c582509b5",
+      "bytes": 3473
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/runtime.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/state.json": {
+      "sha256": "200b98aa0d04ff0323719a352ddc1efd2cdc87315736e83892c7e07d9ed6308d",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/agent.json": {
+      "sha256": "b754d7080599b0f04a27c8f7be6ac8f6e4320308944fddf63b93d6dad5cb4692",
+      "bytes": 23651
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/comparison.json": {
+      "sha256": "2ba1c2ad2949b6aa143637a3034e22cdd327af590bb4f32d1843d4664865e5c0",
+      "bytes": 3760
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/events.jsonl": {
+      "sha256": "624d4b881219f7717ade2b5fda028e181999172a0300d69ae9606c1173a11a04",
+      "bytes": 56188
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/failure-trace.json": {
+      "sha256": "c02c741d46426b586a8640394ab06ccdcdd4a8800e7914140c9fd88cc9689704",
+      "bytes": 1286
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/input.json": {
+      "sha256": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+      "bytes": 4717
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/model-calls.json": {
+      "sha256": "d8817f3c75762594b89944537c47d08fb5df027a94126cf4831c2843877ea0a2",
+      "bytes": 4766
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/prompt.json": {
+      "sha256": "f24d9356addd49d17f2a023e73283fbf25146d705dfb5b85a429a2c02e0f159e",
+      "bytes": 5912
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/result.json": {
+      "sha256": "99cbd8683ce37e1c5b9b27f4263975ff94b991fae2c2926b6f1f431ed20ab997",
+      "bytes": 3474
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/runtime.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/state.json": {
+      "sha256": "807c94ef3c2dc3a49c13e4670df60c2c6021cb13b0fc2c60223bfaa87768e386",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/agent.json": {
+      "sha256": "d2dc177c93ce77d696875a8f96fb6a64d52610c5da3cd5d8781d4fb5caf83b7e",
+      "bytes": 31408
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/comparison.json": {
+      "sha256": "5b479eb072944db9cc4158e71c5dceab0018b498e8fbe29c788475d8a30e245e",
+      "bytes": 3724
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/events.jsonl": {
+      "sha256": "14df2080054ea2343e56f396fa9b2f7ec31065b17ae62283988ca02841425cfc",
+      "bytes": 88265
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/input.json": {
+      "sha256": "a5fb0e9dea4473a92a325cd4e6975f07a38bc321fb9d1c4b235c723c53faa2e4",
+      "bytes": 4717
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/model-calls.json": {
+      "sha256": "21ac0a5e0751f4c0a70a9b761afca36d1ba5c23348575803c9c106c9f9651ce8",
+      "bytes": 7806
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/prompt.json": {
+      "sha256": "c232ff9919245ff171a43d962bb2eba89a95ead9f55e892047fb9f8557982480",
+      "bytes": 5912
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/result.json": {
+      "sha256": "dcce2bbe881c62a6711607192030eb10c46637db025ad21c8c93aef3d4361763",
+      "bytes": 3443
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/state.json": {
+      "sha256": "a89e58c5e1c5b1e7968864a6fa741d160e8ba5f4739e24a32b43759bd6e9feae",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/agent.json": {
+      "sha256": "efca018ffc5deba11aaa1b8be13ce101129352ddb10748c92205c5786fe26324",
+      "bytes": 31407
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/comparison.json": {
+      "sha256": "c7c2daa539724a531e6442976264f559657269ac04dcf44e09bc8fddede7de62",
+      "bytes": 3729
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/events.jsonl": {
+      "sha256": "1962353ead7310178cb253713b640b238a861b95f3d2dcf5e5412339d34c889b",
+      "bytes": 88267
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/input.json": {
+      "sha256": "a5fb0e9dea4473a92a325cd4e6975f07a38bc321fb9d1c4b235c723c53faa2e4",
+      "bytes": 4717
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/model-calls.json": {
+      "sha256": "ccf2088cd8ab686067c1ea3623453474f660ed5cf374eeb213e672a4bbb2ce38",
+      "bytes": 7809
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/prompt.json": {
+      "sha256": "c232ff9919245ff171a43d962bb2eba89a95ead9f55e892047fb9f8557982480",
+      "bytes": 5912
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/result.json": {
+      "sha256": "bccc116266bb5d9e93d27d6b83e98704f61861b5c3ee337cf201997ddf54741b",
+      "bytes": 3441
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/state.json": {
+      "sha256": "8545252cf892647d07237781c114bf3a84dd4b17477bee66ceb21f555ac7b99f",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/agent.json": {
+      "sha256": "cf978fb21799b3dc81752cc863910636c16564df778f6c1eac439b3e7411a4e7",
+      "bytes": 12389
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/comparison.json": {
+      "sha256": "a18664859d8bd708e3d31445ec862f08f5c1696789626401d5399626e4ac3543",
+      "bytes": 3699
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/events.jsonl": {
+      "sha256": "404365e166267045ff5dc8cc58f76ab3e28fdb76aec1cb8de400be5a44ea6b03",
+      "bytes": 46567
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/input.json": {
+      "sha256": "0fd3b5de95ab4d73c2e9f569a75747ae78bb25b2e0b06ac1925352911b480efb",
+      "bytes": 1119
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/model-calls.json": {
+      "sha256": "9ad7312c2f3d01b38e779e9cb1cd23587825fe52f8c55c77a6667872c4f6b861",
+      "bytes": 3409
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/prompt.json": {
+      "sha256": "afbe0ab6b054f743b637061f06653f0a06529efe1a194353cf6bddb5b92ddf3b",
+      "bytes": 1831
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/result.json": {
+      "sha256": "7ed36f9d88ef6bbad86a1509b00d935080f71dd0892f21f02941a53407baacfa",
+      "bytes": 3421
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/state.json": {
+      "sha256": "ef9e18ce39ae100e2620e8c8cb6b7130fddf5083459895200954671661612a79",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/agent.json": {
+      "sha256": "bc114cee12b0a11b52806149b877286eaa1bccaeff5d1ad7b073ec65b81065cd",
+      "bytes": 12383
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/comparison.json": {
+      "sha256": "32b7ab735dff4aeb568dd290dfa9d2f032254b992a32cc46ce7ebfd49eb833e3",
+      "bytes": 3706
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/events.jsonl": {
+      "sha256": "154ee8aaac35294ba594ed1ac78d3f71dd2b2d707a0af220352fa2bcbe61b60e",
+      "bytes": 46569
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/input.json": {
+      "sha256": "0fd3b5de95ab4d73c2e9f569a75747ae78bb25b2e0b06ac1925352911b480efb",
+      "bytes": 1119
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/model-calls.json": {
+      "sha256": "a9fcdd289416b20405f157e080c1c1c85f823d77ca084e17cd09457fb7307238",
+      "bytes": 3410
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/prompt.json": {
+      "sha256": "afbe0ab6b054f743b637061f06653f0a06529efe1a194353cf6bddb5b92ddf3b",
+      "bytes": 1831
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/result.json": {
+      "sha256": "65c9d43809cd91ea2b2d783bfd47c1120694824e6a75551f755fc5884e5dcc9f",
+      "bytes": 3420
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/state.json": {
+      "sha256": "b65f403168447dca32fde48e8b623b6eeaa690d473b2c3e3109c12e26ef8c7bf",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/agent.json": {
+      "sha256": "21f98fa05cbfcef93a506e5bc8336d668536ced7b0f49ed1af0b2c3732c9b590",
+      "bytes": 12392
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/comparison.json": {
+      "sha256": "e3beee264bffd625a2e5f75f0f79b2e5de075b5112d28f87780e2675e8694e83",
+      "bytes": 3709
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/events.jsonl": {
+      "sha256": "ad69753914f3bb522cd112313c08dcbac6fe4563284b4c91d5b24c3fa938253c",
+      "bytes": 46576
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/input.json": {
+      "sha256": "b4310dffa16037637715deb25b0865862ff5e0a037f04e7df0c227b9c212708f",
+      "bytes": 1119
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/model-calls.json": {
+      "sha256": "53b8ac6892cede169a9cd7ba35e1b475aafcab1c000027fd6c207c67647a2e0c",
+      "bytes": 3411
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/prompt.json": {
+      "sha256": "3488ba93670af704958b52289ef95cb98596ef35fe8198f3056bd422d93cde44",
+      "bytes": 1831
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/result.json": {
+      "sha256": "3572f847c6467f492cc848baab7c651fbaaa04bc75a6015d0d5beccb0af1eaaa",
+      "bytes": 3428
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/state.json": {
+      "sha256": "65a134d86fba2c0784ff51ffb67f6a3650af8ab44e5189f6f685796ea4484e07",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/agent.json": {
+      "sha256": "47a03d24213c5cc4d46ad098ee57b9c8302a47bcb94d8ce013149e901f9a7d4b",
+      "bytes": 8622
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/comparison.json": {
+      "sha256": "c8c4e2d818619d6dcdc995aaba988908473eb4d7fb7f999b9632d656fa11df29",
+      "bytes": 3758
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/events.jsonl": {
+      "sha256": "818024aa6381f618a594c26f7ef2239734c6ba3f4675e9560974c0f9adf36df7",
+      "bytes": 18877
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/failure-trace.json": {
+      "sha256": "47bc525ece45c488a6b35d34c6ae38554adeb2c21be4a81316d3cdf9778141f5",
+      "bytes": 3302
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/input.json": {
+      "sha256": "b4310dffa16037637715deb25b0865862ff5e0a037f04e7df0c227b9c212708f",
+      "bytes": 1119
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/model-calls.json": {
+      "sha256": "5ebe6b2bc151d625755c9d99af5c115f543dcbb00b9b973650be25b2321c0c02",
+      "bytes": 1596
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/prompt.json": {
+      "sha256": "3488ba93670af704958b52289ef95cb98596ef35fe8198f3056bd422d93cde44",
+      "bytes": 1831
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/result.json": {
+      "sha256": "335138854f8e1517fbe8251b0e7c287e7e05dfe325fa784699c799cf9076da9c",
+      "bytes": 3500
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/runtime.log": {
+      "sha256": "a4b687a3d9c04285455ec7b7416996b424be9fb11e4b08c9224e4ac800127add",
+      "bytes": 1851
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/state.json": {
+      "sha256": "3c354aa6be6ea7c191b294fe6e6ada451945ab85cb5fcef43985bbe7eb5ad34a",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/agent.json": {
+      "sha256": "0b15e8c75a06de3ebf8c27236e9c12a2c497876402bac7563779ae78096dedeb",
+      "bytes": 12383
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/comparison.json": {
+      "sha256": "3abd760ff4493c70a11481f73ec3d58db68105cea01fdb299a390641839e5e50",
+      "bytes": 3710
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/events.jsonl": {
+      "sha256": "98e541bc68dc2778269d0498246f33f96702e8c99670b8dc0c703776297c75d8",
+      "bytes": 46558
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/input.json": {
+      "sha256": "0fd3b5de95ab4d73c2e9f569a75747ae78bb25b2e0b06ac1925352911b480efb",
+      "bytes": 1119
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/model-calls.json": {
+      "sha256": "204cbdc1f4ffa7e3066ab7beae45e4796ef35e9739f2e91de6175fa7761c94fc",
+      "bytes": 3406
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/prompt.json": {
+      "sha256": "afbe0ab6b054f743b637061f06653f0a06529efe1a194353cf6bddb5b92ddf3b",
+      "bytes": 1831
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/result.json": {
+      "sha256": "76ff732f2f48b9bf3259e3db029f505d7d63a62e43c17760ca1b3f2a10499af4",
+      "bytes": 3432
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/state.json": {
+      "sha256": "a95812939aacd5a86a7cfab3165f706288b9d18a2f9d59e3f0829742b782cdf4",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/agent.json": {
+      "sha256": "ba246df437907d43c98f0b0f0a8279f45decaf3bc4796e1893a3d93d14aa8beb",
+      "bytes": 12389
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/comparison.json": {
+      "sha256": "67597351725f003caa758adde73fafc94a85d97704240792b06311c42058a50c",
+      "bytes": 3719
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/events.jsonl": {
+      "sha256": "4024d4f296ef94618a1af7f87aec6604fa982a2a83b54f181a13c003e22b8a11",
+      "bytes": 46567
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/input.json": {
+      "sha256": "0fd3b5de95ab4d73c2e9f569a75747ae78bb25b2e0b06ac1925352911b480efb",
+      "bytes": 1119
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/model-calls.json": {
+      "sha256": "a6ed8d23b044962c2145510a96d17516e05296c715708529d719d98c7781cf06",
+      "bytes": 3410
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/prompt.json": {
+      "sha256": "afbe0ab6b054f743b637061f06653f0a06529efe1a194353cf6bddb5b92ddf3b",
+      "bytes": 1831
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/result.json": {
+      "sha256": "3ea29a91cba509796610942c50d86a02711ec9ff0a74ec9adb2d224617d6ccab",
+      "bytes": 3433
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/state.json": {
+      "sha256": "eb8a7b29e9eac066dd4327ce4df5a90606614200b7a5215bc7582d153bc8a585",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/agent.json": {
+      "sha256": "7ba20f1717081c196d9b37ae1e36bf27c2e8ecf34492f39efa59dd42b2ec20da",
+      "bytes": 12391
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/comparison.json": {
+      "sha256": "b821b063fa82451b4cefc4a774150e47686c17bf2798c70926b6d8bf238eded1",
+      "bytes": 3724
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/events.jsonl": {
+      "sha256": "810f3f1bc3a68a7529b9a32051a82b8c7593dd05163a723d2695eacc2096aae9",
+      "bytes": 46563
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/input.json": {
+      "sha256": "b4310dffa16037637715deb25b0865862ff5e0a037f04e7df0c227b9c212708f",
+      "bytes": 1119
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/model-calls.json": {
+      "sha256": "de46367da5013f1292167eba3452a47b73c35ae33e2f104b45c3cbf3670fa5b2",
+      "bytes": 3408
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/prompt.json": {
+      "sha256": "3488ba93670af704958b52289ef95cb98596ef35fe8198f3056bd422d93cde44",
+      "bytes": 1831
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/result.json": {
+      "sha256": "c61e89b8e23f86abc8df28a44db65d4a6fc1c508bed43fa0cfd2f1f083dbcfa4",
+      "bytes": 3443
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/state.json": {
+      "sha256": "4ced7d0e161ffc63ab22f8435b0734850de6fd51cb4efaaf46eec8979d7f09cf",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/agent.json": {
+      "sha256": "ad18c7cd0b1b3a7665f57c1225425aedd03293b74ccea25cb240b0ee389bacbf",
+      "bytes": 12393
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/comparison.json": {
+      "sha256": "7d36c5a3904d91b806cc5bf464e796150542e61479212d481971435b8afd1779",
+      "bytes": 3731
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/events.jsonl": {
+      "sha256": "fc50319bee27c2646c19a15ad61ab5a8025114689ef77814e2603a2d1f8404df",
+      "bytes": 46578
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/failure-trace.json": {
+      "sha256": "0f79b8e8d5c06f95ef0361cadeb7fd63308a826676ac6ffcba278e0296f202f0",
+      "bytes": 3385
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/input.json": {
+      "sha256": "b4310dffa16037637715deb25b0865862ff5e0a037f04e7df0c227b9c212708f",
+      "bytes": 1119
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/model-calls.json": {
+      "sha256": "295aef95f8be959a37e809257d2c1fa2c5cd218d41499bb0a98726f4e10201b6",
+      "bytes": 3411
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/prompt.json": {
+      "sha256": "3488ba93670af704958b52289ef95cb98596ef35fe8198f3056bd422d93cde44",
+      "bytes": 1831
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/result.json": {
+      "sha256": "a5ac1149c576ed916f679bb71664cade51a2c294e2e0f1d90126b8603fd0166a",
+      "bytes": 3443
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/runtime.log": {
+      "sha256": "f113213c19c04fe7f7e3c915a7d75de4d5924ed9f913b89f20fed8b11ed3a78f",
+      "bytes": 1938
+    },
+    "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/state.json": {
+      "sha256": "4a56c7001997f27321d52234ace2b4d02866ae189eac4c64d570cd4b1ddcb082",
+      "bytes": 100
+    },
+    "final/evidence/comparison/model_2-v2/protocol.json": {
+      "sha256": "55bf5aa96efed0070e83a6f853c6db9e91154a927bd31bd3fba208c8811f144d",
+      "bytes": 4172
+    },
+    "final/evidence/interruptions/rush-session-01/interruption.json": {
+      "sha256": "4d1bf9d053d8fdea02b3787875c7869cce13846803934d9f8cd51d91ff64d56b",
+      "bytes": 1396
+    },
+    "final/evidence/interruptions/rush-session-01/recovery.json": {
+      "sha256": "cb60b9445f18b7012f81571609dfb375d177b4eecd187528eeaf549125592d16",
+      "bytes": 39461
+    },
+    "final/evidence/interruptions/rush-session-01/request-00/events.jsonl": {
+      "sha256": "d9ea0648ba612c73428cae570c199cbcdfe9dd7199da97a2635d17a1b77ee2fb",
+      "bytes": 56626
+    },
+    "final/evidence/interruptions/rush-session-01/request-00/input.json": {
+      "sha256": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+      "bytes": 4717
+    },
+    "final/evidence/interruptions/rush-session-01/request-00/prompt.json": {
+      "sha256": "f24d9356addd49d17f2a023e73283fbf25146d705dfb5b85a429a2c02e0f159e",
+      "bytes": 5912
+    },
+    "final/evidence/interruptions/rush-session-01/request-00/runtime.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/evidence/interruptions/rush-session-01/request-00/state.json": {
+      "sha256": "a6f7fd271a00c2c05b0177ec3ea407ee17a0f5d5d1e2b1eeed1ead933909265a",
+      "bytes": 2014
+    },
+    "final/evidence/task0-app/0.1.0/pc-claim-allocation/events.jsonl": {
+      "sha256": "ed3f2e80ac48c3905203e57c5ad9f099cd5c28f866c33bd58304739698644ec3",
+      "bytes": 92745
+    },
+    "final/evidence/task0-app/0.1.0/pc-claim-allocation/input.json": {
+      "sha256": "75dd3235f1ce155994b908ad13c8369dfbd1e13d4433fad939b58b18d94b5416",
+      "bytes": 1894
+    },
+    "final/evidence/task0-app/0.1.0/pc-claim-allocation/session.json": {
+      "sha256": "44b10cc88c549569e8b10256bebf702f1e415d24e5b686a66b150d273cc744b6",
+      "bytes": 31380
+    },
+    "final/evidence/task0-app/0.1.0/pc-claim-allocation/state.json": {
+      "sha256": "df63eb1da4c7e7fcf75113763ad8c12860166767f51944474805741dac54fb0b",
+      "bytes": 711
+    },
+    "final/evidence/task0-app/0.1.0/pc-claim-allocation/verification.json": {
+      "sha256": "4117fcf7d9c0ed28243cda74f7e2f96370655f0fe62339a1269ceb4c5e839d28",
+      "bytes": 6555
+    },
+    "final/evidence/task0-app/0.1.0/pc-coverage-timeline/events.jsonl": {
+      "sha256": "c37396a058aedc54d51abe4256293b5ec6eb488c72b0bfd6b1ba5e02526a4a63",
+      "bytes": 94551
+    },
+    "final/evidence/task0-app/0.1.0/pc-coverage-timeline/input.json": {
+      "sha256": "9ce895436a25ede5eb4c030283e4312250d690a16b46a19c1356b907676f093f",
+      "bytes": 3002
+    },
+    "final/evidence/task0-app/0.1.0/pc-coverage-timeline/session.json": {
+      "sha256": "11f9fe8adba1ded8744df47ea04d938489cd638c49db1177dd8a697073048bde",
+      "bytes": 38244
+    },
+    "final/evidence/task0-app/0.1.0/pc-coverage-timeline/state.json": {
+      "sha256": "340c0d74aef5d7b51c3d99dff1ad53286f078148aff37f12255d35427e4341ff",
+      "bytes": 713
+    },
+    "final/evidence/task0-app/0.1.0/pc-coverage-timeline/verification.json": {
+      "sha256": "908e52d276b8074959e825cdf915182efffae0088fcbee9940a590e58f655aee",
+      "bytes": 6824
+    },
+    "final/evidence/task0-app/0.1.0/pc-evidence-audit/events.jsonl": {
+      "sha256": "ff670aa0bd255672e1d591bb98e959f44f1d9f3a4a9e806a2aeb4df399c65d52",
+      "bytes": 90900
+    },
+    "final/evidence/task0-app/0.1.0/pc-evidence-audit/input.json": {
+      "sha256": "766f7a0c9e48e7339fb4c93bb703de6426f40a3fc4289f0b7e8cbf4e342735a4",
+      "bytes": 3083
+    },
+    "final/evidence/task0-app/0.1.0/pc-evidence-audit/session.json": {
+      "sha256": "83260ebe29fac0bb1cd05453c150613d82504f9a1687ef1955bf07ffb8ca7616",
+      "bytes": 38807
+    },
+    "final/evidence/task0-app/0.1.0/pc-evidence-audit/state.json": {
+      "sha256": "cac32f8e8ec28a7552b07c16e1f5b718bbe07a10075952b0bca4342c96ceb728",
+      "bytes": 708
+    },
+    "final/evidence/task0-app/0.1.0/pc-evidence-audit/verification.json": {
+      "sha256": "ecf631fdf9d52264cee835fdc7e8ebd43a9c59a5a6fe50b29328e9d5f4324f4e",
+      "bytes": 6867
+    },
+    "final/evidence/task0-app/0.1.0/pc-payment-ledger/events.jsonl": {
+      "sha256": "fd6d4e51a74b8d454cde480059e3c9fb2ab18e410b0773dcb6f59dbc20c13c8e",
+      "bytes": 89344
+    },
+    "final/evidence/task0-app/0.1.0/pc-payment-ledger/input.json": {
+      "sha256": "e3e8aa3b5ba1ff49766fa51d0312218a9f0435e08f5698172ac8a21c7cf9da18",
+      "bytes": 1824
+    },
+    "final/evidence/task0-app/0.1.0/pc-payment-ledger/session.json": {
+      "sha256": "f7a25bcda7d65289b78308e1cc35d1cf6191706a14a76fa2113b0ba9821ed7f9",
+      "bytes": 31700
+    },
+    "final/evidence/task0-app/0.1.0/pc-payment-ledger/state.json": {
+      "sha256": "3767fc492d461e6074ff352bdcf4cc4d4000023fda9a7e0791498f0aa4d58640",
+      "bytes": 710
+    },
+    "final/evidence/task0-app/0.1.0/pc-payment-ledger/verification.json": {
+      "sha256": "b74a322be063f303519c6438ab93c3ee0d77b170e1b25fe48bcd555a7a758999",
+      "bytes": 6384
+    },
+    "final/evidence/task0-app/0.1.0/pc-recheck-planner/events.jsonl": {
+      "sha256": "44e28994c5c95bf12cf489829417cd43eee697effd2a7cb5d009ead8f313656b",
+      "bytes": 71213
+    },
+    "final/evidence/task0-app/0.1.0/pc-recheck-planner/input.json": {
+      "sha256": "151c258790146765e3b58fa71bc44c3d8942d45725bbaf85dfcdfdb17b3f5d57",
+      "bytes": 965
+    },
+    "final/evidence/task0-app/0.1.0/pc-recheck-planner/session.json": {
+      "sha256": "e264e474c1816c47f230f921a268dc310eba20947c27096afd9afbd4a4a22c68",
+      "bytes": 26757
+    },
+    "final/evidence/task0-app/0.1.0/pc-recheck-planner/state.json": {
+      "sha256": "6840cea978ab91b5c72382f558374ca9730ed204bf8ef7c9325ac6d93032606c",
+      "bytes": 708
+    },
+    "final/evidence/task0-app/0.1.0/pc-recheck-planner/verification.json": {
+      "sha256": "0a2958d8fdc536d139e4b01a1b891a6e3c6fb1af1ef0de064227d36be98089b7",
+      "bytes": 6052
+    },
+    "final/experiment/README.md": {
+      "sha256": "b6c20c0a461a651eecbccc6156094a3d7a2e002d035de58ff40884614821cf0e",
+      "bytes": 10099
+    },
+    "final/experiment/baseline.py": {
+      "sha256": "0423dfddc4eafd607d56c6a364dc9421a53db0e9c2e4706310676c315387a90b",
+      "bytes": 30918
+    },
+    "final/experiment/comparison.py": {
+      "sha256": "dfa0b98167453cc48a429e62722ea6a90a8eea57cd24933e8ed7f24a2fd0a8ce",
+      "bytes": 18630
+    },
+    "final/experiment/exploration.json": {
+      "sha256": "41ddfb3ea56d571590262a00c8257b0175256ffd5a6b2de4dd1b784d3780d753",
+      "bytes": 1158
+    },
+    "final/experiment/history.py": {
+      "sha256": "77b83142f98305c75eb75018a16e031c09c0b697df4e6f68b53e8dfe623773c2",
+      "bytes": 10510
+    },
+    "final/experiment/inputs/pc-claim-allocation.json": {
+      "sha256": "5589b99f33e128f6a68de83b0942ab451efaf8d38ac0d15f4bce00a0d3b314aa",
+      "bytes": 812
+    },
+    "final/experiment/inputs/pc-coverage-timeline.json": {
+      "sha256": "bfa00590fb6700096c1c48b521c2290f1d21bbbb9da29e6ed73dd7a55ae322fc",
+      "bytes": 1565
+    },
+    "final/experiment/inputs/pc-evidence-audit.json": {
+      "sha256": "9981fa4e46656717dd8c6f9088d0c622e3a2be29c2a68d1d5e0e97394ae095c2",
+      "bytes": 1564
+    },
+    "final/experiment/inputs/pc-payment-ledger.json": {
+      "sha256": "fea34bdadbede04454335e6b4464ca1f23fbba4639bf72aa74beef0872423fc1",
+      "bytes": 867
+    },
+    "final/experiment/inputs/pc-recheck-planner.json": {
+      "sha256": "b34c3e10849f3899a51405c96df6ad96cd8393d1b4cdf8f5837a0a752ef857d4",
+      "bytes": 503
+    },
+    "final/experiment/openrouter_gateway.py": {
+      "sha256": "0f6be9708b2f42c1d9577999181ef06066b4d3af76456004517ddd4044d3050e",
+      "bytes": 18322
+    },
+    "final/packaging/README.md": {
+      "sha256": "c59b18f0a482d3019e661a996b8b5de5476c5156822827a7b359fe589b39ddf0",
+      "bytes": 6292
+    },
+    "final/packaging/code-copy-test-01.json": {
+      "sha256": "183b7457983cabc486fb0278c43d843d9d0b993aae4e123b444571bfc27199ec",
+      "bytes": 3637
+    },
+    "final/packaging/code-copy-test.json": {
+      "sha256": "b83496e24d02fdbd25c126e696b59620767e9322ca6f28523604db037ad00f96",
+      "bytes": 1296
+    },
+    "final/packaging/install_runtime.py": {
+      "sha256": "99f786db29b5ea7b6520430a0d4d43cb524970d27354ff6d13a0a5197f90d1a1",
+      "bytes": 3690
+    },
+    "final/packaging/local-runtime-preflight.json": {
+      "sha256": "a71855b6deb428f2bd8faf2b060f0a20a86f85fe0c0f8754fa70fca8a0847c66",
+      "bytes": 46958
+    },
+    "final/packaging/runtime_preflight.py": {
+      "sha256": "0faaaedbcccb332ce32f0ff0308fecc22e51f576d0e80b36d818afed6ef49fc1",
+      "bytes": 6024
+    },
+    "final/pyproject.toml": {
+      "sha256": "2a0acd02c2fa4cfc28e32308537c920d4cfa63949563a182b75caf05d0125236",
+      "bytes": 1220
+    },
+    "final/report/README.md": {
+      "sha256": "6d2d96134871f64ca1b08dd3c3f059f32e560b481a60018999b5dc70c4e8034e",
+      "bytes": 6771
+    },
+    "final/report/artifact-schema.md": {
+      "sha256": "04efb057cceee1776c78b6ffc1f9a1c288da64ffe15a21b394d45498b7aee168",
+      "bytes": 9207
+    },
+    "final/report/project.json": {
+      "sha256": "b99b8d91fd3dc02f96a9407ac09929044587532fd8b213660940f9b6dc6a6dd9",
+      "bytes": 5207
+    },
+    "final/report/requirements.txt": {
+      "sha256": "312faf04b32fadbb242a4b0655052b82f2a20b9fa49de5c7fd28ee4823e4a0e5",
+      "bytes": 64
+    },
+    "final/report/rubric-audit.md": {
+      "sha256": "6d20a2244d56ad557c9e6514484562777ee359db15fdecc62978283ac7d79078",
+      "bytes": 4923
+    },
+    "final/report/runtime-dependency-resolution.json": {
+      "sha256": "38c8a4f19144cafaf9366bb6ee518a1de9e09ea8c5247376bb23979f08122819",
+      "bytes": 1024
+    },
+    "final/report/test_analysis.py": {
+      "sha256": "baf36e8924bab85194c172d1622ac589e339f3fc1a41e88a4e683a9a1a8a3c81",
+      "bytes": 13362
+    },
+    "final/requirements-source.txt": {
+      "sha256": "a96b909b8889138dc6a9f21434d244e7dc454ed4ebf0d995b474eec2503a7fad",
+      "bytes": 7458
+    },
+    "final/tests/baseline_mcp_regression.py": {
+      "sha256": "60064474c262e1d68eb6d30fdc1a252cf46a1d452eabf879398113f17ae230ec",
+      "bytes": 7232
+    },
+    "final/tests/test_baseline.py": {
+      "sha256": "8fade89abccc0b64ce1e6015c32df0d50fb13d68d4851718f945fc855f1466e6",
+      "bytes": 12303
+    },
+    "final/tests/test_comparison.py": {
+      "sha256": "e214907a02364e6d230ed9738800db851c6d4bc6917b9025beab1cf7e30b4686",
+      "bytes": 17957
+    },
+    "final/tests/test_datasets.py": {
+      "sha256": "d576a79b5a2a96ee09bd690ccdddd26bf85ff211ca8811ad9b4d3c2b9b4ae6a3",
+      "bytes": 6256
+    },
+    "final/tests/test_history.py": {
+      "sha256": "c74572f7a951a4e6cdbc0f4416170f745d99176068b420416de75b9fba64b434",
+      "bytes": 13160
+    },
+    "final/tests/test_openrouter_gateway.py": {
+      "sha256": "5c830afd4d44046e46b743ad87244dcb08e4718ba80f027ca50bf1f722275056",
+      "bytes": 9630
+    },
+    "final/tests/test_package_final.py": {
+      "sha256": "f5ebdd62a94f7d65a5905915d63db400c3bc776c92747ed69a8b3ab1efedb183",
+      "bytes": 9608
+    },
+    "final/tests/test_regression_environment.py": {
+      "sha256": "3d50ca8f8639196fb054581f46275caa12596f6a14b7919acaef8b947c63a14a",
+      "bytes": 1543
+    },
+    "final/tests/test_rush_batch.py": {
+      "sha256": "5c60e5376f385883df1338ec480fd14b0387582501235a95340e18576d330248",
+      "bytes": 6587
+    },
+    "final/tools/PACKAGING.md": {
+      "sha256": "cdda99bb9119f9a2e6301f1db4201d76fa596078ddfd465b185ba6f7dcde95f0",
+      "bytes": 6250
+    },
+    "final/tools/RUSH_BATCH_RECOVERY.md": {
+      "sha256": "9c72f8289f3dc722f83071f8a80007200f17f5e0f02f6843309842b649d38bc4",
+      "bytes": 8972
+    },
+    "final/tools/analyze_results.py": {
+      "sha256": "8d378f6ac2495f61f25f69f54c8bd635c6962d2b93d6a002e9192e1cad377c87",
+      "bytes": 46249
+    },
+    "final/tools/build_dataset.py": {
+      "sha256": "1aa9406acc3c9eae280547250f64c085bc665a72e4f0b63a96cb90933a97b237",
+      "bytes": 27483
+    },
+    "final/tools/build_final_report.py": {
+      "sha256": "d78ce7816090e36950efcb12a2bb7380ed470ed137a23db2fc4e16da822f8ccf",
+      "bytes": 50416
+    },
+    "final/tools/package_final.py": {
+      "sha256": "4f26f976220b7617f3bf7ce58b4e6e90c95ba7ac5cb8c77b62fd8ae4e996a73e",
+      "bytes": 25271
+    },
+    "final/tools/run_rush_batch.py": {
+      "sha256": "648125659cf1ea519f818a163ccf76c915f5168868aadb3c45457b0197694da7",
+      "bytes": 15226
+    },
+    "final/uv.lock": {
+      "sha256": "0f6b49f8b772fa1f622fbc201439a9bb2d8d6318405d4cf81cc0431fa6739e63",
+      "bytes": 215302
+    },
+    "plugins/pc-claim-allocation/.env": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "plugins/pc-claim-allocation/.gitignore": {
+      "sha256": "657f181f1417967685b2478a9b2e8fab900f56feb2d39fd4e54f1250e1b654cb",
+      "bytes": 66
+    },
+    "plugins/pc-claim-allocation/LICENSE": {
+      "sha256": "4d14274a9f99873b497890e634ce4eb6aa85649cfa661dbc6c95390819189569",
+      "bytes": 1065
+    },
+    "plugins/pc-claim-allocation/README.md": {
+      "sha256": "63f73924071e2dcd2ccc643422dff073e9f086b219c8bab1ecd2e090cee56d31",
+      "bytes": 4349
+    },
+    "plugins/pc-claim-allocation/contract.py": {
+      "sha256": "d66dd7cebe10d43994342ace091127a43d48c1c4f2f56b3946a5977a59d285b7",
+      "bytes": 2893
+    },
+    "plugins/pc-claim-allocation/nanoagent.yaml": {
+      "sha256": "21deee8bf337ead882dfefec253a52c858f422a738594f364765339db1d408b9",
+      "bytes": 1416
+    },
+    "plugins/pc-claim-allocation/product/icon.svg": {
+      "sha256": "272d42bb0e886ae69dc9811e4d09519ab407cf17018002e80d8a8e894f14cfa9",
+      "bytes": 274
+    },
+    "plugins/pc-claim-allocation/product/product.yaml": {
+      "sha256": "77788dc3172832aeaac3f44022fa58baac9fc699a505cdcf45199fabb408fbc4",
+      "bytes": 637
+    },
+    "plugins/pc-claim-allocation/pyproject.toml": {
+      "sha256": "062d43d4c8365d793424530b56afe132859019c4c3032146a0a429e571e2c925",
+      "bytes": 624
+    },
+    "plugins/pc-claim-allocation/src/nanoagent_pc_claim_allocation.egg-info/PKG-INFO": {
+      "sha256": "76ce96604a34bbaf55a8cfb8c637cce56b61749121c202c2707a4729f89b2588",
+      "bytes": 340
+    },
+    "plugins/pc-claim-allocation/src/nanoagent_pc_claim_allocation.egg-info/SOURCES.txt": {
+      "sha256": "df8f0923930f39014d72d03e9cb9698766faf373a69de8b3a9f2bd1ae154760c",
+      "bytes": 435
+    },
+    "plugins/pc-claim-allocation/src/nanoagent_pc_claim_allocation.egg-info/dependency_links.txt": {
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    "plugins/pc-claim-allocation/src/nanoagent_pc_claim_allocation.egg-info/requires.txt": {
+      "sha256": "75d4e2ada88a3057d86d946a80d1751393e67a4257ba0c84743e66ce7868222a",
+      "bytes": 43
+    },
+    "plugins/pc-claim-allocation/src/nanoagent_pc_claim_allocation.egg-info/top_level.txt": {
+      "sha256": "228fdd7e5908ea1d2f65218ecd9c71e1eefa0834d200d55fbb8bf8b5563acec0",
+      "bytes": 7
+    },
+    "plugins/pc-claim-allocation/src/plugin/__init__.py": {
+      "sha256": "06de72e49aaf6a748f456515434097d892686a90b86ab19a01c51d19ae177d0f",
+      "bytes": 77
+    },
+    "plugins/pc-claim-allocation/src/plugin/__main__.py": {
+      "sha256": "6f34333a3023ff6e9dc1256c3beec48c26d369775e6054b9786f06f524cbd0f0",
+      "bytes": 1979
+    },
+    "plugins/pc-claim-allocation/src/plugin/allocation.py": {
+      "sha256": "9c5e172af78aada1fee5457594ccc1eba1f27dab58f06d642ee253c44aee1a11",
+      "bytes": 3088
+    },
+    "plugins/pc-claim-allocation/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "plugins/pc-claim-allocation/tests/cases.py": {
+      "sha256": "3c82e8db0773e4f41d9920cc1c5f8c0eee27cdf2aae3523ee0528317b1e14ef8",
+      "bytes": 3180
+    },
+    "plugins/pc-claim-allocation/tests/test_allocation.py": {
+      "sha256": "731ba22c9e16a5701498b72c4a095357c759887feaccd73744a873b57b37e0ff",
+      "bytes": 2663
+    },
+    "plugins/pc-claim-allocation/tests/test_verifier.py": {
+      "sha256": "51da319bf9d81e10ad305b3dcba70e34e17310d0f62fc7c090da38a53ba2f85e",
+      "bytes": 4357
+    },
+    "plugins/pc-claim-allocation/ui/renderers.css": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "plugins/pc-claim-allocation/ui/renderers.js": {
+      "sha256": "450f0af4f4c1ecc4c7180f2e364c8a59bfed69dd350fb6b47bce8641c2a37786",
+      "bytes": 19
+    },
+    "plugins/pc-claim-allocation/uv.lock": {
+      "sha256": "bc2fd47183430c63a88b8e75f3924ba6f233edc3587123abf360291194f1559a",
+      "bytes": 154220
+    },
+    "plugins/pc-claim-allocation/verifier/__init__.py": {
+      "sha256": "8e20a93b94196fbf882756f39f00333bc69712a17577dd99fda23ed421be61cf",
+      "bytes": 1105
+    },
+    "plugins/pc-claim-allocation/verifier/allocation.py": {
+      "sha256": "15acb8b04569f78a78687c6b3322f4d6381af2b7e9875247b3de0e576f02d40c",
+      "bytes": 4356
+    },
+    "plugins/pc-claim-allocation/verifier/checks.py": {
+      "sha256": "66e1cdff35aba36e472b79ece73aa2eea5c0068d5f5b6359f397018602994ab5",
+      "bytes": 130
+    },
+    "plugins/pc-coverage-timeline/.env": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "plugins/pc-coverage-timeline/.gitignore": {
+      "sha256": "657f181f1417967685b2478a9b2e8fab900f56feb2d39fd4e54f1250e1b654cb",
+      "bytes": 66
+    },
+    "plugins/pc-coverage-timeline/LICENSE": {
+      "sha256": "4d14274a9f99873b497890e634ce4eb6aa85649cfa661dbc6c95390819189569",
+      "bytes": 1065
+    },
+    "plugins/pc-coverage-timeline/README.md": {
+      "sha256": "b299fbb6a2c6a9885bab06efad2ed3b667073c5343382de6f538f1839684b198",
+      "bytes": 4179
+    },
+    "plugins/pc-coverage-timeline/contract.py": {
+      "sha256": "ce85d8d413c31c00fe5a5405f15cf6bce57bb5041d45cfcaafaa99fb49e8a456",
+      "bytes": 3992
+    },
+    "plugins/pc-coverage-timeline/nanoagent.yaml": {
+      "sha256": "24406ccd8c5b686dfe689075db380d7e016754cede65714f29e2162b7d09c4a4",
+      "bytes": 1432
+    },
+    "plugins/pc-coverage-timeline/product/icon.svg": {
+      "sha256": "272d42bb0e886ae69dc9811e4d09519ab407cf17018002e80d8a8e894f14cfa9",
+      "bytes": 274
+    },
+    "plugins/pc-coverage-timeline/product/product.yaml": {
+      "sha256": "04853ed24dfed18d036ce11534843a22309b9c394bb3e1a0597d1484abfc3f29",
+      "bytes": 638
+    },
+    "plugins/pc-coverage-timeline/pyproject.toml": {
+      "sha256": "565f5c0a1ac4076cc66efad550ca6fc825a787b0ba17aa285cc9d4da57e8c942",
+      "bytes": 628
+    },
+    "plugins/pc-coverage-timeline/src/nanoagent_pc_coverage_timeline.egg-info/PKG-INFO": {
+      "sha256": "e8da448c889618d6b4d233b7a0b8ec00b2a84bc3d087c3be434208b8950e3bfc",
+      "bytes": 344
+    },
+    "plugins/pc-coverage-timeline/src/nanoagent_pc_coverage_timeline.egg-info/SOURCES.txt": {
+      "sha256": "807548dacc05baa8658da242a7b95f8ed4de61f4729cd8207706ce70ae99454a",
+      "bytes": 436
+    },
+    "plugins/pc-coverage-timeline/src/nanoagent_pc_coverage_timeline.egg-info/dependency_links.txt": {
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    "plugins/pc-coverage-timeline/src/nanoagent_pc_coverage_timeline.egg-info/requires.txt": {
+      "sha256": "75d4e2ada88a3057d86d946a80d1751393e67a4257ba0c84743e66ce7868222a",
+      "bytes": 43
+    },
+    "plugins/pc-coverage-timeline/src/nanoagent_pc_coverage_timeline.egg-info/top_level.txt": {
+      "sha256": "228fdd7e5908ea1d2f65218ecd9c71e1eefa0834d200d55fbb8bf8b5563acec0",
+      "bytes": 7
+    },
+    "plugins/pc-coverage-timeline/src/plugin/__init__.py": {
+      "sha256": "c466392adc2742ff49a0dfe54ad6dd59053fee656fa043a4dffb6395d443982c",
+      "bytes": 77
+    },
+    "plugins/pc-coverage-timeline/src/plugin/__main__.py": {
+      "sha256": "648d163f2f33696f6cf9505d8974c067c1a4a800ca94e816e347554344d88fb5",
+      "bytes": 1983
+    },
+    "plugins/pc-coverage-timeline/src/plugin/coverage.py": {
+      "sha256": "cb94b2c80c802d0816a49d982ebe36205ee04cd20059b4c2e151c44d44f685c9",
+      "bytes": 4848
+    },
+    "plugins/pc-coverage-timeline/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "plugins/pc-coverage-timeline/tests/cases.py": {
+      "sha256": "ba31fd088cc12ca30f320901b2f31ca061391f253346f7eff5800c2a835cbb4d",
+      "bytes": 3334
+    },
+    "plugins/pc-coverage-timeline/tests/test_coverage.py": {
+      "sha256": "3ef9c0551022994f7089adf45c2a61e0676ff88bb4643cf5a5577d6dc96792fd",
+      "bytes": 2933
+    },
+    "plugins/pc-coverage-timeline/tests/test_verifier.py": {
+      "sha256": "e02a7431084e8553fca43fdb9fcc0cc0ac06dd472f99a6ed367cdb7ac194e94c",
+      "bytes": 4157
+    },
+    "plugins/pc-coverage-timeline/ui/renderers.css": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "plugins/pc-coverage-timeline/ui/renderers.js": {
+      "sha256": "450f0af4f4c1ecc4c7180f2e364c8a59bfed69dd350fb6b47bce8641c2a37786",
+      "bytes": 19
+    },
+    "plugins/pc-coverage-timeline/uv.lock": {
+      "sha256": "5dcf05a95633394955a749efe342162f65f408e321767b5471652c8a77c2a954",
+      "bytes": 154221
+    },
+    "plugins/pc-coverage-timeline/verifier/__init__.py": {
+      "sha256": "54ae010931f5149e62dc263d24e6df9adb1947005752a71231e324ea7eb7a300",
+      "bytes": 1100
+    },
+    "plugins/pc-coverage-timeline/verifier/checks.py": {
+      "sha256": "66e1cdff35aba36e472b79ece73aa2eea5c0068d5f5b6359f397018602994ab5",
+      "bytes": 130
+    },
+    "plugins/pc-coverage-timeline/verifier/coverage.py": {
+      "sha256": "47cb82c759a55a0d983999884d0f8c089a02d33f2fbdc7b5541dd0e88ea83700",
+      "bytes": 6511
+    },
+    "plugins/pc-evidence-audit/.env": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "plugins/pc-evidence-audit/.gitignore": {
+      "sha256": "657f181f1417967685b2478a9b2e8fab900f56feb2d39fd4e54f1250e1b654cb",
+      "bytes": 66
+    },
+    "plugins/pc-evidence-audit/LICENSE": {
+      "sha256": "4d14274a9f99873b497890e634ce4eb6aa85649cfa661dbc6c95390819189569",
+      "bytes": 1065
+    },
+    "plugins/pc-evidence-audit/README.md": {
+      "sha256": "dc24c830859e3ac5179871fca4329b3c552c51629b1a861a588414e972593ccd",
+      "bytes": 5428
+    },
+    "plugins/pc-evidence-audit/contract.py": {
+      "sha256": "beb977befad6ea44bdcc99f35280eadee4f0258fef1868d30fc182c00f4098da",
+      "bytes": 2620
+    },
+    "plugins/pc-evidence-audit/nanoagent.yaml": {
+      "sha256": "31d14a2fa0611ac33eb5fd0fac85246fc5d5ee74ffaf5f45ad8a6a53bf8585af",
+      "bytes": 1332
+    },
+    "plugins/pc-evidence-audit/product/icon.svg": {
+      "sha256": "3232fa45d4f4dd08011b0282924a1293b57d569984d7f1c76736ca2dcc0a1185",
+      "bytes": 203
+    },
+    "plugins/pc-evidence-audit/product/product.yaml": {
+      "sha256": "f1dfb83b8a2b7d6c7721435d5008b52e3e18561b085624349e82bac137aa365b",
+      "bytes": 702
+    },
+    "plugins/pc-evidence-audit/pyproject.toml": {
+      "sha256": "ac5b4190ad5b85fd5239f077728b39d3f63486ad19e7ffd0a3eac854f74171fb",
+      "bytes": 627
+    },
+    "plugins/pc-evidence-audit/src/nanoagent_pc_evidence_audit.egg-info/PKG-INFO": {
+      "sha256": "bee27d695ebbff0853dd999c113aa2847d2d2b746a4738a1f5c7bf67c3fb6922",
+      "bytes": 343
+    },
+    "plugins/pc-evidence-audit/src/nanoagent_pc_evidence_audit.egg-info/SOURCES.txt": {
+      "sha256": "29a1aafc425ea7914408f321d945217b6e715fcc230532972b5eca6be4447d36",
+      "bytes": 394
+    },
+    "plugins/pc-evidence-audit/src/nanoagent_pc_evidence_audit.egg-info/dependency_links.txt": {
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    "plugins/pc-evidence-audit/src/nanoagent_pc_evidence_audit.egg-info/requires.txt": {
+      "sha256": "75d4e2ada88a3057d86d946a80d1751393e67a4257ba0c84743e66ce7868222a",
+      "bytes": 43
+    },
+    "plugins/pc-evidence-audit/src/nanoagent_pc_evidence_audit.egg-info/top_level.txt": {
+      "sha256": "228fdd7e5908ea1d2f65218ecd9c71e1eefa0834d200d55fbb8bf8b5563acec0",
+      "bytes": 7
+    },
+    "plugins/pc-evidence-audit/src/plugin/__init__.py": {
+      "sha256": "5abecfee3f390775b88e5ec57202fddee5307b8f31647a847b48aaf017ab33b9",
+      "bytes": 63
+    },
+    "plugins/pc-evidence-audit/src/plugin/__main__.py": {
+      "sha256": "bc4e317d175bec952993558b795b8fbf931d4bdd149933857328a6880e35aac5",
+      "bytes": 1974
+    },
+    "plugins/pc-evidence-audit/src/plugin/core.py": {
+      "sha256": "48e1a88548e3945d0b96afdfa40b30ba33f805f6c13cf89777acf152e38cba34",
+      "bytes": 4008
+    },
+    "plugins/pc-evidence-audit/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "plugins/pc-evidence-audit/tests/cases.py": {
+      "sha256": "030ed46162247e7a38fdafd6dfb4bc079af94a865bb88c56bc104fc450e00fd7",
+      "bytes": 3263
+    },
+    "plugins/pc-evidence-audit/tests/test_verifier.py": {
+      "sha256": "221af5f08e6a38cd9d2dda80686052383ac983631f281a54ce5ffc55cf794264",
+      "bytes": 6370
+    },
+    "plugins/pc-evidence-audit/ui/renderers.css": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "plugins/pc-evidence-audit/ui/renderers.js": {
+      "sha256": "450f0af4f4c1ecc4c7180f2e364c8a59bfed69dd350fb6b47bce8641c2a37786",
+      "bytes": 19
+    },
+    "plugins/pc-evidence-audit/uv.lock": {
+      "sha256": "0e6eb2b48d689bad91c04f9ac5342a977135eae6eef1442f0c5496d61550dad9",
+      "bytes": 154218
+    },
+    "plugins/pc-evidence-audit/verifier/__init__.py": {
+      "sha256": "acba71fe1dacb31bcd96807848338d84f7f529a80380741239ed94b04a19234c",
+      "bytes": 768
+    },
+    "plugins/pc-evidence-audit/verifier/checks.py": {
+      "sha256": "291d563277cf102ef6d17ee4a0fa22c9fb89fab051a3459ad150d7c5394f1d2f",
+      "bytes": 5432
+    },
+    "plugins/pc-payment-ledger/.env": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "plugins/pc-payment-ledger/.gitignore": {
+      "sha256": "657f181f1417967685b2478a9b2e8fab900f56feb2d39fd4e54f1250e1b654cb",
+      "bytes": 66
+    },
+    "plugins/pc-payment-ledger/LICENSE": {
+      "sha256": "4d14274a9f99873b497890e634ce4eb6aa85649cfa661dbc6c95390819189569",
+      "bytes": 1065
+    },
+    "plugins/pc-payment-ledger/README.md": {
+      "sha256": "bab0a7e2b909299e4889fd04de99c4fc25566c34b6fe295901e44b8cc6cdf05d",
+      "bytes": 5208
+    },
+    "plugins/pc-payment-ledger/contract.py": {
+      "sha256": "e138c2e447a2f64e24b6f3e4fced34244643fa2cad4914915db686ee8072e30f",
+      "bytes": 2759
+    },
+    "plugins/pc-payment-ledger/nanoagent.yaml": {
+      "sha256": "f896d6e2e3d8a18284303e00652ff2f587a16cdf7cac534888f7f2d27cdde9bb",
+      "bytes": 1346
+    },
+    "plugins/pc-payment-ledger/product/icon.svg": {
+      "sha256": "3232fa45d4f4dd08011b0282924a1293b57d569984d7f1c76736ca2dcc0a1185",
+      "bytes": 203
+    },
+    "plugins/pc-payment-ledger/product/product.yaml": {
+      "sha256": "f415ddc6597f558c0b6f37430683399f5ddb2cc29c7df4daa8b5ead45b905ea0",
+      "bytes": 676
+    },
+    "plugins/pc-payment-ledger/pyproject.toml": {
+      "sha256": "ecbe3e1584b527183025a43a7792a8a23c36a5ea8748944b7f0be54bace2cbde",
+      "bytes": 627
+    },
+    "plugins/pc-payment-ledger/src/nanoagent_pc_payment_ledger.egg-info/PKG-INFO": {
+      "sha256": "f0257635601086d8bb961a01fed792f51d762bf80644a73f666e8f0434ca1557",
+      "bytes": 343
+    },
+    "plugins/pc-payment-ledger/src/nanoagent_pc_payment_ledger.egg-info/SOURCES.txt": {
+      "sha256": "c7ebe46c76e5dab064e8502a50b89a5de11f29c9ef4c6c884852aabd44bfda1f",
+      "bytes": 394
+    },
+    "plugins/pc-payment-ledger/src/nanoagent_pc_payment_ledger.egg-info/dependency_links.txt": {
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    "plugins/pc-payment-ledger/src/nanoagent_pc_payment_ledger.egg-info/requires.txt": {
+      "sha256": "75d4e2ada88a3057d86d946a80d1751393e67a4257ba0c84743e66ce7868222a",
+      "bytes": 43
+    },
+    "plugins/pc-payment-ledger/src/nanoagent_pc_payment_ledger.egg-info/top_level.txt": {
+      "sha256": "228fdd7e5908ea1d2f65218ecd9c71e1eefa0834d200d55fbb8bf8b5563acec0",
+      "bytes": 7
+    },
+    "plugins/pc-payment-ledger/src/plugin/__init__.py": {
+      "sha256": "373871d1f2473282b1689e76ccdabfdf31a2b52c2dcbaeb79e678090d2da71b4",
+      "bytes": 67
+    },
+    "plugins/pc-payment-ledger/src/plugin/__main__.py": {
+      "sha256": "194bfb17ee421706ba698e967d9795a758703152c024c608484c21b0c30a63e8",
+      "bytes": 1980
+    },
+    "plugins/pc-payment-ledger/src/plugin/core.py": {
+      "sha256": "d8062da132ac730e7f4405ad402fa551c8b0e09eb0bf2ea48ba98d2746c3500f",
+      "bytes": 4126
+    },
+    "plugins/pc-payment-ledger/tests/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "plugins/pc-payment-ledger/tests/cases.py": {
+      "sha256": "e7c9f1a870f8b8c1ba3870ba7648672162bb8146626e0d0766c1e02aefd3946e",
+      "bytes": 2303
+    },
+    "plugins/pc-payment-ledger/tests/test_verifier.py": {
+      "sha256": "764bc7be83d58a0b8cfbf589dffa42b8c688aa729b85ca942a7c09284a3fb17f",
+      "bytes": 6993
+    },
+    "plugins/pc-payment-ledger/ui/renderers.css": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "plugins/pc-payment-ledger/ui/renderers.js": {
+      "sha256": "450f0af4f4c1ecc4c7180f2e364c8a59bfed69dd350fb6b47bce8641c2a37786",
+      "bytes": 19
+    },
+    "plugins/pc-payment-ledger/uv.lock": {
+      "sha256": "928efc2a00ac9c1787f0b63536d6d3343f5bb781a30d285ec8d2ed403cf36c67",
+      "bytes": 154218
+    },
+    "plugins/pc-payment-ledger/verifier/__init__.py": {
+      "sha256": "00a07312fd255a86ede9ce829cd2c2bb293ef26af2635c99f558d34655e66ee2",
+      "bytes": 776
+    },
+    "plugins/pc-payment-ledger/verifier/checks.py": {
+      "sha256": "e54247bf8d2c1f229da7d156afd65fa402e352fe3a03c8a95d646c0c297b2425",
+      "bytes": 6167
+    },
+    "plugins/pc-recheck-planner/.env": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "plugins/pc-recheck-planner/.gitignore": {
+      "sha256": "657f181f1417967685b2478a9b2e8fab900f56feb2d39fd4e54f1250e1b654cb",
+      "bytes": 66
+    },
+    "plugins/pc-recheck-planner/LICENSE": {
+      "sha256": "4d14274a9f99873b497890e634ce4eb6aa85649cfa661dbc6c95390819189569",
+      "bytes": 1065
+    },
+    "plugins/pc-recheck-planner/README.md": {
+      "sha256": "d92184517dbc205ff67803b23a1846ca0f16aba7963b954bea535604f62770df",
+      "bytes": 4747
+    },
+    "plugins/pc-recheck-planner/contract.py": {
+      "sha256": "4e197a2700908355fe357cdaaff298da403421bb983f0b5aaa2899deff20ca0e",
+      "bytes": 1536
+    },
+    "plugins/pc-recheck-planner/nanoagent.yaml": {
+      "sha256": "a9e7521ce0a779e4c5374009e969d558a885bf685645cce4b73e4009fdd6bbd5",
+      "bytes": 1915
+    },
+    "plugins/pc-recheck-planner/product/icon.svg": {
+      "sha256": "b84a3c17af1787f1c5565f22a1a1173afe7c9b8d2189940fdfa0d87a8cebbaa9",
+      "bytes": 350
+    },
+    "plugins/pc-recheck-planner/product/product.yaml": {
+      "sha256": "682454d43927988af0b3f5ec8e53339b98c73bb184ca4e091f6fdd79192548c4",
+      "bytes": 897
+    },
+    "plugins/pc-recheck-planner/pyproject.toml": {
+      "sha256": "c839050728b08d97a023333a1063a02ddea0d8938ee65c8e46dcf3a40c7c26b3",
+      "bytes": 629
+    },
+    "plugins/pc-recheck-planner/src/nanoagent_pc_recheck_planner.egg-info/PKG-INFO": {
+      "sha256": "18b3198eee6ec1399915af45ffa86c6f448ffa226f0ef56de86ce3bc2e1bab87",
+      "bytes": 345
+    },
+    "plugins/pc-recheck-planner/src/nanoagent_pc_recheck_planner.egg-info/SOURCES.txt": {
+      "sha256": "273c8f521f650eb1a6a5a515555fd5174433667decbefc4c4f8d581f726db8ed",
+      "bytes": 424
+    },
+    "plugins/pc-recheck-planner/src/nanoagent_pc_recheck_planner.egg-info/dependency_links.txt": {
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "bytes": 1
+    },
+    "plugins/pc-recheck-planner/src/nanoagent_pc_recheck_planner.egg-info/requires.txt": {
+      "sha256": "75d4e2ada88a3057d86d946a80d1751393e67a4257ba0c84743e66ce7868222a",
+      "bytes": 43
+    },
+    "plugins/pc-recheck-planner/src/nanoagent_pc_recheck_planner.egg-info/top_level.txt": {
+      "sha256": "228fdd7e5908ea1d2f65218ecd9c71e1eefa0834d200d55fbb8bf8b5563acec0",
+      "bytes": 7
+    },
+    "plugins/pc-recheck-planner/src/plugin/__init__.py": {
+      "sha256": "7520aacebc6d4fd992b14037a634771d534ddaa44550ade7114750b995f2682a",
+      "bytes": 138
+    },
+    "plugins/pc-recheck-planner/src/plugin/__main__.py": {
+      "sha256": "1cf82873d7e11ddc05473aa343f95471b33854300f600f9bd947ee5e96db2f8a",
+      "bytes": 1993
+    },
+    "plugins/pc-recheck-planner/src/plugin/planner.py": {
+      "sha256": "29d6a6d7f2569d6016ede9fe5516c6f3b8116993f3104686e999d7821fc6a465",
+      "bytes": 3353
+    },
+    "plugins/pc-recheck-planner/tests/__init__.py": {
+      "sha256": "ff85b629173a653fbd3db311c213bd8045eec8c97e446e01797453a7ca97105c",
+      "bytes": 56
+    },
+    "plugins/pc-recheck-planner/tests/cases.py": {
+      "sha256": "811e128852c9ba43f51e8888243f0e653ef3cc767e082e00c282097e2a30d2bb",
+      "bytes": 2742
+    },
+    "plugins/pc-recheck-planner/tests/test_planner.py": {
+      "sha256": "7b457359efba085b9505cc5305b07762bc525c5b2f6b3f4c77db94facfd5f733",
+      "bytes": 3440
+    },
+    "plugins/pc-recheck-planner/tests/test_verifier.py": {
+      "sha256": "35c79f9e8af5dacd0d357bdc5cb8823e3ef6c441fe90382d512494317738dbdc",
+      "bytes": 6000
+    },
+    "plugins/pc-recheck-planner/ui/renderers.css": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "plugins/pc-recheck-planner/ui/renderers.js": {
+      "sha256": "450f0af4f4c1ecc4c7180f2e364c8a59bfed69dd350fb6b47bce8641c2a37786",
+      "bytes": 19
+    },
+    "plugins/pc-recheck-planner/uv.lock": {
+      "sha256": "84f67990e0e1bf5b64b31c52909fd99ca12ddfa82c392f02c763fb6bc81b053c",
+      "bytes": 154219
+    },
+    "plugins/pc-recheck-planner/verifier/__init__.py": {
+      "sha256": "bdbb0c1165b4ab0a6135e684b06b788099653a189abf4eb03b380a5e95d05c07",
+      "bytes": 654
+    },
+    "plugins/pc-recheck-planner/verifier/checks.py": {
+      "sha256": "aadb08f46e29264deedae592621fcd13625f4f92f387396e49da99ce5d2e98bc",
+      "bytes": 290
+    },
+    "plugins/pc-recheck-planner/verifier/planner.py": {
+      "sha256": "1c8c83d3eeeb945278c95538bda6e8f1289ab571f20760976911dd25758652c4",
+      "bytes": 3845
+    }
+  }
+}

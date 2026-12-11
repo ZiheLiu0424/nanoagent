@@ -1,0 +1,251 @@
+{
+  "plugin": "pc-evidence-audit",
+  "task": "audit-evidence",
+  "sessionId": "a5f85a8e-097b-4492-92b8-82ca49a3db29",
+  "checkedAt": "2026-12-11T17:07:06.655Z",
+  "passed": true,
+  "checks": {
+    "sessionPlugin": true,
+    "finished": true,
+    "noRunError": true,
+    "publishedVersion": true,
+    "promptUnchanged": true,
+    "exactlyOneMainTask": true,
+    "onlyRequestedTask": true,
+    "noLocalTask": true,
+    "taskSucceeded": true,
+    "inputMatches": true,
+    "outputMatches": true,
+    "verifierValid": true,
+    "computeToolUsed": true,
+    "internalModelCalls": true
+  },
+  "verdict": {
+    "valid": true,
+    "score": 1,
+    "message": "All source lines, field values, statuses, and counts verified",
+    "details": {}
+  },
+  "output": {
+    "findings": [
+      {
+        "fact_id": "ok",
+        "status": "supported",
+        "observed_values": [
+          "100"
+        ]
+      },
+      {
+        "fact_id": "missing-doc",
+        "status": "missing_document",
+        "observed_values": []
+      },
+      {
+        "fact_id": "missing-page",
+        "status": "missing_page",
+        "observed_values": []
+      },
+      {
+        "fact_id": "no-quote",
+        "status": "missing_quote",
+        "observed_values": [
+          "100"
+        ]
+      },
+      {
+        "fact_id": "invented",
+        "status": "quote_mismatch",
+        "observed_values": [
+          "100"
+        ]
+      },
+      {
+        "fact_id": "wrong-key",
+        "status": "key_mismatch",
+        "observed_values": [
+          "900"
+        ]
+      },
+      {
+        "fact_id": "wrong-value",
+        "status": "value_mismatch",
+        "observed_values": [
+          "100"
+        ]
+      },
+      {
+        "fact_id": "prose",
+        "status": "malformed_quote",
+        "observed_values": [
+          "100"
+        ]
+      }
+    ],
+    "supported_count": 1,
+    "rejected_count": 7
+  },
+  "internalModelEvidence": {
+    "graphCalls": [
+      {
+        "nodeId": "calls[0]/steps[0]",
+        "kind": "agent",
+        "duration_s": 2.034854625002481,
+        "ttft_s": 0.6098554580239579,
+        "generation_s": 1.4249991669785231,
+        "output_tokens_per_second": 325.6142254341354,
+        "usage": {
+          "prompt_tokens": 1551,
+          "completion_tokens": 464,
+          "total_tokens": 2015,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 13
+        },
+        "cost": 0.00012395,
+        "error": null
+      },
+      {
+        "nodeId": "calls[0]/steps[1]",
+        "kind": "agent",
+        "duration_s": 0.937064457917586,
+        "ttft_s": 0.4184367499547079,
+        "generation_s": 0.518627707962878,
+        "output_tokens_per_second": 545.6708071221223,
+        "usage": {
+          "prompt_tokens": 2317,
+          "completion_tokens": 283,
+          "total_tokens": 2600,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 12
+        },
+        "cost": 0.00014415,
+        "error": null
+      },
+      {
+        "nodeId": "calls[0]/steps[2]",
+        "kind": "agent",
+        "duration_s": 0.8188435420161113,
+        "ttft_s": 0.5199238749919459,
+        "generation_s": 0.2989196670241654,
+        "output_tokens_per_second": 438.24483448728597,
+        "usage": {
+          "prompt_tokens": 2612,
+          "completion_tokens": 131,
+          "total_tokens": 2743,
+          "cached_tokens": 2304,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "cost": 0.0001437,
+        "error": null
+      }
+    ],
+    "streamCalls": [
+      {
+        "kind": "tool",
+        "duration_s": 2.034854625002481,
+        "ttft_s": 0.6098554580239579,
+        "generation_s": 1.4249991669785231,
+        "output_tokens_per_second": 325.6142254341354,
+        "usage": {
+          "prompt_tokens": 1551,
+          "completion_tokens": 464,
+          "total_tokens": 2015,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 13
+        },
+        "cost": 0.00012395,
+        "failed": false
+      },
+      {
+        "kind": "tool",
+        "duration_s": 0.937064457917586,
+        "ttft_s": 0.4184367499547079,
+        "generation_s": 0.518627707962878,
+        "output_tokens_per_second": 545.6708071221223,
+        "usage": {
+          "prompt_tokens": 2317,
+          "completion_tokens": 283,
+          "total_tokens": 2600,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 12
+        },
+        "cost": 0.00014415,
+        "failed": false
+      },
+      {
+        "kind": "tool",
+        "duration_s": 0.8188435420161113,
+        "ttft_s": 0.5199238749919459,
+        "generation_s": 0.2989196670241654,
+        "output_tokens_per_second": 438.24483448728597,
+        "usage": {
+          "prompt_tokens": 2612,
+          "completion_tokens": 131,
+          "total_tokens": 2743,
+          "cached_tokens": 2304,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "cost": 0.0001437,
+        "failed": false
+      }
+    ]
+  },
+  "model": "deepseek/deepseek-v4-flash-0731",
+  "providerCostUsd": 0.00067385,
+  "outerAgentCostUsd": 0.00026205,
+  "taskAgentCostUsd": 0.00041180000000000003,
+  "providerUsage": {
+    "prompt_tokens": 10421,
+    "completion_tokens": 1528,
+    "total_tokens": 11949,
+    "cached_tokens": 3840,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 44
+  },
+  "costAccounting": {
+    "source": "SSE agent/run.completed data.metrics.cost",
+    "completeCallCostUsd": 0.00067385,
+    "graphCallCostUsd": 0.00067385,
+    "totalMatchesCallSum": true,
+    "totalMatchesGraphSum": true,
+    "componentsMatchTotal": true
+  },
+  "metrics": {
+    "model": "deepseek/deepseek-v4-flash-0731",
+    "cost": 0.00026205,
+    "usage": {
+      "prompt_tokens": 3941,
+      "completion_tokens": 650,
+      "total_tokens": 4591,
+      "cached_tokens": 1536,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 19
+    },
+    "ttft_s": 0.6942827081074938,
+    "generation_s": 1.9999568338971585,
+    "duration_s": 10.555245249997824,
+    "model_s": 7.223201791988686,
+    "tools_s": 3.3314567090710625
+  },
+  "platformCalls": [
+    {
+      "at": "2026-12-11T17:07:06.252Z",
+      "kind": "app",
+      "task": null,
+      "model": "deepseek/deepseek-v4-flash-0731",
+      "cost": 0,
+      "estimated": false,
+      "inputTokens": 3941,
+      "outputTokens": 650,
+      "ttftS": 0.6942827081074938,
+      "generationS": 1.9999568338971585,
+      "durationS": 10.555245249997824
+    }
+  ],
+  "costNote": "providerCostUsd is the runtime-reported total of outer plus task model calls; do not add taskAgentCostUsd again. Persisted metrics.cost covers only the outer agent. Platform session/call costs may be zero for desktop runs. This is not an OpenRouter billing receipt or a hard spending cap."
+}

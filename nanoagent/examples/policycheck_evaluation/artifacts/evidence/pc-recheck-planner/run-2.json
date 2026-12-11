@@ -1,0 +1,271 @@
+{
+  "label": "missing-cache-propagates-without-input-changes",
+  "task": "plan-rechecks-local",
+  "runner": "tool",
+  "arguments": {
+    "nodes": [
+      {
+        "id": "a",
+        "dependencies": [],
+        "input_fields": [],
+        "cached": false
+      },
+      {
+        "id": "b",
+        "dependencies": [
+          "a"
+        ],
+        "input_fields": [],
+        "cached": true
+      },
+      {
+        "id": "unrelated",
+        "dependencies": [],
+        "input_fields": [
+          "other"
+        ],
+        "cached": true
+      }
+    ],
+    "changed_fields": []
+  },
+  "expected": {
+    "rerun_ids": [
+      "a",
+      "b"
+    ],
+    "reused_ids": [
+      "unrelated"
+    ],
+    "execution_order": [
+      "a",
+      "b"
+    ]
+  },
+  "output": {
+    "rerun_ids": [
+      "a",
+      "b"
+    ],
+    "reused_ids": [
+      "unrelated"
+    ],
+    "execution_order": [
+      "a",
+      "b"
+    ]
+  },
+  "verdict": {
+    "valid": true,
+    "score": 1.0,
+    "message": "plan is minimal, complete, and respects dependency order",
+    "details": {
+      "rerun_count": 2,
+      "reused_count": 1
+    }
+  },
+  "events": [
+    {
+      "event": "task.started",
+      "data": {
+        "task": "plan-rechecks-local"
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "input",
+          "type": "task_input",
+          "kind": "value",
+          "label": "Task input",
+          "value": {
+            "nodes": [
+              {
+                "id": "a",
+                "dependencies": [],
+                "input_fields": [],
+                "cached": false
+              },
+              {
+                "id": "b",
+                "dependencies": [
+                  "a"
+                ],
+                "input_fields": [],
+                "cached": true
+              },
+              {
+                "id": "unrelated",
+                "dependencies": [],
+                "input_fields": [
+                  "other"
+                ],
+                "cached": true
+              }
+            ],
+            "changed_fields": []
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "calls[0]",
+          "type": "tool",
+          "kind": "call",
+          "label": "compute_recheck_plan",
+          "isError": false
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "input",
+          "to": "calls[0]",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "output",
+          "type": "task_output",
+          "kind": "value",
+          "label": "Task output",
+          "value": {
+            "rerun_ids": [
+              "a",
+              "b"
+            ],
+            "reused_ids": [
+              "unrelated"
+            ],
+            "execution_order": [
+              "a",
+              "b"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "calls[0]",
+          "to": "output",
+          "relation": "generated"
+        }
+      }
+    },
+    {
+      "event": "task.result",
+      "data": {
+        "response": {
+          "rerun_ids": [
+            "a",
+            "b"
+          ],
+          "reused_ids": [
+            "unrelated"
+          ],
+          "execution_order": [
+            "a",
+            "b"
+          ]
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "verify",
+          "type": "verifier",
+          "kind": "call",
+          "label": "Output check",
+          "isError": false
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "input",
+          "to": "verify",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "output",
+          "to": "verify",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "verdict",
+          "type": "verdict",
+          "kind": "value",
+          "label": "Verdict",
+          "value": {
+            "valid": true,
+            "score": 1.0,
+            "message": "plan is minimal, complete, and respects dependency order",
+            "details": {
+              "rerun_count": 2,
+              "reused_count": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "verify",
+          "to": "verdict",
+          "relation": "generated"
+        }
+      }
+    },
+    {
+      "event": "task.verdict",
+      "data": {
+        "valid": true,
+        "score": 1.0,
+        "message": "plan is minimal, complete, and respects dependency order",
+        "details": {
+          "rerun_count": 2,
+          "reused_count": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+$ '/Users/ziheliu/Documents/ChatGPT/Policy Check/.tools/runtime/bin/uv' run --offline --frozen --extra dev ruff check .
+All checks passed!

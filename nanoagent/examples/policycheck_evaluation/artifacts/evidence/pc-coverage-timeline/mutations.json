@@ -1,0 +1,2609 @@
+[
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "CoverageOutput is missing field(s): resolutions"
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "CoverageOutput is not a CoverageOutput mapping: []"
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.missing-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "result must contain each input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.duplicate-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        },
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "result must contain each input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.0.claim_id.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before__forged",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "result must contain each input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.0.status.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected__forged",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "CoverageOutput.resolutions[0].status: 'selected__forged' is not a valid ResolutionStatus"
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.0.candidate_version_ids.missing-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "active base candidate IDs differ",
+      "details": {
+        "claim_id": "before"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.0.candidate_version_ids.duplicate-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1",
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "active base candidate IDs differ",
+      "details": {
+        "claim_id": "before"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.0.candidate_version_ids.0.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1__forged"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "active base candidate IDs differ",
+      "details": {
+        "claim_id": "before"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.0.version_id.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1__forged",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "selected base or active endorsement IDs differ",
+      "details": {
+        "claim_id": "before"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.0.endorsement_ids.missing-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "selected base or active endorsement IDs differ",
+      "details": {
+        "claim_id": "before"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.0.endorsement_ids.duplicate-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1",
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "selected base or active endorsement IDs differ",
+      "details": {
+        "claim_id": "before"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.0.endorsement_ids.0.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1__forged"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "selected base or active endorsement IDs differ",
+      "details": {
+        "claim_id": "before"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.0.terms.deductible_cents.one-unit-error",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5001,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "resolved terms do not follow base terms and active overrides",
+      "details": {
+        "claim_id": "before"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.0.terms.coinsurance_bps.one-unit-error",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2001,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "resolved terms do not follow base terms and active overrides",
+      "details": {
+        "claim_id": "before"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.0.terms.limit_cents.one-unit-error",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100001
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "resolved terms do not follow base terms and active overrides",
+      "details": {
+        "claim_id": "before"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.1.claim_id.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary__forged",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "result must contain each input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.1.status.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected__forged",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "CoverageOutput.resolutions[1].status: 'selected__forged' is not a valid ResolutionStatus"
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.1.candidate_version_ids.missing-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "active base candidate IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.1.candidate_version_ids.duplicate-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2",
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "active base candidate IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.1.candidate_version_ids.0.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2__forged"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "active base candidate IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.1.version_id.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2__forged",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "selected base or active endorsement IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.1.endorsement_ids.missing-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "selected base or active endorsement IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.1.endorsement_ids.duplicate-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2",
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "selected base or active endorsement IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.1.endorsement_ids.0.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1__forged",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "selected base or active endorsement IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.1.endorsement_ids.1.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2__forged"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "selected base or active endorsement IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.1.terms.deductible_cents.one-unit-error",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5001,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "resolved terms do not follow base terms and active overrides",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.1.terms.coinsurance_bps.one-unit-error",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1501,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "resolved terms do not follow base terms and active overrides",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.1.terms.limit_cents.one-unit-error",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120001
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "resolved terms do not follow base terms and active overrides",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.2.claim_id.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing__forged",
+          "status": "missing",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "result must contain each input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "version-transition-and-no-coverage",
+    "mutation": "resolutions.2.status.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "before",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v1"
+          ],
+          "version_id": "v1",
+          "endorsement_ids": [
+            "e1"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 100000
+          }
+        },
+        {
+          "claim_id": "boundary",
+          "status": "selected",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [],
+          "terms": {
+            "deductible_cents": 5000,
+            "coinsurance_bps": 1500,
+            "limit_cents": 120000
+          }
+        },
+        {
+          "claim_id": "missing",
+          "status": "missing__forged",
+          "candidate_version_ids": [],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "CoverageOutput.resolutions[2].status: 'missing__forged' is not a valid ResolutionStatus"
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "CoverageOutput is missing field(s): resolutions"
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "CoverageOutput is not a CoverageOutput mapping: []"
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "resolutions.missing-member",
+    "candidate": {
+      "resolutions": []
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "result must contain each input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "resolutions.duplicate-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "endorsement_conflict",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "conflicting_fields": [
+            "deductible_cents"
+          ],
+          "terms": null
+        },
+        {
+          "claim_id": "boundary",
+          "status": "endorsement_conflict",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "conflicting_fields": [
+            "deductible_cents"
+          ],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "result must contain each input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "resolutions.0.claim_id.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary__forged",
+          "status": "endorsement_conflict",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "conflicting_fields": [
+            "deductible_cents"
+          ],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "result must contain each input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "resolutions.0.status.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "endorsement_conflict__forged",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "conflicting_fields": [
+            "deductible_cents"
+          ],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "CoverageOutput.resolutions[0].status: 'endorsement_conflict__forged' is not a valid ResolutionStatus"
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "resolutions.0.candidate_version_ids.missing-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "endorsement_conflict",
+          "candidate_version_ids": [],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "conflicting_fields": [
+            "deductible_cents"
+          ],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "active base candidate IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "resolutions.0.candidate_version_ids.duplicate-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "endorsement_conflict",
+          "candidate_version_ids": [
+            "v2",
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "conflicting_fields": [
+            "deductible_cents"
+          ],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "active base candidate IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "resolutions.0.candidate_version_ids.0.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "endorsement_conflict",
+          "candidate_version_ids": [
+            "v2__forged"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "conflicting_fields": [
+            "deductible_cents"
+          ],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "active base candidate IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "resolutions.0.version_id.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "endorsement_conflict",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2__forged",
+          "endorsement_ids": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "conflicting_fields": [
+            "deductible_cents"
+          ],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "selected base or active endorsement IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "resolutions.0.endorsement_ids.missing-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "endorsement_conflict",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2"
+          ],
+          "conflicting_fields": [
+            "deductible_cents"
+          ],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "selected base or active endorsement IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "resolutions.0.endorsement_ids.duplicate-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "endorsement_conflict",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2",
+            "e3",
+            "e1"
+          ],
+          "conflicting_fields": [
+            "deductible_cents"
+          ],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "selected base or active endorsement IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "resolutions.0.endorsement_ids.0.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "endorsement_conflict",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1__forged",
+            "e2",
+            "e3"
+          ],
+          "conflicting_fields": [
+            "deductible_cents"
+          ],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "selected base or active endorsement IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "resolutions.0.endorsement_ids.1.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "endorsement_conflict",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2__forged",
+            "e3"
+          ],
+          "conflicting_fields": [
+            "deductible_cents"
+          ],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "selected base or active endorsement IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "resolutions.0.endorsement_ids.2.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "endorsement_conflict",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2",
+            "e3__forged"
+          ],
+          "conflicting_fields": [
+            "deductible_cents"
+          ],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "selected base or active endorsement IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "resolutions.0.conflicting_fields.missing-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "endorsement_conflict",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "conflicting simultaneous overrides must remain unresolved",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "resolutions.0.conflicting_fields.duplicate-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "endorsement_conflict",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "conflicting_fields": [
+            "deductible_cents",
+            "deductible_cents"
+          ],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "conflicting simultaneous overrides must remain unresolved",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "contradictory-active-endorsements",
+    "mutation": "resolutions.0.conflicting_fields.0.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "endorsement_conflict",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": "v2",
+          "endorsement_ids": [
+            "e1",
+            "e2",
+            "e3"
+          ],
+          "conflicting_fields": [
+            "deductible_cents__forged"
+          ],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "CoverageOutput.resolutions[0].conflicting_fields[0]: 'deductible_cents__forged' is not a valid TermField"
+  },
+  {
+    "case": "overlapping-base-versions",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "overlapping-base-versions",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "CoverageOutput is missing field(s): resolutions"
+  },
+  {
+    "case": "overlapping-base-versions",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "CoverageOutput is not a CoverageOutput mapping: []"
+  },
+  {
+    "case": "overlapping-base-versions",
+    "mutation": "resolutions.missing-member",
+    "candidate": {
+      "resolutions": []
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "result must contain each input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "overlapping-base-versions",
+    "mutation": "resolutions.duplicate-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "overlap",
+          "candidate_version_ids": [
+            "v2",
+            "v3"
+          ],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        },
+        {
+          "claim_id": "boundary",
+          "status": "overlap",
+          "candidate_version_ids": [
+            "v2",
+            "v3"
+          ],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "result must contain each input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "overlapping-base-versions",
+    "mutation": "resolutions.0.claim_id.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary__forged",
+          "status": "overlap",
+          "candidate_version_ids": [
+            "v2",
+            "v3"
+          ],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "result must contain each input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "overlapping-base-versions",
+    "mutation": "resolutions.0.status.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "overlap__forged",
+          "candidate_version_ids": [
+            "v2",
+            "v3"
+          ],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "CoverageOutput.resolutions[0].status: 'overlap__forged' is not a valid ResolutionStatus"
+  },
+  {
+    "case": "overlapping-base-versions",
+    "mutation": "resolutions.0.candidate_version_ids.missing-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "overlap",
+          "candidate_version_ids": [
+            "v2"
+          ],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "active base candidate IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "overlapping-base-versions",
+    "mutation": "resolutions.0.candidate_version_ids.duplicate-member",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "overlap",
+          "candidate_version_ids": [
+            "v2",
+            "v3",
+            "v2"
+          ],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "active base candidate IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "overlapping-base-versions",
+    "mutation": "resolutions.0.candidate_version_ids.0.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "overlap",
+          "candidate_version_ids": [
+            "v2__forged",
+            "v3"
+          ],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "active base candidate IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  },
+  {
+    "case": "overlapping-base-versions",
+    "mutation": "resolutions.0.candidate_version_ids.1.fabricated-string",
+    "candidate": {
+      "resolutions": [
+        {
+          "claim_id": "boundary",
+          "status": "overlap",
+          "candidate_version_ids": [
+            "v2",
+            "v3__forged"
+          ],
+          "version_id": null,
+          "endorsement_ids": [],
+          "conflicting_fields": [],
+          "terms": null
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "active base candidate IDs differ",
+      "details": {
+        "claim_id": "boundary"
+      }
+    }
+  }
+]

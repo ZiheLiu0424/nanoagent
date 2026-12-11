@@ -1,0 +1,524 @@
+{
+  "cases": [
+    {
+      "case_id": "pc-coverage-timeline.development.00.A",
+      "input_valid": true,
+      "message": "every coverage resolution matches the independent temporal audit",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-claim-allocation.development.00.A",
+      "input_valid": true,
+      "message": "all components match independent Decimal arithmetic",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-payment-ledger.development.00.A",
+      "input_valid": true,
+      "message": "Every claim, cent, classification, and event ID verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-evidence-audit.development.00.A",
+      "input_valid": true,
+      "message": "All source lines, field values, statuses, and counts verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-recheck-planner.development.00.A",
+      "input_valid": true,
+      "message": "plan is minimal, complete, and respects dependency order",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-coverage-timeline.evaluation.00.A",
+      "input_valid": true,
+      "message": "every coverage resolution matches the independent temporal audit",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-coverage-timeline.evaluation.00.A_changed",
+      "input_valid": true,
+      "message": "every coverage resolution matches the independent temporal audit",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-coverage-timeline.evaluation.01.A",
+      "input_valid": true,
+      "message": "every coverage resolution matches the independent temporal audit",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-coverage-timeline.evaluation.01.A_changed",
+      "input_valid": true,
+      "message": "every coverage resolution matches the independent temporal audit",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-coverage-timeline.evaluation.02.A",
+      "input_valid": true,
+      "message": "every coverage resolution matches the independent temporal audit",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-coverage-timeline.evaluation.02.A_changed",
+      "input_valid": true,
+      "message": "every coverage resolution matches the independent temporal audit",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-coverage-timeline.evaluation.03.A",
+      "input_valid": true,
+      "message": "every coverage resolution matches the independent temporal audit",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-coverage-timeline.evaluation.03.A_changed",
+      "input_valid": true,
+      "message": "every coverage resolution matches the independent temporal audit",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-coverage-timeline.evaluation.04.A",
+      "input_valid": true,
+      "message": "every coverage resolution matches the independent temporal audit",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-coverage-timeline.evaluation.04.A_changed",
+      "input_valid": true,
+      "message": "every coverage resolution matches the independent temporal audit",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-claim-allocation.evaluation.00.A",
+      "input_valid": true,
+      "message": "all components match independent Decimal arithmetic",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-claim-allocation.evaluation.00.A_changed",
+      "input_valid": true,
+      "message": "all components match independent Decimal arithmetic",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-claim-allocation.evaluation.01.A",
+      "input_valid": true,
+      "message": "all components match independent Decimal arithmetic",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-claim-allocation.evaluation.01.A_changed",
+      "input_valid": true,
+      "message": "all components match independent Decimal arithmetic",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-claim-allocation.evaluation.02.A",
+      "input_valid": true,
+      "message": "all components match independent Decimal arithmetic",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-claim-allocation.evaluation.02.A_changed",
+      "input_valid": true,
+      "message": "all components match independent Decimal arithmetic",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-claim-allocation.evaluation.03.A",
+      "input_valid": true,
+      "message": "all components match independent Decimal arithmetic",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-claim-allocation.evaluation.03.A_changed",
+      "input_valid": true,
+      "message": "all components match independent Decimal arithmetic",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-claim-allocation.evaluation.04.A",
+      "input_valid": true,
+      "message": "all components match independent Decimal arithmetic",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-claim-allocation.evaluation.04.A_changed",
+      "input_valid": true,
+      "message": "all components match independent Decimal arithmetic",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-payment-ledger.evaluation.00.A",
+      "input_valid": true,
+      "message": "Every claim, cent, classification, and event ID verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-payment-ledger.evaluation.00.A_changed",
+      "input_valid": true,
+      "message": "Every claim, cent, classification, and event ID verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-payment-ledger.evaluation.01.A",
+      "input_valid": true,
+      "message": "Every claim, cent, classification, and event ID verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-payment-ledger.evaluation.01.A_changed",
+      "input_valid": true,
+      "message": "Every claim, cent, classification, and event ID verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-payment-ledger.evaluation.02.A",
+      "input_valid": true,
+      "message": "Every claim, cent, classification, and event ID verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-payment-ledger.evaluation.02.A_changed",
+      "input_valid": true,
+      "message": "Every claim, cent, classification, and event ID verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-payment-ledger.evaluation.03.A",
+      "input_valid": true,
+      "message": "Every claim, cent, classification, and event ID verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-payment-ledger.evaluation.03.A_changed",
+      "input_valid": true,
+      "message": "Every claim, cent, classification, and event ID verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-payment-ledger.evaluation.04.A",
+      "input_valid": true,
+      "message": "Every claim, cent, classification, and event ID verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-payment-ledger.evaluation.04.A_changed",
+      "input_valid": true,
+      "message": "Every claim, cent, classification, and event ID verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-evidence-audit.evaluation.00.A",
+      "input_valid": true,
+      "message": "All source lines, field values, statuses, and counts verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-evidence-audit.evaluation.00.A_changed",
+      "input_valid": true,
+      "message": "All source lines, field values, statuses, and counts verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-evidence-audit.evaluation.01.A",
+      "input_valid": true,
+      "message": "All source lines, field values, statuses, and counts verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-evidence-audit.evaluation.01.A_changed",
+      "input_valid": true,
+      "message": "All source lines, field values, statuses, and counts verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-evidence-audit.evaluation.02.A",
+      "input_valid": true,
+      "message": "All source lines, field values, statuses, and counts verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-evidence-audit.evaluation.02.A_changed",
+      "input_valid": true,
+      "message": "All source lines, field values, statuses, and counts verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-evidence-audit.evaluation.03.A",
+      "input_valid": true,
+      "message": "All source lines, field values, statuses, and counts verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-evidence-audit.evaluation.03.A_changed",
+      "input_valid": true,
+      "message": "All source lines, field values, statuses, and counts verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-evidence-audit.evaluation.04.A",
+      "input_valid": true,
+      "message": "All source lines, field values, statuses, and counts verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-evidence-audit.evaluation.04.A_changed",
+      "input_valid": true,
+      "message": "All source lines, field values, statuses, and counts verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-recheck-planner.evaluation.00.A",
+      "input_valid": true,
+      "message": "plan is minimal, complete, and respects dependency order",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-recheck-planner.evaluation.00.A_changed",
+      "input_valid": true,
+      "message": "plan is minimal, complete, and respects dependency order",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-recheck-planner.evaluation.01.A",
+      "input_valid": true,
+      "message": "plan is minimal, complete, and respects dependency order",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-recheck-planner.evaluation.01.A_changed",
+      "input_valid": true,
+      "message": "plan is minimal, complete, and respects dependency order",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-recheck-planner.evaluation.02.A",
+      "input_valid": true,
+      "message": "plan is minimal, complete, and respects dependency order",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-recheck-planner.evaluation.02.A_changed",
+      "input_valid": true,
+      "message": "plan is minimal, complete, and respects dependency order",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-recheck-planner.evaluation.03.A",
+      "input_valid": true,
+      "message": "plan is minimal, complete, and respects dependency order",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-recheck-planner.evaluation.03.A_changed",
+      "input_valid": true,
+      "message": "plan is minimal, complete, and respects dependency order",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-recheck-planner.evaluation.04.A",
+      "input_valid": true,
+      "message": "plan is minimal, complete, and respects dependency order",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-recheck-planner.evaluation.04.A_changed",
+      "input_valid": true,
+      "message": "plan is minimal, complete, and respects dependency order",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-coverage-timeline.control.00.A",
+      "input_valid": true,
+      "message": "every coverage resolution matches the independent temporal audit",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-claim-allocation.control.00.A",
+      "input_valid": true,
+      "message": "all components match independent Decimal arithmetic",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-payment-ledger.control.00.A",
+      "input_valid": true,
+      "message": "Every claim, cent, classification, and event ID verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-evidence-audit.control.00.A",
+      "input_valid": true,
+      "message": "All source lines, field values, statuses, and counts verified",
+      "output_valid": true,
+      "score": 1.0
+    },
+    {
+      "case_id": "pc-recheck-planner.control.00.A",
+      "input_valid": true,
+      "message": "plan is minimal, complete, and respects dependency order",
+      "output_valid": true,
+      "score": 1.0
+    }
+  ],
+  "changed_output_pairs": 25,
+  "negative_controls": [
+    {
+      "case_id": "pc-coverage-timeline.development.00.A",
+      "kind": "invalid_semantic_input",
+      "message": "invalid event date",
+      "rejected": true
+    },
+    {
+      "case_id": "pc-coverage-timeline.development.00.A",
+      "kind": "malformed_input",
+      "layer": "contract",
+      "message": "CoverageInput.policies is not a list: 'a collection must not be a string'",
+      "rejected": true
+    },
+    {
+      "case_id": "pc-coverage-timeline.development.00.A",
+      "kind": "forged_typed_output",
+      "message": "resolved terms do not follow base terms and active overrides",
+      "rejected": true
+    },
+    {
+      "case_id": "pc-claim-allocation.development.00.A",
+      "kind": "invalid_semantic_input",
+      "message": "invalid line identifier or money",
+      "rejected": true
+    },
+    {
+      "case_id": "pc-claim-allocation.development.00.A",
+      "kind": "malformed_input",
+      "layer": "contract",
+      "message": "AllocationInput.claims is not a list: 'a collection must not be a string'",
+      "rejected": true
+    },
+    {
+      "case_id": "pc-claim-allocation.development.00.A",
+      "kind": "forged_typed_output",
+      "message": "allocation has an incorrect monetary component",
+      "rejected": true
+    },
+    {
+      "case_id": "pc-payment-ledger.development.00.A",
+      "kind": "invalid_semantic_input",
+      "message": "Invalid event cents",
+      "rejected": true
+    },
+    {
+      "case_id": "pc-payment-ledger.development.00.A",
+      "kind": "malformed_input",
+      "layer": "contract",
+      "message": "LedgerInput.claims is not a list: 'a collection must not be a string'",
+      "rejected": true
+    },
+    {
+      "case_id": "pc-payment-ledger.development.00.A",
+      "kind": "forged_typed_output",
+      "message": "Incorrect integer-cent balance",
+      "rejected": true
+    },
+    {
+      "case_id": "pc-evidence-audit.development.00.A",
+      "kind": "invalid_semantic_input",
+      "message": "Invalid page number",
+      "rejected": true
+    },
+    {
+      "case_id": "pc-evidence-audit.development.00.A",
+      "kind": "malformed_input",
+      "layer": "contract",
+      "message": "AuditInput.documents is not a list: 'a collection must not be a string'",
+      "rejected": true
+    },
+    {
+      "case_id": "pc-evidence-audit.development.00.A",
+      "kind": "forged_typed_output",
+      "message": "Incorrect summary counts",
+      "rejected": true
+    },
+    {
+      "case_id": "pc-recheck-planner.development.00.A",
+      "kind": "invalid_semantic_input",
+      "message": "self dependency is invalid",
+      "rejected": true
+    },
+    {
+      "case_id": "pc-recheck-planner.development.00.A",
+      "kind": "malformed_input",
+      "layer": "contract",
+      "message": "RecheckInput.nodes is not a list: 'a collection must not be a string'",
+      "rejected": true
+    },
+    {
+      "case_id": "pc-recheck-planner.development.00.A",
+      "kind": "forged_typed_output",
+      "message": "rerun_ids is not the exact minimal invalidation set",
+      "rejected": true
+    }
+  ],
+  "safety_controls_rejected": 15,
+  "valid_input_count": 60
+}

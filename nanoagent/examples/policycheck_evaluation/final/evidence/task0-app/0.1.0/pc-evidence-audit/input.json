@@ -1,0 +1,143 @@
+{
+  "plugin": "pc-evidence-audit",
+  "task": "audit-evidence",
+  "version": "0.1.0",
+  "source": "/Users/ziheliu/Documents/ChatGPT/Policy Check/artifacts/evidence/pc-evidence-audit/run-0.json",
+  "arguments": {
+    "documents": [
+      {
+        "document_id": "policy",
+        "pages": [
+          {
+            "page": 1,
+            "text": "deductible=100\nlimit=900\nPolicy summary"
+          }
+        ]
+      }
+    ],
+    "facts": [
+      {
+        "fact_id": "ok",
+        "document_id": "policy",
+        "page": 1,
+        "key": "deductible",
+        "value": "100",
+        "quote": "deductible=100"
+      },
+      {
+        "fact_id": "missing-doc",
+        "document_id": "absent",
+        "page": 1,
+        "key": "deductible",
+        "value": "100",
+        "quote": "deductible=100"
+      },
+      {
+        "fact_id": "missing-page",
+        "document_id": "policy",
+        "page": 2,
+        "key": "deductible",
+        "value": "100",
+        "quote": "deductible=100"
+      },
+      {
+        "fact_id": "no-quote",
+        "document_id": "policy",
+        "page": 1,
+        "key": "deductible",
+        "value": "100",
+        "quote": ""
+      },
+      {
+        "fact_id": "invented",
+        "document_id": "policy",
+        "page": 1,
+        "key": "deductible",
+        "value": "100",
+        "quote": "deductible=101"
+      },
+      {
+        "fact_id": "wrong-key",
+        "document_id": "policy",
+        "page": 1,
+        "key": "limit",
+        "value": "100",
+        "quote": "deductible=100"
+      },
+      {
+        "fact_id": "wrong-value",
+        "document_id": "policy",
+        "page": 1,
+        "key": "deductible",
+        "value": "101",
+        "quote": "deductible=100"
+      },
+      {
+        "fact_id": "prose",
+        "document_id": "policy",
+        "page": 1,
+        "key": "deductible",
+        "value": "100",
+        "quote": "Policy summary"
+      }
+    ]
+  },
+  "expected": {
+    "findings": [
+      {
+        "fact_id": "ok",
+        "status": "supported",
+        "observed_values": [
+          "100"
+        ]
+      },
+      {
+        "fact_id": "missing-doc",
+        "status": "missing_document",
+        "observed_values": []
+      },
+      {
+        "fact_id": "missing-page",
+        "status": "missing_page",
+        "observed_values": []
+      },
+      {
+        "fact_id": "no-quote",
+        "status": "missing_quote",
+        "observed_values": [
+          "100"
+        ]
+      },
+      {
+        "fact_id": "invented",
+        "status": "quote_mismatch",
+        "observed_values": [
+          "100"
+        ]
+      },
+      {
+        "fact_id": "wrong-key",
+        "status": "key_mismatch",
+        "observed_values": [
+          "900"
+        ]
+      },
+      {
+        "fact_id": "wrong-value",
+        "status": "value_mismatch",
+        "observed_values": [
+          "100"
+        ]
+      },
+      {
+        "fact_id": "prose",
+        "status": "malformed_quote",
+        "observed_values": [
+          "100"
+        ]
+      }
+    ],
+    "supported_count": 1,
+    "rejected_count": 7
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "spec": "nanoagent.plugin/v0001",
+  "id": "pc-recheck-planner",
+  "name": "PolicyCheck Recheck Planner",
+  "version": "0.1.0",
+  "status": "ready",
+  "runtime": {
+    "type": "mcp_stdio",
+    "command": [
+      "uv",
+      "run",
+      "--frozen",
+      "python",
+      "-m",
+      "plugin"
+    ]
+  },
+  "env": [],
+  "permissions": {
+    "network": {
+      "hosts": []
+    },
+    "filesystem": {
+      "write": [
+        "workspace"
+      ]
+    }
+  },
+  "product": {
+    "tagline": "Recheck only the results that a change can invalidate.",
+    "summary": "PolicyCheck Recheck Planner takes an explicit dependency graph, cache availability, and changed input fields. It computes the smallest safe rerun set and verifies that every rerun executes after its affected dependencies. All examples are synthetic, offline, and reproducible.",
+    "highlights": [
+      "Distinguishes a downstream change from a change to a shared ancestor.",
+      "Propagates both changed inputs and missing cache entries through the graph.",
+      "Accepts every legal execution order while rejecting missing or excessive work."
+    ],
+    "steps": [
+      "Describe each check, its dependencies, direct input fields, and cache state.",
+      "List the input fields that changed and run either task.",
+      "Inspect the minimal rerun set, reusable results, and verified execution order."
+    ],
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4IiBmaWxsPSIjMTQyRDNFIi8+PHBhdGggZD0iTTM1IDM0TDkyIDYzTDM1IDk1TTM1IDM0Vjk1IiBmaWxsPSJub25lIiBzdHJva2U9IiM2REQ3QjkiIHN0cm9rZS13aWR0aD0iNyIvPjxjaXJjbGUgY3g9IjM1IiBjeT0iMzQiIHI9IjEzIiBmaWxsPSIjRjlDOTY5Ii8+PGNpcmNsZSBjeD0iOTIiIGN5PSI2MyIgcj0iMTMiIGZpbGw9IiNGOUM5NjkiLz48Y2lyY2xlIGN4PSIzNSIgY3k9Ijk1IiByPSIxMyIgZmlsbD0iIzZERDdCOSIvPjwvc3ZnPgo="
+  },
+  "tools": [
+    {
+      "name": "compute_recheck_plan",
+      "description": "Compute the exact minimal invalidation closure and a legal execution order for a dependency graph.",
+      "input": "RecheckInput",
+      "output": "RecheckOutput"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "plan-rechecks",
+      "description": "Use a deterministic tool to plan exactly which cached checks must run again.",
+      "runner": "agent",
+      "tools": [
+        "compute_recheck_plan"
+      ],
+      "input": "RecheckInput",
+      "output": "RecheckOutput",
+      "reference": null,
+      "instructions": "Pass the supplied nodes and changed_fields unchanged to compute_recheck_plan. A node must rerun if it directly reads a changed field, lacks a cached result, or depends transitively on another node that must rerun. Reuse every other cached node. Submit the tool's typed output without inventing or dropping IDs. execution_order includes each rerun node exactly once after its rerun dependencies. Graph nodes, dependency lists, field lists and changed_fields must have unique nonempty names with no surrounding whitespace; the graph must be acyclic."
+    },
+    {
+      "id": "plan-rechecks-local",
+      "description": "Compute and independently verify a minimal recheck plan without a model.",
+      "runner": "tool",
+      "tools": [
+        "compute_recheck_plan"
+      ],
+      "input": "RecheckInput",
+      "output": "RecheckOutput",
+      "reference": null,
+      "instructions": "Run compute_recheck_plan on the supplied graph. Return its exact minimal rerun set, the complementary reusable cached set, and a valid rerun execution order."
+    }
+  ]
+}

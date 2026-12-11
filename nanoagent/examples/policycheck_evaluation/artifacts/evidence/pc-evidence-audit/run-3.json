@@ -1,0 +1,184 @@
+{
+  "label": "empty-evidence",
+  "task": "audit-evidence-local",
+  "runner": "tool",
+  "arguments": {
+    "documents": [],
+    "facts": []
+  },
+  "expected": {
+    "findings": [],
+    "supported_count": 0,
+    "rejected_count": 0
+  },
+  "output": {
+    "findings": [],
+    "supported_count": 0,
+    "rejected_count": 0
+  },
+  "verdict": {
+    "valid": true,
+    "score": 1.0,
+    "message": "All source lines, field values, statuses, and counts verified",
+    "details": {}
+  },
+  "events": [
+    {
+      "event": "task.started",
+      "data": {
+        "task": "audit-evidence-local"
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "input",
+          "type": "task_input",
+          "kind": "value",
+          "label": "Task input",
+          "value": {
+            "documents": [],
+            "facts": []
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "calls[0]",
+          "type": "tool",
+          "kind": "call",
+          "label": "audit_evidence",
+          "isError": false
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "input",
+          "to": "calls[0]",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "output",
+          "type": "task_output",
+          "kind": "value",
+          "label": "Task output",
+          "value": {
+            "findings": [],
+            "supported_count": 0,
+            "rejected_count": 0
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "calls[0]",
+          "to": "output",
+          "relation": "generated"
+        }
+      }
+    },
+    {
+      "event": "task.result",
+      "data": {
+        "response": {
+          "findings": [],
+          "supported_count": 0,
+          "rejected_count": 0
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "verify",
+          "type": "verifier",
+          "kind": "call",
+          "label": "Output check",
+          "isError": false
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "input",
+          "to": "verify",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "output",
+          "to": "verify",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "verdict",
+          "type": "verdict",
+          "kind": "value",
+          "label": "Verdict",
+          "value": {
+            "valid": true,
+            "score": 1.0,
+            "message": "All source lines, field values, statuses, and counts verified",
+            "details": {}
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "verify",
+          "to": "verdict",
+          "relation": "generated"
+        }
+      }
+    },
+    {
+      "event": "task.verdict",
+      "data": {
+        "valid": true,
+        "score": 1.0,
+        "message": "All source lines, field values, statuses, and counts verified",
+        "details": {}
+      }
+    }
+  ]
+}

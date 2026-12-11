@@ -1,0 +1,3 @@
+$ '/Users/ziheliu/Documents/ChatGPT/Policy Check/.tools/runtime/bin/uv' run --offline --frozen --extra dev pytest -q '--junitxml=/Users/ziheliu/Documents/ChatGPT/Policy Check/artifacts/evidence/pc-evidence-audit/pytest.xml'
+..................................................                       [100%]
+50 passed in 0.27s

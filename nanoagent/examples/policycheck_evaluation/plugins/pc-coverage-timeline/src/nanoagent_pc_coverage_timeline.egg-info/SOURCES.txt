@@ -1,0 +1,13 @@
+LICENSE
+README.md
+pyproject.toml
+src/nanoagent_pc_coverage_timeline.egg-info/PKG-INFO
+src/nanoagent_pc_coverage_timeline.egg-info/SOURCES.txt
+src/nanoagent_pc_coverage_timeline.egg-info/dependency_links.txt
+src/nanoagent_pc_coverage_timeline.egg-info/requires.txt
+src/nanoagent_pc_coverage_timeline.egg-info/top_level.txt
+src/plugin/__init__.py
+src/plugin/__main__.py
+src/plugin/coverage.py
+tests/test_coverage.py
+tests/test_verifier.py

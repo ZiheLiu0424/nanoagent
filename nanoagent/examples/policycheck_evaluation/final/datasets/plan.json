@@ -1,0 +1,1236 @@
+{
+  "arms": [
+    "baseline",
+    "modified"
+  ],
+  "comparison_unit": "whole_sequence_including_warmup",
+  "execution_notes": [
+    "Both arms receive identical arguments and prompt; never send oracle files to a model.",
+    "Use a new cache per sequence/trial/model; include every warmup in totals.",
+    "Counterbalance arm order by trial; never mix cached results across models.",
+    "The control is a single fresh request per task/model/arm, not a repeated-trial estimate."
+  ],
+  "model_assignment_note": "Replace slots with exact available model IDs and freeze settings before runs.",
+  "model_ids_frozen": false,
+  "model_slots": [
+    "model_1",
+    "model_2"
+  ],
+  "paired_sequences": [
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-coverage-timeline.evaluation.00.A",
+        "pc-coverage-timeline.evaluation.00.A",
+        "pc-coverage-timeline.evaluation.00.A_changed",
+        "pc-coverage-timeline.evaluation.00.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-coverage-timeline",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-coverage-timeline.t0",
+      "trial": 0
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-coverage-timeline.evaluation.01.A",
+        "pc-coverage-timeline.evaluation.01.A",
+        "pc-coverage-timeline.evaluation.01.A_changed",
+        "pc-coverage-timeline.evaluation.01.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-coverage-timeline",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-coverage-timeline.t1",
+      "trial": 1
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-coverage-timeline.evaluation.02.A",
+        "pc-coverage-timeline.evaluation.02.A",
+        "pc-coverage-timeline.evaluation.02.A_changed",
+        "pc-coverage-timeline.evaluation.02.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-coverage-timeline",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-coverage-timeline.t2",
+      "trial": 2
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-coverage-timeline.evaluation.03.A",
+        "pc-coverage-timeline.evaluation.03.A",
+        "pc-coverage-timeline.evaluation.03.A_changed",
+        "pc-coverage-timeline.evaluation.03.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-coverage-timeline",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-coverage-timeline.t3",
+      "trial": 3
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-coverage-timeline.evaluation.04.A",
+        "pc-coverage-timeline.evaluation.04.A",
+        "pc-coverage-timeline.evaluation.04.A_changed",
+        "pc-coverage-timeline.evaluation.04.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-coverage-timeline",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-coverage-timeline.t4",
+      "trial": 4
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-claim-allocation.evaluation.00.A",
+        "pc-claim-allocation.evaluation.00.A",
+        "pc-claim-allocation.evaluation.00.A_changed",
+        "pc-claim-allocation.evaluation.00.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-claim-allocation",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-claim-allocation.t0",
+      "trial": 0
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-claim-allocation.evaluation.01.A",
+        "pc-claim-allocation.evaluation.01.A",
+        "pc-claim-allocation.evaluation.01.A_changed",
+        "pc-claim-allocation.evaluation.01.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-claim-allocation",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-claim-allocation.t1",
+      "trial": 1
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-claim-allocation.evaluation.02.A",
+        "pc-claim-allocation.evaluation.02.A",
+        "pc-claim-allocation.evaluation.02.A_changed",
+        "pc-claim-allocation.evaluation.02.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-claim-allocation",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-claim-allocation.t2",
+      "trial": 2
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-claim-allocation.evaluation.03.A",
+        "pc-claim-allocation.evaluation.03.A",
+        "pc-claim-allocation.evaluation.03.A_changed",
+        "pc-claim-allocation.evaluation.03.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-claim-allocation",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-claim-allocation.t3",
+      "trial": 3
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-claim-allocation.evaluation.04.A",
+        "pc-claim-allocation.evaluation.04.A",
+        "pc-claim-allocation.evaluation.04.A_changed",
+        "pc-claim-allocation.evaluation.04.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-claim-allocation",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-claim-allocation.t4",
+      "trial": 4
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-payment-ledger.evaluation.00.A",
+        "pc-payment-ledger.evaluation.00.A",
+        "pc-payment-ledger.evaluation.00.A_changed",
+        "pc-payment-ledger.evaluation.00.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-payment-ledger",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-payment-ledger.t0",
+      "trial": 0
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-payment-ledger.evaluation.01.A",
+        "pc-payment-ledger.evaluation.01.A",
+        "pc-payment-ledger.evaluation.01.A_changed",
+        "pc-payment-ledger.evaluation.01.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-payment-ledger",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-payment-ledger.t1",
+      "trial": 1
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-payment-ledger.evaluation.02.A",
+        "pc-payment-ledger.evaluation.02.A",
+        "pc-payment-ledger.evaluation.02.A_changed",
+        "pc-payment-ledger.evaluation.02.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-payment-ledger",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-payment-ledger.t2",
+      "trial": 2
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-payment-ledger.evaluation.03.A",
+        "pc-payment-ledger.evaluation.03.A",
+        "pc-payment-ledger.evaluation.03.A_changed",
+        "pc-payment-ledger.evaluation.03.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-payment-ledger",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-payment-ledger.t3",
+      "trial": 3
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-payment-ledger.evaluation.04.A",
+        "pc-payment-ledger.evaluation.04.A",
+        "pc-payment-ledger.evaluation.04.A_changed",
+        "pc-payment-ledger.evaluation.04.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-payment-ledger",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-payment-ledger.t4",
+      "trial": 4
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-evidence-audit.evaluation.00.A",
+        "pc-evidence-audit.evaluation.00.A",
+        "pc-evidence-audit.evaluation.00.A_changed",
+        "pc-evidence-audit.evaluation.00.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-evidence-audit",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-evidence-audit.t0",
+      "trial": 0
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-evidence-audit.evaluation.01.A",
+        "pc-evidence-audit.evaluation.01.A",
+        "pc-evidence-audit.evaluation.01.A_changed",
+        "pc-evidence-audit.evaluation.01.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-evidence-audit",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-evidence-audit.t1",
+      "trial": 1
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-evidence-audit.evaluation.02.A",
+        "pc-evidence-audit.evaluation.02.A",
+        "pc-evidence-audit.evaluation.02.A_changed",
+        "pc-evidence-audit.evaluation.02.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-evidence-audit",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-evidence-audit.t2",
+      "trial": 2
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-evidence-audit.evaluation.03.A",
+        "pc-evidence-audit.evaluation.03.A",
+        "pc-evidence-audit.evaluation.03.A_changed",
+        "pc-evidence-audit.evaluation.03.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-evidence-audit",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-evidence-audit.t3",
+      "trial": 3
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-evidence-audit.evaluation.04.A",
+        "pc-evidence-audit.evaluation.04.A",
+        "pc-evidence-audit.evaluation.04.A_changed",
+        "pc-evidence-audit.evaluation.04.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-evidence-audit",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-evidence-audit.t4",
+      "trial": 4
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-recheck-planner.evaluation.00.A",
+        "pc-recheck-planner.evaluation.00.A",
+        "pc-recheck-planner.evaluation.00.A_changed",
+        "pc-recheck-planner.evaluation.00.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-recheck-planner",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-recheck-planner.t0",
+      "trial": 0
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-recheck-planner.evaluation.01.A",
+        "pc-recheck-planner.evaluation.01.A",
+        "pc-recheck-planner.evaluation.01.A_changed",
+        "pc-recheck-planner.evaluation.01.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-recheck-planner",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-recheck-planner.t1",
+      "trial": 1
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-recheck-planner.evaluation.02.A",
+        "pc-recheck-planner.evaluation.02.A",
+        "pc-recheck-planner.evaluation.02.A_changed",
+        "pc-recheck-planner.evaluation.02.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-recheck-planner",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-recheck-planner.t2",
+      "trial": 2
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-recheck-planner.evaluation.03.A",
+        "pc-recheck-planner.evaluation.03.A",
+        "pc-recheck-planner.evaluation.03.A_changed",
+        "pc-recheck-planner.evaluation.03.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-recheck-planner",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-recheck-planner.t3",
+      "trial": 3
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-recheck-planner.evaluation.04.A",
+        "pc-recheck-planner.evaluation.04.A",
+        "pc-recheck-planner.evaluation.04.A_changed",
+        "pc-recheck-planner.evaluation.04.A_changed"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-recheck-planner",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_1.pc-recheck-planner.t4",
+      "trial": 4
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-coverage-timeline.evaluation.00.A",
+        "pc-coverage-timeline.evaluation.00.A",
+        "pc-coverage-timeline.evaluation.00.A_changed",
+        "pc-coverage-timeline.evaluation.00.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-coverage-timeline",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-coverage-timeline.t0",
+      "trial": 0
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-coverage-timeline.evaluation.01.A",
+        "pc-coverage-timeline.evaluation.01.A",
+        "pc-coverage-timeline.evaluation.01.A_changed",
+        "pc-coverage-timeline.evaluation.01.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-coverage-timeline",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-coverage-timeline.t1",
+      "trial": 1
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-coverage-timeline.evaluation.02.A",
+        "pc-coverage-timeline.evaluation.02.A",
+        "pc-coverage-timeline.evaluation.02.A_changed",
+        "pc-coverage-timeline.evaluation.02.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-coverage-timeline",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-coverage-timeline.t2",
+      "trial": 2
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-coverage-timeline.evaluation.03.A",
+        "pc-coverage-timeline.evaluation.03.A",
+        "pc-coverage-timeline.evaluation.03.A_changed",
+        "pc-coverage-timeline.evaluation.03.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-coverage-timeline",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-coverage-timeline.t3",
+      "trial": 3
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-coverage-timeline.evaluation.04.A",
+        "pc-coverage-timeline.evaluation.04.A",
+        "pc-coverage-timeline.evaluation.04.A_changed",
+        "pc-coverage-timeline.evaluation.04.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-coverage-timeline",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-coverage-timeline.t4",
+      "trial": 4
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-claim-allocation.evaluation.00.A",
+        "pc-claim-allocation.evaluation.00.A",
+        "pc-claim-allocation.evaluation.00.A_changed",
+        "pc-claim-allocation.evaluation.00.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-claim-allocation",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-claim-allocation.t0",
+      "trial": 0
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-claim-allocation.evaluation.01.A",
+        "pc-claim-allocation.evaluation.01.A",
+        "pc-claim-allocation.evaluation.01.A_changed",
+        "pc-claim-allocation.evaluation.01.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-claim-allocation",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-claim-allocation.t1",
+      "trial": 1
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-claim-allocation.evaluation.02.A",
+        "pc-claim-allocation.evaluation.02.A",
+        "pc-claim-allocation.evaluation.02.A_changed",
+        "pc-claim-allocation.evaluation.02.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-claim-allocation",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-claim-allocation.t2",
+      "trial": 2
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-claim-allocation.evaluation.03.A",
+        "pc-claim-allocation.evaluation.03.A",
+        "pc-claim-allocation.evaluation.03.A_changed",
+        "pc-claim-allocation.evaluation.03.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-claim-allocation",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-claim-allocation.t3",
+      "trial": 3
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-claim-allocation.evaluation.04.A",
+        "pc-claim-allocation.evaluation.04.A",
+        "pc-claim-allocation.evaluation.04.A_changed",
+        "pc-claim-allocation.evaluation.04.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-claim-allocation",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-claim-allocation.t4",
+      "trial": 4
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-payment-ledger.evaluation.00.A",
+        "pc-payment-ledger.evaluation.00.A",
+        "pc-payment-ledger.evaluation.00.A_changed",
+        "pc-payment-ledger.evaluation.00.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-payment-ledger",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-payment-ledger.t0",
+      "trial": 0
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-payment-ledger.evaluation.01.A",
+        "pc-payment-ledger.evaluation.01.A",
+        "pc-payment-ledger.evaluation.01.A_changed",
+        "pc-payment-ledger.evaluation.01.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-payment-ledger",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-payment-ledger.t1",
+      "trial": 1
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-payment-ledger.evaluation.02.A",
+        "pc-payment-ledger.evaluation.02.A",
+        "pc-payment-ledger.evaluation.02.A_changed",
+        "pc-payment-ledger.evaluation.02.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-payment-ledger",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-payment-ledger.t2",
+      "trial": 2
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-payment-ledger.evaluation.03.A",
+        "pc-payment-ledger.evaluation.03.A",
+        "pc-payment-ledger.evaluation.03.A_changed",
+        "pc-payment-ledger.evaluation.03.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-payment-ledger",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-payment-ledger.t3",
+      "trial": 3
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-payment-ledger.evaluation.04.A",
+        "pc-payment-ledger.evaluation.04.A",
+        "pc-payment-ledger.evaluation.04.A_changed",
+        "pc-payment-ledger.evaluation.04.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-payment-ledger",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-payment-ledger.t4",
+      "trial": 4
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-evidence-audit.evaluation.00.A",
+        "pc-evidence-audit.evaluation.00.A",
+        "pc-evidence-audit.evaluation.00.A_changed",
+        "pc-evidence-audit.evaluation.00.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-evidence-audit",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-evidence-audit.t0",
+      "trial": 0
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-evidence-audit.evaluation.01.A",
+        "pc-evidence-audit.evaluation.01.A",
+        "pc-evidence-audit.evaluation.01.A_changed",
+        "pc-evidence-audit.evaluation.01.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-evidence-audit",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-evidence-audit.t1",
+      "trial": 1
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-evidence-audit.evaluation.02.A",
+        "pc-evidence-audit.evaluation.02.A",
+        "pc-evidence-audit.evaluation.02.A_changed",
+        "pc-evidence-audit.evaluation.02.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-evidence-audit",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-evidence-audit.t2",
+      "trial": 2
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-evidence-audit.evaluation.03.A",
+        "pc-evidence-audit.evaluation.03.A",
+        "pc-evidence-audit.evaluation.03.A_changed",
+        "pc-evidence-audit.evaluation.03.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-evidence-audit",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-evidence-audit.t3",
+      "trial": 3
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-evidence-audit.evaluation.04.A",
+        "pc-evidence-audit.evaluation.04.A",
+        "pc-evidence-audit.evaluation.04.A_changed",
+        "pc-evidence-audit.evaluation.04.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-evidence-audit",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-evidence-audit.t4",
+      "trial": 4
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-recheck-planner.evaluation.00.A",
+        "pc-recheck-planner.evaluation.00.A",
+        "pc-recheck-planner.evaluation.00.A_changed",
+        "pc-recheck-planner.evaluation.00.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-recheck-planner",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-recheck-planner.t0",
+      "trial": 0
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-recheck-planner.evaluation.01.A",
+        "pc-recheck-planner.evaluation.01.A",
+        "pc-recheck-planner.evaluation.01.A_changed",
+        "pc-recheck-planner.evaluation.01.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-recheck-planner",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-recheck-planner.t1",
+      "trial": 1
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-recheck-planner.evaluation.02.A",
+        "pc-recheck-planner.evaluation.02.A",
+        "pc-recheck-planner.evaluation.02.A_changed",
+        "pc-recheck-planner.evaluation.02.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-recheck-planner",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-recheck-planner.t2",
+      "trial": 2
+    },
+    {
+      "arm_order": [
+        "modified",
+        "baseline"
+      ],
+      "case_ids": [
+        "pc-recheck-planner.evaluation.03.A",
+        "pc-recheck-planner.evaluation.03.A",
+        "pc-recheck-planner.evaluation.03.A_changed",
+        "pc-recheck-planner.evaluation.03.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-recheck-planner",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-recheck-planner.t3",
+      "trial": 3
+    },
+    {
+      "arm_order": [
+        "baseline",
+        "modified"
+      ],
+      "case_ids": [
+        "pc-recheck-planner.evaluation.04.A",
+        "pc-recheck-planner.evaluation.04.A",
+        "pc-recheck-planner.evaluation.04.A_changed",
+        "pc-recheck-planner.evaluation.04.A_changed"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-recheck-planner",
+      "roles": [
+        "cold",
+        "exact_repeat",
+        "changed",
+        "changed_repeat"
+      ],
+      "sequence_id": "model_2.pc-recheck-planner.t4",
+      "trial": 4
+    }
+  ],
+  "schema_version": 1,
+  "seed": 237,
+  "trial_count": 5,
+  "zero_repeat_controls": [
+    {
+      "case_ids": [
+        "pc-coverage-timeline.control.00.A"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-coverage-timeline",
+      "roles": [
+        "unique_control"
+      ],
+      "sequence_id": "model_1.pc-coverage-timeline.control"
+    },
+    {
+      "case_ids": [
+        "pc-claim-allocation.control.00.A"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-claim-allocation",
+      "roles": [
+        "unique_control"
+      ],
+      "sequence_id": "model_1.pc-claim-allocation.control"
+    },
+    {
+      "case_ids": [
+        "pc-payment-ledger.control.00.A"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-payment-ledger",
+      "roles": [
+        "unique_control"
+      ],
+      "sequence_id": "model_1.pc-payment-ledger.control"
+    },
+    {
+      "case_ids": [
+        "pc-evidence-audit.control.00.A"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-evidence-audit",
+      "roles": [
+        "unique_control"
+      ],
+      "sequence_id": "model_1.pc-evidence-audit.control"
+    },
+    {
+      "case_ids": [
+        "pc-recheck-planner.control.00.A"
+      ],
+      "model_slot": "model_1",
+      "plugin": "pc-recheck-planner",
+      "roles": [
+        "unique_control"
+      ],
+      "sequence_id": "model_1.pc-recheck-planner.control"
+    },
+    {
+      "case_ids": [
+        "pc-coverage-timeline.control.00.A"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-coverage-timeline",
+      "roles": [
+        "unique_control"
+      ],
+      "sequence_id": "model_2.pc-coverage-timeline.control"
+    },
+    {
+      "case_ids": [
+        "pc-claim-allocation.control.00.A"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-claim-allocation",
+      "roles": [
+        "unique_control"
+      ],
+      "sequence_id": "model_2.pc-claim-allocation.control"
+    },
+    {
+      "case_ids": [
+        "pc-payment-ledger.control.00.A"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-payment-ledger",
+      "roles": [
+        "unique_control"
+      ],
+      "sequence_id": "model_2.pc-payment-ledger.control"
+    },
+    {
+      "case_ids": [
+        "pc-evidence-audit.control.00.A"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-evidence-audit",
+      "roles": [
+        "unique_control"
+      ],
+      "sequence_id": "model_2.pc-evidence-audit.control"
+    },
+    {
+      "case_ids": [
+        "pc-recheck-planner.control.00.A"
+      ],
+      "model_slot": "model_2",
+      "plugin": "pc-recheck-planner",
+      "roles": [
+        "unique_control"
+      ],
+      "sequence_id": "model_2.pc-recheck-planner.control"
+    }
+  ]
+}

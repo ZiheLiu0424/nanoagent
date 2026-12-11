@@ -1,0 +1,24 @@
+{
+  "plugin_id": "pc-evidence-audit",
+  "pytest": {
+    "tests": 50,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "local_runs": 4,
+  "run_files": [
+    "run-0.json",
+    "run-1.json",
+    "run-2.json",
+    "run-3.json"
+  ],
+  "mutations": 81,
+  "mutations_rejected": 81,
+  "accepted_mutations": [],
+  "package_sha256": "ed4233e606b0acf9f7ba8c9275619749183487db895c538dd14bf165fd1a6b41",
+  "package_bytes": 60026,
+  "manifest": "passed",
+  "package_inspection": "passed",
+  "reproducible_package": true
+}

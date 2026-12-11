@@ -1,0 +1,142 @@
+{
+  "generated_at": "2026-11-04T17:25:46.386693-06:00",
+  "timezone": "America/Chicago",
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "nanoagent_commit": "57714f62880eee11319765854e398af61e67b7b7",
+  "dependencies": {
+    "nanoagent": "0.7.0",
+    "slimconfig": "0.19.0",
+    "mcp": "1.30.0",
+    "pytest": "9.2.0",
+    "ruff": "0.17.3"
+  },
+  "uv": "uv 0.13.7 (316c827e0 2026-11-03 aarch64-apple-darwin)",
+  "framework_sandbox": "none (local developer execution)",
+  "verifier_isolation": "fresh process; import allowlist; network/process calls disabled; double run",
+  "real_llm_run": false,
+  "rush_lab_published": false,
+  "github_published": false,
+  "plugins": [
+    {
+      "plugin_id": "pc-coverage-timeline",
+      "pytest": {
+        "tests": 53,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "local_runs": 3,
+      "run_files": [
+        "run-0.json",
+        "run-1.json",
+        "run-2.json"
+      ],
+      "mutations": 62,
+      "mutations_rejected": 62,
+      "accepted_mutations": [],
+      "package_sha256": "cde8943a35935db4f2c9d1edcf4002dce472021f343096ade81475efad788db0",
+      "package_bytes": 61306,
+      "manifest": "passed",
+      "package_inspection": "passed",
+      "reproducible_package": true
+    },
+    {
+      "plugin_id": "pc-claim-allocation",
+      "pytest": {
+        "tests": 56,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "local_runs": 3,
+      "run_files": [
+        "run-0.json",
+        "run-1.json",
+        "run-2.json"
+      ],
+      "mutations": 65,
+      "mutations_rejected": 65,
+      "accepted_mutations": [],
+      "package_sha256": "ebf6722fda5d3d8523653681bace3bce63429529d9d574e5f5a4a1346532eb86",
+      "package_bytes": 59579,
+      "manifest": "passed",
+      "package_inspection": "passed",
+      "reproducible_package": true
+    },
+    {
+      "plugin_id": "pc-payment-ledger",
+      "pytest": {
+        "tests": 50,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "local_runs": 4,
+      "run_files": [
+        "run-0.json",
+        "run-1.json",
+        "run-2.json",
+        "run-3.json"
+      ],
+      "mutations": 59,
+      "mutations_rejected": 59,
+      "accepted_mutations": [],
+      "package_sha256": "1f7801b21efb79ff1190a544d1ebd14cb5bc65e0dd2fa9617a5679b6f1829802",
+      "package_bytes": 60414,
+      "manifest": "passed",
+      "package_inspection": "passed",
+      "reproducible_package": true
+    },
+    {
+      "plugin_id": "pc-evidence-audit",
+      "pytest": {
+        "tests": 50,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "local_runs": 4,
+      "run_files": [
+        "run-0.json",
+        "run-1.json",
+        "run-2.json",
+        "run-3.json"
+      ],
+      "mutations": 81,
+      "mutations_rejected": 81,
+      "accepted_mutations": [],
+      "package_sha256": "ed4233e606b0acf9f7ba8c9275619749183487db895c538dd14bf165fd1a6b41",
+      "package_bytes": 60026,
+      "manifest": "passed",
+      "package_inspection": "passed",
+      "reproducible_package": true
+    },
+    {
+      "plugin_id": "pc-recheck-planner",
+      "pytest": {
+        "tests": 73,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "local_runs": 5,
+      "run_files": [
+        "run-0.json",
+        "run-1.json",
+        "run-2.json",
+        "run-3.json",
+        "run-4.json"
+      ],
+      "mutations": 53,
+      "mutations_rejected": 53,
+      "accepted_mutations": [],
+      "package_sha256": "3c55d78a9c7e4f29e83381a6ea0c58ba663330594a6d79ca7dd5c0425cdbff0d",
+      "package_bytes": 59875,
+      "manifest": "passed",
+      "package_inspection": "passed",
+      "reproducible_package": true
+    }
+  ],
+  "status": "passed"
+}

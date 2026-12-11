@@ -1,0 +1,40 @@
+[project]
+name = "policycheck-final-workbench"
+version = "0.1.0"
+description = "Offline tests, audited analysis and report generation for verified NanoAgent result reuse"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "nanoagent",
+  "slimconfig",
+  "uv>=0.9,<1",
+  "pytest>=9,<10",
+  "ruff>=0.17,<0.18",
+  "matplotlib==3.11.2",
+  "reportlab==4.5.1",
+  "pypdf==6.21.4",
+  "pypdfium2==5.14.0",
+]
+
+[tool.uv]
+package = false
+# Upstream NanoAgent names SlimConfig's moving master branch. Override it with
+# the exact revision used in the RUSH VM so a new install cannot silently drift.
+override-dependencies = [
+  "slimconfig @ git+https://github.com/zeyuyang8/slimconfig.git@c28b20bb2fe19a58a45ba7756c95451f77f56a63",
+]
+
+[tool.uv.sources]
+nanoagent = { git = "https://github.com/RUSH-LAB/nanoagent.git", rev = "189454718dad10404b92147b52dc07b3e6a8e598", subdirectory = "nanoagent" }
+slimconfig = { git = "https://github.com/zeyuyang8/slimconfig.git", rev = "c28b20bb2fe19a58a45ba7756c95451f77f56a63" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "report/test_analysis.py"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["final"]

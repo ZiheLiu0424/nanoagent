@@ -1,0 +1,13 @@
+{
+  "schema": "policycheck.dependency-resolution-review/v1",
+  "checked_at": "2026-12-11T18:18:36.562122+00:00",
+  "purpose": "Post-run read-only isolated-import check; distinguishes selected dependency from enumerated fallback distributions",
+  "runtime": ".runtime-final-direct",
+  "module_path": "/Users/ziheliu/Library/Application Support/lab.mochi.lab/app/2026-11-23T03-56-59-663Z-7ac1754/mochi-lab/nanoagent/.venv/lib/python3.12/site-packages/slimconfig/__init__.py",
+  "module_version": "0.20.1",
+  "selected_distribution_version": "0.20.1",
+  "selected_distribution_path": "/Users/ziheliu/Library/Application Support/lab.mochi.lab/app/2026-11-23T03-56-59-663Z-7ac1754/mochi-lab/nanoagent/.venv/lib/python3.12/site-packages/slimconfig-0.20.1.dist-info",
+  "preflight_source": "final/evidence/terminal-setup/direct-runtime-preflight.json",
+  "preflight_sha256": "6d41b3c1ec69c26e3b550be8405fe1a59762c51182fb9295c88eae74e7622466",
+  "module_sha256": "710105732a478912950ea1c79524b15dbbb00699786513dd9149eb8db67a8575"
+}

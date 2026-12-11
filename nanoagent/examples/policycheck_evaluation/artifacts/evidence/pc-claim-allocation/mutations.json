@@ -1,0 +1,2259 @@
+[
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "AllocationOutput is missing field(s): allocations"
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "AllocationOutput is not a AllocationOutput mapping: []"
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.missing-member",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "return every input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.duplicate-member",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        },
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "return every input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.0.claim_id.fabricated-string",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health__forged",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "return every input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.0.billed_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25001,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "health"
+      }
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.0.allowed_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20001,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "health"
+      }
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.0.remaining_deductible_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4001,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "health"
+      }
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.0.deductible_share_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4001,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "health"
+      }
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.0.coinsurance_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3201,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "health"
+      }
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.0.insurer_before_limit_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12801,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "health"
+      }
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.0.limit_reduction_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2801,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "health"
+      }
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.0.insurer_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10001,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "health"
+      }
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.0.patient_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10001
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "health"
+      }
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.1.claim_id.fabricated-string",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto__forged",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "return every input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.1.billed_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25001,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "auto"
+      }
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.1.allowed_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20001,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "auto"
+      }
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.1.remaining_deductible_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5001,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "auto"
+      }
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.1.deductible_share_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5001,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "auto"
+      }
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.1.coinsurance_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "auto"
+      }
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.1.insurer_before_limit_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15001,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "auto"
+      }
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.1.limit_reduction_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 1,
+          "insurer_cents": 15000,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "auto"
+      }
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.1.insurer_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15001,
+          "patient_cents": 5000
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "auto"
+      }
+    }
+  },
+  {
+    "case": "health-cap-and-auto-deductible",
+    "mutation": "allocations.1.patient_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "health",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 4000,
+          "deductible_share_cents": 4000,
+          "coinsurance_cents": 3200,
+          "insurer_before_limit_cents": 12800,
+          "limit_reduction_cents": 2800,
+          "insurer_cents": 10000,
+          "patient_cents": 10000
+        },
+        {
+          "claim_id": "auto",
+          "billed_cents": 25000,
+          "allowed_cents": 20000,
+          "remaining_deductible_cents": 5000,
+          "deductible_share_cents": 5000,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 15000,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 15000,
+          "patient_cents": 5001
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "auto"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "AllocationOutput is missing field(s): allocations"
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "AllocationOutput is not a AllocationOutput mapping: []"
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.missing-member",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "return every input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.duplicate-member",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        },
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "return every input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.0.claim_id.fabricated-string",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent__forged",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "return every input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.0.billed_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 2,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "half-cent"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.0.allowed_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 2,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "half-cent"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.0.remaining_deductible_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 1,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "half-cent"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.0.deductible_share_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 1,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "half-cent"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.0.coinsurance_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 2,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "half-cent"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.0.insurer_before_limit_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 1,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "half-cent"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.0.limit_reduction_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 1,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "half-cent"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.0.insurer_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 1,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "half-cent"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.0.patient_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 2
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "half-cent"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.1.claim_id.fabricated-string",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused__forged",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "return every input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.1.billed_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 102,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "overused"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.1.allowed_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 102,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "overused"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.1.remaining_deductible_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 1,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "overused"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.1.deductible_share_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 1,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "overused"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.1.coinsurance_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 52,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "overused"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.1.insurer_before_limit_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 51,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "overused"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.1.limit_reduction_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 1,
+          "insurer_cents": 50,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "overused"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.1.insurer_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 51,
+          "patient_cents": 51
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "overused"
+      }
+    }
+  },
+  {
+    "case": "half-up-and-exhausted-deductible",
+    "mutation": "allocations.1.patient_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "half-cent",
+          "billed_cents": 1,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        },
+        {
+          "claim_id": "overused",
+          "billed_cents": 101,
+          "allowed_cents": 101,
+          "remaining_deductible_cents": 0,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 51,
+          "insurer_before_limit_cents": 50,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 50,
+          "patient_cents": 52
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "overused"
+      }
+    }
+  },
+  {
+    "case": "zero-allowed-and-zero-cap",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "zero-allowed-and-zero-cap",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "AllocationOutput is missing field(s): allocations"
+  },
+  {
+    "case": "zero-allowed-and-zero-cap",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "AllocationOutput is not a AllocationOutput mapping: []"
+  },
+  {
+    "case": "zero-allowed-and-zero-cap",
+    "mutation": "allocations.missing-member",
+    "candidate": {
+      "allocations": []
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "return every input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "zero-allowed-and-zero-cap",
+    "mutation": "allocations.duplicate-member",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "empty-lines",
+          "billed_cents": 0,
+          "allowed_cents": 0,
+          "remaining_deductible_cents": 75,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 0
+        },
+        {
+          "claim_id": "empty-lines",
+          "billed_cents": 0,
+          "allowed_cents": 0,
+          "remaining_deductible_cents": 75,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 0
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "return every input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "zero-allowed-and-zero-cap",
+    "mutation": "allocations.0.claim_id.fabricated-string",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "empty-lines__forged",
+          "billed_cents": 0,
+          "allowed_cents": 0,
+          "remaining_deductible_cents": 75,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 0
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "return every input claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "zero-allowed-and-zero-cap",
+    "mutation": "allocations.0.billed_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "empty-lines",
+          "billed_cents": 1,
+          "allowed_cents": 0,
+          "remaining_deductible_cents": 75,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 0
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "empty-lines"
+      }
+    }
+  },
+  {
+    "case": "zero-allowed-and-zero-cap",
+    "mutation": "allocations.0.allowed_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "empty-lines",
+          "billed_cents": 0,
+          "allowed_cents": 1,
+          "remaining_deductible_cents": 75,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 0
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "empty-lines"
+      }
+    }
+  },
+  {
+    "case": "zero-allowed-and-zero-cap",
+    "mutation": "allocations.0.remaining_deductible_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "empty-lines",
+          "billed_cents": 0,
+          "allowed_cents": 0,
+          "remaining_deductible_cents": 76,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 0
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "empty-lines"
+      }
+    }
+  },
+  {
+    "case": "zero-allowed-and-zero-cap",
+    "mutation": "allocations.0.deductible_share_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "empty-lines",
+          "billed_cents": 0,
+          "allowed_cents": 0,
+          "remaining_deductible_cents": 75,
+          "deductible_share_cents": 1,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 0
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "empty-lines"
+      }
+    }
+  },
+  {
+    "case": "zero-allowed-and-zero-cap",
+    "mutation": "allocations.0.coinsurance_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "empty-lines",
+          "billed_cents": 0,
+          "allowed_cents": 0,
+          "remaining_deductible_cents": 75,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 1,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 0
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "empty-lines"
+      }
+    }
+  },
+  {
+    "case": "zero-allowed-and-zero-cap",
+    "mutation": "allocations.0.insurer_before_limit_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "empty-lines",
+          "billed_cents": 0,
+          "allowed_cents": 0,
+          "remaining_deductible_cents": 75,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 1,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 0
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "empty-lines"
+      }
+    }
+  },
+  {
+    "case": "zero-allowed-and-zero-cap",
+    "mutation": "allocations.0.limit_reduction_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "empty-lines",
+          "billed_cents": 0,
+          "allowed_cents": 0,
+          "remaining_deductible_cents": 75,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 1,
+          "insurer_cents": 0,
+          "patient_cents": 0
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "empty-lines"
+      }
+    }
+  },
+  {
+    "case": "zero-allowed-and-zero-cap",
+    "mutation": "allocations.0.insurer_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "empty-lines",
+          "billed_cents": 0,
+          "allowed_cents": 0,
+          "remaining_deductible_cents": 75,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 1,
+          "patient_cents": 0
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "empty-lines"
+      }
+    }
+  },
+  {
+    "case": "zero-allowed-and-zero-cap",
+    "mutation": "allocations.0.patient_cents.one-unit-error",
+    "candidate": {
+      "allocations": [
+        {
+          "claim_id": "empty-lines",
+          "billed_cents": 0,
+          "allowed_cents": 0,
+          "remaining_deductible_cents": 75,
+          "deductible_share_cents": 0,
+          "coinsurance_cents": 0,
+          "insurer_before_limit_cents": 0,
+          "limit_reduction_cents": 0,
+          "insurer_cents": 0,
+          "patient_cents": 1
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "allocation has an incorrect monetary component",
+      "details": {
+        "claim_id": "empty-lines"
+      }
+    }
+  }
+]

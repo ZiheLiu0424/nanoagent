@@ -1,0 +1,28 @@
+{
+  "executed_at": "2026-12-11T18:34:10.951212+00:00",
+  "files_copied": 605,
+  "historical_run_fixtures": 19,
+  "interpreter": "/Users/ziheliu/Documents/ChatGPT/Policy Check/final/.venv/bin/python",
+  "path_constraint": "system directories only; uv must be discovered beside selected venv Python",
+  "plugin_source_matches_protocol": {
+    "pc-claim-allocation": true,
+    "pc-coverage-timeline": true,
+    "pc-evidence-audit": true,
+    "pc-payment-ledger": true,
+    "pc-recheck-planner": true
+  },
+  "probe_positions": 32,
+  "profile": "code",
+  "returncode": 0,
+  "schema": "policycheck.fresh-code-copy-test/v1",
+  "source_freeze_matches": {
+    "baseline.py": true,
+    "comparison.py": true,
+    "history.py": true,
+    "openrouter_gateway.py": true
+  },
+  "stderr": "",
+  "stdout": "cd .. && \"/Users/ziheliu/Documents/ChatGPT/Policy Check/final/.venv/bin/python\" -m pytest final/tests final/report/test_analysis.py -q\n........................................................................ [ 37%]\n........................................................................ [ 74%]\n..................................................                       [100%]\n194 passed in 14.34s\n",
+  "task0_groups": 5,
+  "test_command": "make -C final test PYTHON=<root final/.venv/bin/python>"
+}

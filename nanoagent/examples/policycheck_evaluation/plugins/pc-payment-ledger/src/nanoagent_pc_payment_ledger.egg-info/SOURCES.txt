@@ -1,0 +1,12 @@
+LICENSE
+README.md
+pyproject.toml
+src/nanoagent_pc_payment_ledger.egg-info/PKG-INFO
+src/nanoagent_pc_payment_ledger.egg-info/SOURCES.txt
+src/nanoagent_pc_payment_ledger.egg-info/dependency_links.txt
+src/nanoagent_pc_payment_ledger.egg-info/requires.txt
+src/nanoagent_pc_payment_ledger.egg-info/top_level.txt
+src/plugin/__init__.py
+src/plugin/__main__.py
+src/plugin/core.py
+tests/test_verifier.py

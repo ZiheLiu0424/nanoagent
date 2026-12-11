@@ -1,0 +1,112 @@
+{
+  "claims": [
+    {
+      "category": "health",
+      "claim_id": "eva1-237-p0-before",
+      "event_date": "2026-06-30",
+      "policy_id": "eva1-237-p0"
+    },
+    {
+      "category": "health",
+      "claim_id": "eva1-237-p0-after",
+      "event_date": "2026-07-01",
+      "policy_id": "eva1-237-p0"
+    },
+    {
+      "category": "health",
+      "claim_id": "eva1-237-p1-before",
+      "event_date": "2026-06-30",
+      "policy_id": "eva1-237-p1"
+    },
+    {
+      "category": "health",
+      "claim_id": "eva1-237-p1-after",
+      "event_date": "2026-07-01",
+      "policy_id": "eva1-237-p1"
+    },
+    {
+      "category": "health",
+      "claim_id": "eva1-237-missing",
+      "event_date": "2026-07-01",
+      "policy_id": "eva1-237-absent"
+    }
+  ],
+  "endorsements": [
+    {
+      "category": "health",
+      "effective_from": "2026-07-01",
+      "effective_to": null,
+      "endorsement_id": "eva1-237-p1-e0",
+      "overrides": [
+        {
+          "field": "deductible_cents",
+          "value": 700
+        }
+      ],
+      "policy_id": "eva1-237-p1"
+    },
+    {
+      "category": "health",
+      "effective_from": "2026-07-01",
+      "effective_to": null,
+      "endorsement_id": "eva1-237-p1-e1",
+      "overrides": [
+        {
+          "field": "deductible_cents",
+          "value": 800
+        }
+      ],
+      "policy_id": "eva1-237-p1"
+    }
+  ],
+  "policies": [
+    {
+      "category": "health",
+      "effective_from": "2026-01-01",
+      "effective_to": "2026-07-01",
+      "policy_id": "eva1-237-p0",
+      "terms": {
+        "coinsurance_bps": 1500,
+        "deductible_cents": 1700,
+        "limit_cents": 100000
+      },
+      "version_id": "eva1-237-p0-v1"
+    },
+    {
+      "category": "health",
+      "effective_from": "2026-07-01",
+      "effective_to": null,
+      "policy_id": "eva1-237-p0",
+      "terms": {
+        "coinsurance_bps": 1500,
+        "deductible_cents": 3400,
+        "limit_cents": 200000
+      },
+      "version_id": "eva1-237-p0-v2"
+    },
+    {
+      "category": "health",
+      "effective_from": "2026-01-01",
+      "effective_to": "2026-07-01",
+      "policy_id": "eva1-237-p1",
+      "terms": {
+        "coinsurance_bps": 1500,
+        "deductible_cents": 8200,
+        "limit_cents": 100000
+      },
+      "version_id": "eva1-237-p1-v1"
+    },
+    {
+      "category": "health",
+      "effective_from": "2026-07-01",
+      "effective_to": null,
+      "policy_id": "eva1-237-p1",
+      "terms": {
+        "coinsurance_bps": 1500,
+        "deductible_cents": 16400,
+        "limit_cents": 200000
+      },
+      "version_id": "eva1-237-p1-v2"
+    }
+  ]
+}

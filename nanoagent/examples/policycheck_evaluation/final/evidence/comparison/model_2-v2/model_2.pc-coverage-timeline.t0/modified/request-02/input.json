@@ -1,0 +1,49 @@
+{
+  "claims": [
+    {
+      "category": "health",
+      "claim_id": "eva0-237-p0-before",
+      "event_date": "2026-07-01",
+      "policy_id": "eva0-237-p0"
+    },
+    {
+      "category": "health",
+      "claim_id": "eva0-237-p0-after",
+      "event_date": "2026-07-01",
+      "policy_id": "eva0-237-p0"
+    },
+    {
+      "category": "health",
+      "claim_id": "eva0-237-missing",
+      "event_date": "2026-07-01",
+      "policy_id": "eva0-237-absent"
+    }
+  ],
+  "endorsements": [],
+  "policies": [
+    {
+      "category": "health",
+      "effective_from": "2026-01-01",
+      "effective_to": "2026-07-01",
+      "policy_id": "eva0-237-p0",
+      "terms": {
+        "coinsurance_bps": 1500,
+        "deductible_cents": 5700,
+        "limit_cents": 100000
+      },
+      "version_id": "eva0-237-p0-v1"
+    },
+    {
+      "category": "health",
+      "effective_from": "2026-07-01",
+      "effective_to": null,
+      "policy_id": "eva0-237-p0",
+      "terms": {
+        "coinsurance_bps": 1500,
+        "deductible_cents": 11400,
+        "limit_cents": 200000
+      },
+      "version_id": "eva0-237-p0-v2"
+    }
+  ]
+}

@@ -1,0 +1,1845 @@
+[
+  {
+    "case": "duplicate-and-future",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "LedgerOutput is missing field(s): balances"
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "LedgerOutput is not a LedgerOutput mapping: []"
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.missing-member",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Output must cover every claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.duplicate-member",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        },
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Output must cover every claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.0.claim_id.fabricated-string",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a__forged",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Missing output claim",
+      "details": {}
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.0.expected_cents.one-unit-error",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1001,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect integer-cent balance",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.0.paid_cents.one-unit-error",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 501,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect integer-cent balance",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.0.balance_cents.one-unit-error",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 501,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect integer-cent balance",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.0.status.fabricated-string",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid__forged",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "LedgerOutput.balances[0].status: 'underpaid__forged' is not a valid BalanceStatus"
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.0.included_event_ids.missing-member",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.0.included_event_ids.duplicate-member",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2",
+            "p1"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.0.included_event_ids.0.fabricated-string",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1__forged",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.0.included_event_ids.1.fabricated-string",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2__forged"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.0.excluded_event_ids.missing-member",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.0.excluded_event_ids.duplicate-member",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3",
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.0.excluded_event_ids.0.fabricated-string",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3__forged"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.0.duplicate_event_ids.missing-member",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": []
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.0.duplicate_event_ids.duplicate-member",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1",
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.0.duplicate_event_ids.0.fabricated-string",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1__forged"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.1.claim_id.fabricated-string",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b__forged",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Missing output claim",
+      "details": {}
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.1.expected_cents.one-unit-error",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 1,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect integer-cent balance",
+      "details": {
+        "claim_id": "b"
+      }
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.1.paid_cents.one-unit-error",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 1,
+          "balance_cents": 0,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect integer-cent balance",
+      "details": {
+        "claim_id": "b"
+      }
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.1.balance_cents.one-unit-error",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 1,
+          "status": "balanced",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect integer-cent balance",
+      "details": {
+        "claim_id": "b"
+      }
+    }
+  },
+  {
+    "case": "duplicate-and-future",
+    "mutation": "balances.1.status.fabricated-string",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 1000,
+          "paid_cents": 500,
+          "balance_cents": 500,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "p3"
+          ],
+          "duplicate_event_ids": [
+            "p1"
+          ]
+        },
+        {
+          "claim_id": "b",
+          "expected_cents": 0,
+          "paid_cents": 0,
+          "balance_cents": 0,
+          "status": "balanced__forged",
+          "included_event_ids": [],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "LedgerOutput.balances[1].status: 'balanced__forged' is not a valid BalanceStatus"
+  },
+  {
+    "case": "full-reversal",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "full-reversal",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "LedgerOutput is missing field(s): balances"
+  },
+  {
+    "case": "full-reversal",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "LedgerOutput is not a LedgerOutput mapping: []"
+  },
+  {
+    "case": "full-reversal",
+    "mutation": "balances.missing-member",
+    "candidate": {
+      "balances": []
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Output must cover every claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "full-reversal",
+    "mutation": "balances.duplicate-member",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 700,
+          "paid_cents": 0,
+          "balance_cents": 700,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "r1"
+          ],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        },
+        {
+          "claim_id": "a",
+          "expected_cents": 700,
+          "paid_cents": 0,
+          "balance_cents": 700,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "r1"
+          ],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Output must cover every claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "full-reversal",
+    "mutation": "balances.0.claim_id.fabricated-string",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a__forged",
+          "expected_cents": 700,
+          "paid_cents": 0,
+          "balance_cents": 700,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "r1"
+          ],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Missing output claim",
+      "details": {}
+    }
+  },
+  {
+    "case": "full-reversal",
+    "mutation": "balances.0.expected_cents.one-unit-error",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 701,
+          "paid_cents": 0,
+          "balance_cents": 700,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "r1"
+          ],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect integer-cent balance",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "full-reversal",
+    "mutation": "balances.0.paid_cents.one-unit-error",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 700,
+          "paid_cents": 1,
+          "balance_cents": 700,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "r1"
+          ],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect integer-cent balance",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "full-reversal",
+    "mutation": "balances.0.balance_cents.one-unit-error",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 700,
+          "paid_cents": 0,
+          "balance_cents": 701,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "r1"
+          ],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect integer-cent balance",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "full-reversal",
+    "mutation": "balances.0.status.fabricated-string",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 700,
+          "paid_cents": 0,
+          "balance_cents": 700,
+          "status": "underpaid__forged",
+          "included_event_ids": [
+            "p1",
+            "r1"
+          ],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "LedgerOutput.balances[0].status: 'underpaid__forged' is not a valid BalanceStatus"
+  },
+  {
+    "case": "full-reversal",
+    "mutation": "balances.0.included_event_ids.missing-member",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 700,
+          "paid_cents": 0,
+          "balance_cents": 700,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1"
+          ],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "full-reversal",
+    "mutation": "balances.0.included_event_ids.duplicate-member",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 700,
+          "paid_cents": 0,
+          "balance_cents": 700,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "r1",
+            "p1"
+          ],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "full-reversal",
+    "mutation": "balances.0.included_event_ids.0.fabricated-string",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 700,
+          "paid_cents": 0,
+          "balance_cents": 700,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1__forged",
+            "r1"
+          ],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "full-reversal",
+    "mutation": "balances.0.included_event_ids.1.fabricated-string",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 700,
+          "paid_cents": 0,
+          "balance_cents": 700,
+          "status": "underpaid",
+          "included_event_ids": [
+            "p1",
+            "r1__forged"
+          ],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "equal-amounts-distinct-ids",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "equal-amounts-distinct-ids",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "LedgerOutput is missing field(s): balances"
+  },
+  {
+    "case": "equal-amounts-distinct-ids",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "LedgerOutput is not a LedgerOutput mapping: []"
+  },
+  {
+    "case": "equal-amounts-distinct-ids",
+    "mutation": "balances.missing-member",
+    "candidate": {
+      "balances": []
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Output must cover every claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "equal-amounts-distinct-ids",
+    "mutation": "balances.duplicate-member",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 500,
+          "paid_cents": 600,
+          "balance_cents": -100,
+          "status": "overpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "r2"
+          ],
+          "duplicate_event_ids": []
+        },
+        {
+          "claim_id": "a",
+          "expected_cents": 500,
+          "paid_cents": 600,
+          "balance_cents": -100,
+          "status": "overpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "r2"
+          ],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Output must cover every claim exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "equal-amounts-distinct-ids",
+    "mutation": "balances.0.claim_id.fabricated-string",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a__forged",
+          "expected_cents": 500,
+          "paid_cents": 600,
+          "balance_cents": -100,
+          "status": "overpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "r2"
+          ],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Missing output claim",
+      "details": {}
+    }
+  },
+  {
+    "case": "equal-amounts-distinct-ids",
+    "mutation": "balances.0.expected_cents.one-unit-error",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 501,
+          "paid_cents": 600,
+          "balance_cents": -100,
+          "status": "overpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "r2"
+          ],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect integer-cent balance",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "equal-amounts-distinct-ids",
+    "mutation": "balances.0.paid_cents.one-unit-error",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 500,
+          "paid_cents": 601,
+          "balance_cents": -100,
+          "status": "overpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "r2"
+          ],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect integer-cent balance",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "equal-amounts-distinct-ids",
+    "mutation": "balances.0.balance_cents.one-unit-error",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 500,
+          "paid_cents": 600,
+          "balance_cents": -99,
+          "status": "overpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "r2"
+          ],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect integer-cent balance",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "equal-amounts-distinct-ids",
+    "mutation": "balances.0.status.fabricated-string",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 500,
+          "paid_cents": 600,
+          "balance_cents": -100,
+          "status": "overpaid__forged",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "r2"
+          ],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "LedgerOutput.balances[0].status: 'overpaid__forged' is not a valid BalanceStatus"
+  },
+  {
+    "case": "equal-amounts-distinct-ids",
+    "mutation": "balances.0.included_event_ids.missing-member",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 500,
+          "paid_cents": 600,
+          "balance_cents": -100,
+          "status": "overpaid",
+          "included_event_ids": [
+            "p1"
+          ],
+          "excluded_event_ids": [
+            "r2"
+          ],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "equal-amounts-distinct-ids",
+    "mutation": "balances.0.included_event_ids.duplicate-member",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 500,
+          "paid_cents": 600,
+          "balance_cents": -100,
+          "status": "overpaid",
+          "included_event_ids": [
+            "p1",
+            "p2",
+            "p1"
+          ],
+          "excluded_event_ids": [
+            "r2"
+          ],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "equal-amounts-distinct-ids",
+    "mutation": "balances.0.included_event_ids.0.fabricated-string",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 500,
+          "paid_cents": 600,
+          "balance_cents": -100,
+          "status": "overpaid",
+          "included_event_ids": [
+            "p1__forged",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "r2"
+          ],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "equal-amounts-distinct-ids",
+    "mutation": "balances.0.included_event_ids.1.fabricated-string",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 500,
+          "paid_cents": 600,
+          "balance_cents": -100,
+          "status": "overpaid",
+          "included_event_ids": [
+            "p1",
+            "p2__forged"
+          ],
+          "excluded_event_ids": [
+            "r2"
+          ],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "equal-amounts-distinct-ids",
+    "mutation": "balances.0.excluded_event_ids.missing-member",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 500,
+          "paid_cents": 600,
+          "balance_cents": -100,
+          "status": "overpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "equal-amounts-distinct-ids",
+    "mutation": "balances.0.excluded_event_ids.duplicate-member",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 500,
+          "paid_cents": 600,
+          "balance_cents": -100,
+          "status": "overpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "r2",
+            "r2"
+          ],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "equal-amounts-distinct-ids",
+    "mutation": "balances.0.excluded_event_ids.0.fabricated-string",
+    "candidate": {
+      "balances": [
+        {
+          "claim_id": "a",
+          "expected_cents": 500,
+          "paid_cents": 600,
+          "balance_cents": -100,
+          "status": "overpaid",
+          "included_event_ids": [
+            "p1",
+            "p2"
+          ],
+          "excluded_event_ids": [
+            "r2__forged"
+          ],
+          "duplicate_event_ids": []
+        }
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect event accounting",
+      "details": {
+        "claim_id": "a"
+      }
+    }
+  },
+  {
+    "case": "empty-ledger",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "empty-ledger",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "LedgerOutput is missing field(s): balances"
+  },
+  {
+    "case": "empty-ledger",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "LedgerOutput is not a LedgerOutput mapping: []"
+  }
+]

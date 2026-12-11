@@ -1,0 +1,13 @@
+LICENSE
+README.md
+pyproject.toml
+src/nanoagent_pc_claim_allocation.egg-info/PKG-INFO
+src/nanoagent_pc_claim_allocation.egg-info/SOURCES.txt
+src/nanoagent_pc_claim_allocation.egg-info/dependency_links.txt
+src/nanoagent_pc_claim_allocation.egg-info/requires.txt
+src/nanoagent_pc_claim_allocation.egg-info/top_level.txt
+src/plugin/__init__.py
+src/plugin/__main__.py
+src/plugin/allocation.py
+tests/test_allocation.py
+tests/test_verifier.py

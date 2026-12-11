@@ -1,0 +1,976 @@
+{
+  "schema": "policycheck.interruption-recovery-audit/v1",
+  "audited_at": "2026-12-11T18:17:04.083372+00:00",
+  "read_only_audit": true,
+  "original_attempt_id": "77ab709d-7b44-4b3a-87c6-d257a484afb9",
+  "resumed_attempt_id": "e635da1d-d049-4385-8b9b-65d6975dfb31",
+  "protocol_reference": "final/evidence/comparison/model_1-v2/protocol.json",
+  "protocol_sha256": "4ff400d691ca7aca6c914f7f9d5a153dd4bababec48b691997953c0d70e7c4a3",
+  "original_interruption_ledger_sha256": "4d1bf9d053d8fdea02b3787875c7869cce13846803934d9f8cd51d91ff64d56b",
+  "interruption_cause_qualification": "The client showed terminal closure; the time-limit explanation is inferred from the configured 3600000 ms limit and session age, not an independently retained server timeout verdict.",
+  "original_archive_checks": {
+    "state.json": {
+      "expected": "a6f7fd271a00c2c05b0177ec3ea407ee17a0f5d5d1e2b1eeed1ead933909265a",
+      "local": "a6f7fd271a00c2c05b0177ec3ea407ee17a0f5d5d1e2b1eeed1ead933909265a",
+      "resumed_archive": "a6f7fd271a00c2c05b0177ec3ea407ee17a0f5d5d1e2b1eeed1ead933909265a"
+    },
+    "input.json": {
+      "expected": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+      "local": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+      "resumed_archive": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f"
+    },
+    "prompt.json": {
+      "expected": "f24d9356addd49d17f2a023e73283fbf25146d705dfb5b85a429a2c02e0f159e",
+      "local": "f24d9356addd49d17f2a023e73283fbf25146d705dfb5b85a429a2c02e0f159e",
+      "resumed_archive": "f24d9356addd49d17f2a023e73283fbf25146d705dfb5b85a429a2c02e0f159e"
+    },
+    "events.jsonl": {
+      "expected": "d9ea0648ba612c73428cae570c199cbcdfe9dd7199da97a2635d17a1b77ee2fb",
+      "local": "d9ea0648ba612c73428cae570c199cbcdfe9dd7199da97a2635d17a1b77ee2fb",
+      "resumed_archive": "d9ea0648ba612c73428cae570c199cbcdfe9dd7199da97a2635d17a1b77ee2fb"
+    },
+    "runtime.log": {
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resumed_archive": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "preserved_prefix": {
+    "count": 20,
+    "reference": "Local completed v2 evidence from the original session, compared byte-for-byte with the resumed working tree",
+    "all_request_files_match": true,
+    "manifest_sha256": "eb5a0aa9c2f200fc0b97f943f4592717997583aee49de3f405cb93be4ddd0ef0",
+    "requests": [
+      {
+        "path": "model_1.pc-coverage-timeline.t0/baseline/request-00",
+        "success": true,
+        "model_calls": 3,
+        "files": {
+          "agent.json": {
+            "bytes": 14571,
+            "sha256": "89245c1d247e4423f58e8d01e1681f2a63b8469849fa9bca3ec07a35b83ff45e"
+          },
+          "comparison.json": {
+            "bytes": 4896,
+            "sha256": "7e7536f0d92c606e86861c4828059bf92dd0f93ff9cdf7a25ebc6ddc97ef8429"
+          },
+          "events.jsonl": {
+            "bytes": 72248,
+            "sha256": "2943525713f1123523e522fa6af368350418e7c50a2d449943c6fa2e105fefb9"
+          },
+          "input.json": {
+            "bytes": 1119,
+            "sha256": "222e9dc57a5df04d886c5d3b6b44332b39ed2259f86e45de762cd4c0359afa68"
+          },
+          "model-calls.json": {
+            "bytes": 4195,
+            "sha256": "c3817f0a7d618c19c7395af414b55bc567b704653bcf02b1b206410d0bd71e21"
+          },
+          "prompt.json": {
+            "bytes": 1831,
+            "sha256": "4e1600d8fa852c9d153fc52d6cc4c018959cc4d2526e9985b55ddf96fccb4f1b"
+          },
+          "result.json": {
+            "bytes": 4618,
+            "sha256": "39b37aaa24415272a91b86afaf45b877fd30cda7ff4eebc1d2f82d92bbd78a78"
+          },
+          "runtime.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "state.json": {
+            "bytes": 99,
+            "sha256": "f1b7ea27472519033c0ce44d5b181911047d273cdc8457cb3d53604fe50ead4a"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t0/baseline/request-01",
+        "success": true,
+        "model_calls": 3,
+        "files": {
+          "agent.json": {
+            "bytes": 13295,
+            "sha256": "5e6ba88a0a2e82df4dc706870c49bd6476f676dcae606bdaf5b6aa3c95a8a9a5"
+          },
+          "comparison.json": {
+            "bytes": 4903,
+            "sha256": "2a85cdad341d97b8a9ea6f31431a5c869d0c0df7f5982ed65cdf24b800b1351b"
+          },
+          "events.jsonl": {
+            "bytes": 52345,
+            "sha256": "acfdfd493ad856831da758ff5705bafb900d61bac4895ab278dbc890ccae57b3"
+          },
+          "input.json": {
+            "bytes": 1119,
+            "sha256": "222e9dc57a5df04d886c5d3b6b44332b39ed2259f86e45de762cd4c0359afa68"
+          },
+          "model-calls.json": {
+            "bytes": 3563,
+            "sha256": "6d0e42dda8798e18b15615a0243d65ad4b3c5b1f527d27d26012fd52624cffe2"
+          },
+          "prompt.json": {
+            "bytes": 1831,
+            "sha256": "4e1600d8fa852c9d153fc52d6cc4c018959cc4d2526e9985b55ddf96fccb4f1b"
+          },
+          "result.json": {
+            "bytes": 4617,
+            "sha256": "b9053dbb5c0dfa654c55327a2842a7d994c0e0f120470f636ef844bc46dc3917"
+          },
+          "runtime.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "state.json": {
+            "bytes": 99,
+            "sha256": "f814a54d31f53746c3df66f325b451ea428bf0cf3f69a9455755a28bfcdd09be"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t0/baseline/request-02",
+        "success": true,
+        "model_calls": 3,
+        "files": {
+          "agent.json": {
+            "bytes": 14971,
+            "sha256": "493349dc114b930ee997c5fe38ee5977cd2f3444ddddb618e6b8ff5b00fd4cb5"
+          },
+          "comparison.json": {
+            "bytes": 4907,
+            "sha256": "622d62084b9979e29a649dbf25cc0dadd83dc655c8a6a788446c2c2e05905ecd"
+          },
+          "events.jsonl": {
+            "bytes": 79820,
+            "sha256": "518f5c0d9e490fc3c1377ce206707d0445207e2b692d54eb84a8d7744d979def"
+          },
+          "input.json": {
+            "bytes": 1119,
+            "sha256": "732631d52e3bd366a49794cdaeeb6a2eeb8ccaff4d275e1971f0a25f37981de3"
+          },
+          "model-calls.json": {
+            "bytes": 4344,
+            "sha256": "66ffa3da6a955dd491e1de92899df1b8369c6c09a529b697f21bb66fc3d562f9"
+          },
+          "prompt.json": {
+            "bytes": 1831,
+            "sha256": "938bfe9a11cadc571f9e640885246dab956e9e17bded298787a590a07b4232b2"
+          },
+          "result.json": {
+            "bytes": 4626,
+            "sha256": "bd40823f8d469cce4bb6192b6904254647f0e8186e7f4fe4515a6f2dbb0111c9"
+          },
+          "runtime.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "state.json": {
+            "bytes": 99,
+            "sha256": "be7282b22fe9d7423c19af24fe87e97139329c36a2d013edb0e8894d10815dbc"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t0/baseline/request-03",
+        "success": true,
+        "model_calls": 3,
+        "files": {
+          "agent.json": {
+            "bytes": 15507,
+            "sha256": "abc19bb200bac96fd8f975558249ffe664abc954ba4cfc8d4c32ee4a0fe36d2b"
+          },
+          "comparison.json": {
+            "bytes": 4921,
+            "sha256": "6c34226dde08fbc63c0538b01caa5e96269907c9b32d643686195eb14768f267"
+          },
+          "events.jsonl": {
+            "bytes": 92723,
+            "sha256": "756eb3c075d9ab1dff0bf75ed34c4684435e76924c2a46074fd426cd55e56259"
+          },
+          "input.json": {
+            "bytes": 1119,
+            "sha256": "732631d52e3bd366a49794cdaeeb6a2eeb8ccaff4d275e1971f0a25f37981de3"
+          },
+          "model-calls.json": {
+            "bytes": 4241,
+            "sha256": "fe116c019c7f09efefd1ab688760231dbdf3e05d814bd04d21c783e7c074e891"
+          },
+          "prompt.json": {
+            "bytes": 1831,
+            "sha256": "938bfe9a11cadc571f9e640885246dab956e9e17bded298787a590a07b4232b2"
+          },
+          "result.json": {
+            "bytes": 4633,
+            "sha256": "9a64d5c40587e448041cc72678dbfa6b6b3bbb6b498793a1f3ba7b8cf889faa6"
+          },
+          "runtime.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "state.json": {
+            "bytes": 99,
+            "sha256": "ef0944b8f30cd5369b063d64e7180fb4c8fce1e6181e8c58f74c32dc7e95ce84"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t0/modified/request-00",
+        "success": true,
+        "model_calls": 3,
+        "files": {
+          "agent.json": {
+            "bytes": 14437,
+            "sha256": "9cba90b555b32368c48f7922d1307702996d1a61a5186f727386ed80bf443fbb"
+          },
+          "comparison.json": {
+            "bytes": 4991,
+            "sha256": "c1f3f24b4ba5f3f07da8b4cc379f1446037f8dddd68f6442ee6f2ba39e54209f"
+          },
+          "events.jsonl": {
+            "bytes": 72388,
+            "sha256": "027b1da70a96689249f766e5562b87a7a56c61de2616631dff311290bcdb0455"
+          },
+          "input.json": {
+            "bytes": 1119,
+            "sha256": "222e9dc57a5df04d886c5d3b6b44332b39ed2259f86e45de762cd4c0359afa68"
+          },
+          "model-calls.json": {
+            "bytes": 4174,
+            "sha256": "99c738fd0e1f2c4f16dec12d012fb899f988d726ef9b8cbd15285c305e5cfb06"
+          },
+          "prompt.json": {
+            "bytes": 1831,
+            "sha256": "4e1600d8fa852c9d153fc52d6cc4c018959cc4d2526e9985b55ddf96fccb4f1b"
+          },
+          "result.json": {
+            "bytes": 4713,
+            "sha256": "651696ab42bebc92f907e664c3e373c73fa8cc35149ac381b6cac6417c2e85f4"
+          },
+          "runtime.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "state.json": {
+            "bytes": 99,
+            "sha256": "0b3869cbc4db9522660b42bbf853c6e5ea4f2da86c878d19eec4ab03f0335cac"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t0/modified/request-01",
+        "success": true,
+        "model_calls": 0,
+        "files": {
+          "comparison.json": {
+            "bytes": 4555,
+            "sha256": "3a4542f0fc353af9d3310e185053d6c8bf99939315d5385c6cac525f88c79051"
+          },
+          "hit-verification.json": {
+            "bytes": 153,
+            "sha256": "f79782ce99bffd74f9fc5eb7ca11d876e36fe45dee6be33d29fbfb0bf4e4d0cf"
+          },
+          "input.json": {
+            "bytes": 1119,
+            "sha256": "222e9dc57a5df04d886c5d3b6b44332b39ed2259f86e45de762cd4c0359afa68"
+          },
+          "model-calls.json": {
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          "result.json": {
+            "bytes": 4269,
+            "sha256": "856010afb63acaf8e1f3c852f1510a01e30acf574ce3c231b7cf5282b85c05d3"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t0/modified/request-02",
+        "success": true,
+        "model_calls": 3,
+        "files": {
+          "agent.json": {
+            "bytes": 15074,
+            "sha256": "683bad89e60f42aaa41ef62567d2d3fc16d471f9cf5b031c6258df682a377b6a"
+          },
+          "comparison.json": {
+            "bytes": 5006,
+            "sha256": "05ef66fd44d05c7c39e1004f96e2cdedc32f5f87d3e0ba4c52010bc4367a5b59"
+          },
+          "events.jsonl": {
+            "bytes": 84470,
+            "sha256": "bb6f6b5778f18d89648f8eecdba134cf02e8625559de9b7738fbf48f5d80b5c8"
+          },
+          "input.json": {
+            "bytes": 1119,
+            "sha256": "732631d52e3bd366a49794cdaeeb6a2eeb8ccaff4d275e1971f0a25f37981de3"
+          },
+          "model-calls.json": {
+            "bytes": 4060,
+            "sha256": "cdf52e499baa8507a61e9e4a686647dc204010082a1c297e214344bdb96fff15"
+          },
+          "prompt.json": {
+            "bytes": 1831,
+            "sha256": "938bfe9a11cadc571f9e640885246dab956e9e17bded298787a590a07b4232b2"
+          },
+          "result.json": {
+            "bytes": 4725,
+            "sha256": "19c7ed4746246ba2741cd083106e12f0b79773938d039254da13fcb5da7b796c"
+          },
+          "runtime.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "state.json": {
+            "bytes": 99,
+            "sha256": "41eaf8f67125c29a7b78728afb99e5aaa24d779ba0549f0226768f23f1337dd5"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t0/modified/request-03",
+        "success": true,
+        "model_calls": 0,
+        "files": {
+          "comparison.json": {
+            "bytes": 4567,
+            "sha256": "6adad9941751e2007b52494573d3aacf8808b529b2930b8e324415784861ec57"
+          },
+          "hit-verification.json": {
+            "bytes": 153,
+            "sha256": "f79782ce99bffd74f9fc5eb7ca11d876e36fe45dee6be33d29fbfb0bf4e4d0cf"
+          },
+          "input.json": {
+            "bytes": 1119,
+            "sha256": "732631d52e3bd366a49794cdaeeb6a2eeb8ccaff4d275e1971f0a25f37981de3"
+          },
+          "model-calls.json": {
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          "result.json": {
+            "bytes": 4279,
+            "sha256": "5e6d0aa7646f25b1cfa28d6b5529c10537cbf1d5f8f5e701f9f7cfd011a77d10"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t1/baseline/request-00",
+        "success": true,
+        "model_calls": 3,
+        "files": {
+          "agent.json": {
+            "bytes": 22266,
+            "sha256": "36e4ecae199a0b9b834773c8bd7c67452ef0da9273ddaa3f3dc1ed1662d4bd59"
+          },
+          "comparison.json": {
+            "bytes": 5702,
+            "sha256": "1937810e15317270102cefc32eefdb773d86508b59dbfa0bfd91bf207e8389bc"
+          },
+          "events.jsonl": {
+            "bytes": 97827,
+            "sha256": "c989276b9e981ee93a8b4e3922d2432dd844b9b1d1bbf71228bdd7da96326bae"
+          },
+          "input.json": {
+            "bytes": 2614,
+            "sha256": "a06a2925723f41fef6fbb8cefe52e7cd720fe85efecf04fe4b8803ac76f2b763"
+          },
+          "model-calls.json": {
+            "bytes": 6141,
+            "sha256": "8c600aae1b310ac015c46eb67a88179246952eb527b61958adb3b2e3ef78927f"
+          },
+          "prompt.json": {
+            "bytes": 3527,
+            "sha256": "9662592db8e70c2d9595ba31622d3e3dd33764d84884485a702d86fafcf63dd9"
+          },
+          "result.json": {
+            "bytes": 5423,
+            "sha256": "15b50bb0d195e805da380e9299066cca03ae56024a6bc995ba3ac368940bb7fa"
+          },
+          "runtime.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "state.json": {
+            "bytes": 99,
+            "sha256": "a4f048a6eacfc49b397a03c3f9fa333e4d6252f989d8a725a867918f58fa3969"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t1/baseline/request-01",
+        "success": true,
+        "model_calls": 3,
+        "files": {
+          "agent.json": {
+            "bytes": 22389,
+            "sha256": "c69f65516032e061ceda0b74076f4f6dad8fe2e2cf333fb65486b2bd52840f1e"
+          },
+          "comparison.json": {
+            "bytes": 5709,
+            "sha256": "5ce9354eea668b5dcf5ddb56b3cfe89c86d94a909e8f6fdf30ebd511a7d17897"
+          },
+          "events.jsonl": {
+            "bytes": 95011,
+            "sha256": "ff0412e90b67ddf5c7750e79c969ed05101f608892ebaab73f4d2b311324219e"
+          },
+          "input.json": {
+            "bytes": 2614,
+            "sha256": "a06a2925723f41fef6fbb8cefe52e7cd720fe85efecf04fe4b8803ac76f2b763"
+          },
+          "model-calls.json": {
+            "bytes": 6005,
+            "sha256": "7eb29ec4ec8390a8263cd3e4fa77ba862f77ec6dc62641d7b648264146a58dda"
+          },
+          "prompt.json": {
+            "bytes": 3527,
+            "sha256": "9662592db8e70c2d9595ba31622d3e3dd33764d84884485a702d86fafcf63dd9"
+          },
+          "result.json": {
+            "bytes": 5422,
+            "sha256": "ed710b48c1d5657cf52d9d6095815df1b0c04b12db6daedeb44b553681ac92db"
+          },
+          "runtime.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "state.json": {
+            "bytes": 99,
+            "sha256": "35ffed995e625e55f07777c43d319defc4605ce79fa03261ac132dbd6d42c5de"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t1/baseline/request-02",
+        "success": true,
+        "model_calls": 3,
+        "files": {
+          "agent.json": {
+            "bytes": 22347,
+            "sha256": "6f9b80b89b63abfb814ca1736ddad81bf6dc5a5f7d1c1fc97a459e53abea44c6"
+          },
+          "comparison.json": {
+            "bytes": 5714,
+            "sha256": "faf0fad084d09dfc4b49789de0479c8d1ecef012f62bbb98f3dbf91c1ea7e72b"
+          },
+          "events.jsonl": {
+            "bytes": 95433,
+            "sha256": "d57f765c9c28e817f9775ff5ce0d2502d5b1902684954ad6ec30b69f0eee34ac"
+          },
+          "input.json": {
+            "bytes": 2614,
+            "sha256": "90ee5cff83b51c084cc4d45207e0dabbfde9c0fee4af7e3eb566547a6a864d92"
+          },
+          "model-calls.json": {
+            "bytes": 6092,
+            "sha256": "bd12c3a700ba47ded94f0e625750fe704bdc88dbbf4776eeb4f7b56d501c99d9"
+          },
+          "prompt.json": {
+            "bytes": 3527,
+            "sha256": "de1e17636ca355611df616b9b9525d27673842c490a3b9be92030694da6d8be6"
+          },
+          "result.json": {
+            "bytes": 5432,
+            "sha256": "9be3fc5d69b4c2037c3d2a20ba5ce424f9c3a54b38d912ae519bcd583f44ccd8"
+          },
+          "runtime.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "state.json": {
+            "bytes": 99,
+            "sha256": "0fc7d9ef9e84ae786b25d223a0547d385d82605693690dfdface5a948bd109de"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t1/baseline/request-03",
+        "success": true,
+        "model_calls": 3,
+        "files": {
+          "agent.json": {
+            "bytes": 22023,
+            "sha256": "b3cc0541fdc004ac322688c987894787abc36be123aae3a71c63c0e9278c855e"
+          },
+          "comparison.json": {
+            "bytes": 5719,
+            "sha256": "107a09e5585f834a97b830bd8a84dfeaa44ae88f1036208b7655523c8ae6e048"
+          },
+          "events.jsonl": {
+            "bytes": 91434,
+            "sha256": "c7b4ea39d66b1b737f70d2c01a82880bbb1ff76651f7258339bf0902f9946c08"
+          },
+          "input.json": {
+            "bytes": 2614,
+            "sha256": "90ee5cff83b51c084cc4d45207e0dabbfde9c0fee4af7e3eb566547a6a864d92"
+          },
+          "model-calls.json": {
+            "bytes": 5914,
+            "sha256": "091dbfc26f2f9bd684001b54632cc25865213bc251a4c7b46ebf3b491dc339da"
+          },
+          "prompt.json": {
+            "bytes": 3527,
+            "sha256": "de1e17636ca355611df616b9b9525d27673842c490a3b9be92030694da6d8be6"
+          },
+          "result.json": {
+            "bytes": 5430,
+            "sha256": "8adcd367bcc6605bdf929484b7788c868603779d5a9162a01770b91b961bd51c"
+          },
+          "runtime.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "state.json": {
+            "bytes": 99,
+            "sha256": "f70227ee01296e2bed405631a3694543248e8b971f23505f28b515b885ee3c1a"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t1/modified/request-00",
+        "success": true,
+        "model_calls": 3,
+        "files": {
+          "agent.json": {
+            "bytes": 22473,
+            "sha256": "e5e4068d3a6a2032acbceaeacdb77c1e33c8c452613e0de6436c966c6af954b9"
+          },
+          "comparison.json": {
+            "bytes": 5798,
+            "sha256": "5a3c61f20a064db9a7af9b9c9a9ec0cc0a5acec08483d74bfc1351c2a00fb4f5"
+          },
+          "events.jsonl": {
+            "bytes": 97127,
+            "sha256": "7c9486e0a700f5479df1771decc134ee010d266ae9d1d164dac4f00e585e800d"
+          },
+          "input.json": {
+            "bytes": 2614,
+            "sha256": "a06a2925723f41fef6fbb8cefe52e7cd720fe85efecf04fe4b8803ac76f2b763"
+          },
+          "model-calls.json": {
+            "bytes": 6167,
+            "sha256": "2e906f3836f248ce6167493202bc3feb34f68c55ca9ced213e0e26ecbbc0a1f4"
+          },
+          "prompt.json": {
+            "bytes": 3527,
+            "sha256": "9662592db8e70c2d9595ba31622d3e3dd33764d84884485a702d86fafcf63dd9"
+          },
+          "result.json": {
+            "bytes": 5519,
+            "sha256": "ee383e755c526977f17fdbc4b4d966dc28beba1aad17a14fa7a946a2d7db9159"
+          },
+          "runtime.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "state.json": {
+            "bytes": 99,
+            "sha256": "c812be694415a7bdb097333e4343dfea0a7a4505e37d609f1dcef1751fb2a862"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t1/modified/request-01",
+        "success": true,
+        "model_calls": 0,
+        "files": {
+          "comparison.json": {
+            "bytes": 5357,
+            "sha256": "14b3f7775ab416e0f90e5807c3f49c177a9cd42831ace16912ba7aec22cb113d"
+          },
+          "hit-verification.json": {
+            "bytes": 153,
+            "sha256": "5948bd50292febddc3578c3fdb7ca023ff544efb32f818b75427fee37d40215c"
+          },
+          "input.json": {
+            "bytes": 2614,
+            "sha256": "a06a2925723f41fef6fbb8cefe52e7cd720fe85efecf04fe4b8803ac76f2b763"
+          },
+          "model-calls.json": {
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          "result.json": {
+            "bytes": 5070,
+            "sha256": "0a9c9a3b56fac881669bc07b20aad405e0639f49455f327301ba4d657d54d67a"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t1/modified/request-02",
+        "success": true,
+        "model_calls": 3,
+        "files": {
+          "agent.json": {
+            "bytes": 22468,
+            "sha256": "8bd42e76280cb6dcbefdf712969d0636bbd7dd02ea492dbf9cc5771bd595064b"
+          },
+          "comparison.json": {
+            "bytes": 5806,
+            "sha256": "d48aa94d128fa26ef834f29961b558fb144d450db7c4a0f9c09f315180322340"
+          },
+          "events.jsonl": {
+            "bytes": 97324,
+            "sha256": "9398ba61dfbca0e493960283c8406817dcce8d2739af5294a20f3322315b885a"
+          },
+          "input.json": {
+            "bytes": 2614,
+            "sha256": "90ee5cff83b51c084cc4d45207e0dabbfde9c0fee4af7e3eb566547a6a864d92"
+          },
+          "model-calls.json": {
+            "bytes": 6141,
+            "sha256": "5f068930521ff34d1115852eb017078aaddc1acc2d78dac2325f7eed401431fb"
+          },
+          "prompt.json": {
+            "bytes": 3527,
+            "sha256": "de1e17636ca355611df616b9b9525d27673842c490a3b9be92030694da6d8be6"
+          },
+          "result.json": {
+            "bytes": 5524,
+            "sha256": "921a8afc3d1f91110641186c24ff564b4eb30944656d47b9f79f713d360a600f"
+          },
+          "runtime.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "state.json": {
+            "bytes": 99,
+            "sha256": "d770b2e2f98f877938ac6e0740ad9dcd15242f711675a5c3d2a3cd4329e39406"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t1/modified/request-03",
+        "success": true,
+        "model_calls": 0,
+        "files": {
+          "comparison.json": {
+            "bytes": 5366,
+            "sha256": "5094a6af9b46c04b607bee283191809e10a9b651269d4106476344e680fbceb0"
+          },
+          "hit-verification.json": {
+            "bytes": 153,
+            "sha256": "5948bd50292febddc3578c3fdb7ca023ff544efb32f818b75427fee37d40215c"
+          },
+          "input.json": {
+            "bytes": 2614,
+            "sha256": "90ee5cff83b51c084cc4d45207e0dabbfde9c0fee4af7e3eb566547a6a864d92"
+          },
+          "model-calls.json": {
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+          },
+          "result.json": {
+            "bytes": 5077,
+            "sha256": "84b344ee0ba6bf00d191b4e2ffc759b1e4acb259fee3ab9f175376f5f8123e65"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t2/baseline/request-00",
+        "success": true,
+        "model_calls": 3,
+        "files": {
+          "agent.json": {
+            "bytes": 34408,
+            "sha256": "cf3c905ddbc35c0b88d68ca8e1e7906189f63a2c820c2953b0c358bb62167bb6"
+          },
+          "comparison.json": {
+            "bytes": 7202,
+            "sha256": "f58adf85dc2c5485124d152e9e1dec6f2b6fc4419c798cb8a2997e14193f41e0"
+          },
+          "events.jsonl": {
+            "bytes": 130406,
+            "sha256": "16b4706b21ff027acc8a745ea26b1f97b1332ef1902746bcc7ecb8cffd6326ab"
+          },
+          "input.json": {
+            "bytes": 4717,
+            "sha256": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f"
+          },
+          "model-calls.json": {
+            "bytes": 9048,
+            "sha256": "ffb2ad6240039c073c0fee37d8f5039ec9e56615a7b9bc107e9fde37a8ddd2ae"
+          },
+          "prompt.json": {
+            "bytes": 5912,
+            "sha256": "f24d9356addd49d17f2a023e73283fbf25146d705dfb5b85a429a2c02e0f159e"
+          },
+          "result.json": {
+            "bytes": 6924,
+            "sha256": "7c63ce7ee35c29d673e1449b1992fb9ee150b5a7a947a9fd80c7d655ac033799"
+          },
+          "runtime.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "state.json": {
+            "bytes": 99,
+            "sha256": "b7c66fb45592fce087a66dd43c13fae3ec562162d440ca366cf3e92364f1c914"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t2/baseline/request-01",
+        "success": true,
+        "model_calls": 3,
+        "files": {
+          "agent.json": {
+            "bytes": 34389,
+            "sha256": "d68861eb9e7a1c3e82e92626658d2a670f03aa3d463d95b53d8a9fd9788f4412"
+          },
+          "comparison.json": {
+            "bytes": 7211,
+            "sha256": "ddfdd2e483c6e73472932334951a95cfa249e3b3befe3afe19592830d05c2a73"
+          },
+          "events.jsonl": {
+            "bytes": 128220,
+            "sha256": "318e3cf4a46d11a7890526a1d5581c588c859ad9231f2636078dfd023ba16c29"
+          },
+          "input.json": {
+            "bytes": 4717,
+            "sha256": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f"
+          },
+          "model-calls.json": {
+            "bytes": 9001,
+            "sha256": "48f2ea6d6bd0709eb713603a919924f331d723618a0133c631e3f9408aa529e7"
+          },
+          "prompt.json": {
+            "bytes": 5912,
+            "sha256": "f24d9356addd49d17f2a023e73283fbf25146d705dfb5b85a429a2c02e0f159e"
+          },
+          "result.json": {
+            "bytes": 6925,
+            "sha256": "4a5d9bb4973753d4693e3ce9701acd5184ba80b4e70797adfd599fd77bcbcad3"
+          },
+          "runtime.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "state.json": {
+            "bytes": 99,
+            "sha256": "a82eabf6a11927527602d2e2e060fc8da5e77b813f98f91e8141650124ccd22c"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t2/baseline/request-02",
+        "success": true,
+        "model_calls": 3,
+        "files": {
+          "agent.json": {
+            "bytes": 32770,
+            "sha256": "650fcbfca362fceb1343ee93f494d5bbb3a35214167bd0743fba7d2688135a7c"
+          },
+          "comparison.json": {
+            "bytes": 7213,
+            "sha256": "8b868e8ce231d49c4183cd1c856ef5b198233b821a372af1a396c17f855534bf"
+          },
+          "events.jsonl": {
+            "bytes": 102154,
+            "sha256": "c60c8187e90a2f2c9d8728bde82f3b8af7d6d83fbd9bdaf3817a60792caa2551"
+          },
+          "input.json": {
+            "bytes": 4717,
+            "sha256": "a5fb0e9dea4473a92a325cd4e6975f07a38bc321fb9d1c4b235c723c53faa2e4"
+          },
+          "model-calls.json": {
+            "bytes": 8205,
+            "sha256": "0b29842354ea9728e84cf0a3432a6602629134016e344b8ec41209da8ad871cf"
+          },
+          "prompt.json": {
+            "bytes": 5912,
+            "sha256": "c232ff9919245ff171a43d962bb2eba89a95ead9f55e892047fb9f8557982480"
+          },
+          "result.json": {
+            "bytes": 6932,
+            "sha256": "9cbac3ad0899487de15684a865576040ea19c51363be014c2e479a225d7a2ebe"
+          },
+          "runtime.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "state.json": {
+            "bytes": 99,
+            "sha256": "a78b6b146f5fdd4f8126df9b5f88e2565099eeb75293619dc3c54adef625d433"
+          }
+        }
+      },
+      {
+        "path": "model_1.pc-coverage-timeline.t2/baseline/request-03",
+        "success": true,
+        "model_calls": 3,
+        "files": {
+          "agent.json": {
+            "bytes": 34443,
+            "sha256": "c0cf39f5fef2c4835d21265646bffdf7c97647a209166a607b630ad84c69c226"
+          },
+          "comparison.json": {
+            "bytes": 7222,
+            "sha256": "02d3a291d9e0bb54128369270303ca48d5bd251d2cb11f0fc4b026170075228c"
+          },
+          "events.jsonl": {
+            "bytes": 132667,
+            "sha256": "9f9f65fa633c79251b5d8db05a4b51ff6e1c120c2cf7e62bde17e7df5318643c"
+          },
+          "input.json": {
+            "bytes": 4717,
+            "sha256": "a5fb0e9dea4473a92a325cd4e6975f07a38bc321fb9d1c4b235c723c53faa2e4"
+          },
+          "model-calls.json": {
+            "bytes": 9064,
+            "sha256": "429241ee275117ef4a0f399e0cf0c16c0bbf200e801ec75f0839d8bff18bbc5c"
+          },
+          "prompt.json": {
+            "bytes": 5912,
+            "sha256": "c232ff9919245ff171a43d962bb2eba89a95ead9f55e892047fb9f8557982480"
+          },
+          "result.json": {
+            "bytes": 6934,
+            "sha256": "9c03e63ed5c62c5e009ec589100d3b986bdd746265d6d5c7fbc50009f3da0c87"
+          },
+          "runtime.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "state.json": {
+            "bytes": 99,
+            "sha256": "0d5fec60675c282d33e5895cc76a79c24ba8e19daa9f915fcddfe8b5fb90d1fc"
+          }
+        }
+      }
+    ]
+  },
+  "retried_slot": {
+    "sequence": "model_1.pc-coverage-timeline.t2",
+    "arm": "modified",
+    "request_index": 0,
+    "same_input_file_bytes": true,
+    "same_prompt_file_bytes": true,
+    "same_canonical_input_settings_plugin_source": true,
+    "same_client_and_harness_as_frozen_protocol": true,
+    "frozen_source_hashes": {
+      "comparison.py": {
+        "sha256": "dfa0b98167453cc48a429e62722ea6a90a8eea57cd24933e8ed7f24a2fd0a8ce",
+        "protocol_sha256": "dfa0b98167453cc48a429e62722ea6a90a8eea57cd24933e8ed7f24a2fd0a8ce"
+      },
+      "baseline.py": {
+        "sha256": "0423dfddc4eafd607d56c6a364dc9421a53db0e9c2e4706310676c315387a90b",
+        "protocol_sha256": "0423dfddc4eafd607d56c6a364dc9421a53db0e9c2e4706310676c315387a90b"
+      },
+      "history.py": {
+        "sha256": "77b83142f98305c75eb75018a16e031c09c0b697df4e6f68b53e8dfe623773c2",
+        "protocol_sha256": "77b83142f98305c75eb75018a16e031c09c0b697df4e6f68b53e8dfe623773c2"
+      },
+      "openrouter_gateway.py": {
+        "sha256": "0f6be9708b2f42c1d9577999181ef06066b4d3af76456004517ddd4044d3050e",
+        "protocol_sha256": "0f6be9708b2f42c1d9577999181ef06066b4d3af76456004517ddd4044d3050e"
+      }
+    }
+  },
+  "resumed_modified_requests": [
+    {
+      "path": "model_1.pc-coverage-timeline.t2/modified/request-00",
+      "case_id": "pc-coverage-timeline.evaluation.02.A",
+      "request_role": "cold",
+      "rush_attempt_id": "e635da1d-d049-4385-8b9b-65d6975dfb31",
+      "success": true,
+      "model_calls": 3,
+      "history_hit": false,
+      "history_reason": "absent",
+      "input_sha256": "68b6145fcfe565387772dc3aced5e0d315704a40559fbeb8e34429a18fbf8fbb",
+      "settings_sha256": "022649967240035c5a762abed84f28a3ab54566edd4c49256bb54ad9b8e20d53",
+      "plugin_source_sha256": "b96b1f177dcf4052c500c9b27df5e39e969e7495a3fd15e96a780c74b27bec86",
+      "comparison_sha256": "1cdb0fe158035baf2e0ce33f74bafb9e1a1f8cb6c94c164580deb17a6611764a",
+      "result_sha256": "b068f836b5c5fa4c6fcece9b8e756f617e38b83063933ebdb40f3cec13a914eb",
+      "input_file_sha256": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+      "prompt_file_sha256": "f24d9356addd49d17f2a023e73283fbf25146d705dfb5b85a429a2c02e0f159e",
+      "model_calls_sha256": "72d69ec74fef1585cea4e0e0ef461dfbac21b8a2cb2d13ec93ed587f3d4382d1",
+      "history_snapshot_sha256": "0a3dfb57bf597ffab8660a92aaefa77633ebc72064fa5b7c209a97771b627fb8"
+    },
+    {
+      "path": "model_1.pc-coverage-timeline.t2/modified/request-01",
+      "case_id": "pc-coverage-timeline.evaluation.02.A",
+      "request_role": "exact_repeat",
+      "rush_attempt_id": "e635da1d-d049-4385-8b9b-65d6975dfb31",
+      "success": true,
+      "model_calls": 0,
+      "history_hit": true,
+      "history_reason": "verified_hit",
+      "input_sha256": "68b6145fcfe565387772dc3aced5e0d315704a40559fbeb8e34429a18fbf8fbb",
+      "settings_sha256": "022649967240035c5a762abed84f28a3ab54566edd4c49256bb54ad9b8e20d53",
+      "plugin_source_sha256": "b96b1f177dcf4052c500c9b27df5e39e969e7495a3fd15e96a780c74b27bec86",
+      "comparison_sha256": "0fb60592916af6c0990a4aa86a71821277963e7429ce664793783a35ab66fe13",
+      "result_sha256": "34c9260f691022c6622b732499801d943f4c71748626c19c0654c6a82711b61b",
+      "input_file_sha256": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+      "prompt_file_sha256": null,
+      "model_calls_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "history_snapshot_sha256": "0a3dfb57bf597ffab8660a92aaefa77633ebc72064fa5b7c209a97771b627fb8"
+    },
+    {
+      "path": "model_1.pc-coverage-timeline.t2/modified/request-02",
+      "case_id": "pc-coverage-timeline.evaluation.02.A_changed",
+      "request_role": "changed",
+      "rush_attempt_id": "e635da1d-d049-4385-8b9b-65d6975dfb31",
+      "success": true,
+      "model_calls": 3,
+      "history_hit": false,
+      "history_reason": "absent",
+      "input_sha256": "37d012de6c79a1d2d0096c2b4ec872160d4a420f8ebc5d2256d88492ea376383",
+      "settings_sha256": "022649967240035c5a762abed84f28a3ab54566edd4c49256bb54ad9b8e20d53",
+      "plugin_source_sha256": "b96b1f177dcf4052c500c9b27df5e39e969e7495a3fd15e96a780c74b27bec86",
+      "comparison_sha256": "0185013ad73fc92570e8399d65708c5685882bcf43a2fd6a9d5848e4a738b176",
+      "result_sha256": "71c0da2b3aa36e84eabce10416718a79d70b49b5bd3551d721244b513a5ed7b0",
+      "input_file_sha256": "a5fb0e9dea4473a92a325cd4e6975f07a38bc321fb9d1c4b235c723c53faa2e4",
+      "prompt_file_sha256": "c232ff9919245ff171a43d962bb2eba89a95ead9f55e892047fb9f8557982480",
+      "model_calls_sha256": "2366770daaa8c6d77bdca87599a6b26be1299f2c32dad0ebe1b7d069a7d7bbc6",
+      "history_snapshot_sha256": "1b55304c2e9d4bfbc1f463504a0a61f13bc73ffc8ca25f1b7dcc3ffa8488064a"
+    },
+    {
+      "path": "model_1.pc-coverage-timeline.t2/modified/request-03",
+      "case_id": "pc-coverage-timeline.evaluation.02.A_changed",
+      "request_role": "changed_repeat",
+      "rush_attempt_id": "e635da1d-d049-4385-8b9b-65d6975dfb31",
+      "success": true,
+      "model_calls": 0,
+      "history_hit": true,
+      "history_reason": "verified_hit",
+      "input_sha256": "37d012de6c79a1d2d0096c2b4ec872160d4a420f8ebc5d2256d88492ea376383",
+      "settings_sha256": "022649967240035c5a762abed84f28a3ab54566edd4c49256bb54ad9b8e20d53",
+      "plugin_source_sha256": "b96b1f177dcf4052c500c9b27df5e39e969e7495a3fd15e96a780c74b27bec86",
+      "comparison_sha256": "bb96d0f36059cd2339ea4645e3bb5e7fa1c8b6d03eb73c8322f5881f1ad4641c",
+      "result_sha256": "267b3c9e9e51d34c9760ee68577d2fc550cef7f4b6220bde8f221762d37e9646",
+      "input_file_sha256": "a5fb0e9dea4473a92a325cd4e6975f07a38bc321fb9d1c4b235c723c53faa2e4",
+      "prompt_file_sha256": null,
+      "model_calls_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "history_snapshot_sha256": "1b55304c2e9d4bfbc1f463504a0a61f13bc73ffc8ca25f1b7dcc3ffa8488064a"
+    }
+  ],
+  "new_session_model_calls_for_these_four_requests": 6,
+  "cache_evidence": {
+    "first_retry_history_reason": "absent",
+    "first_retry_history_hit": false,
+    "first_retry_history_stored": true,
+    "first_completed_snapshot_matches_exactly_one_entry": true,
+    "one_entry_snapshot_sha256": "0a3dfb57bf597ffab8660a92aaefa77633ebc72064fa5b7c209a97771b627fb8",
+    "entry_name": "60f81d749f1c6650b145f15b56525725ed28b1222588400be54f1762084d2881.json",
+    "entry_file_sha256": "4fe16ed9c83bbe0ebe957e9589baa921854ef8dc9e164fc6b8b5d505cbb339d5",
+    "independent_pre_retry_empty_directory_snapshot_available": false,
+    "interpretation": "No matching result was reused on the retry. Its first completed cache snapshot contains exactly the newly observed result. This supports the declared empty-cache recovery under the frozen store policy; the audit does not claim an independently retained pre-retry directory listing."
+  },
+  "interrupted_call_accounting": {
+    "started_call_events": 2,
+    "finished_call_events": 1,
+    "known_returned_usage": {
+      "prompt_tokens": 3285,
+      "completion_tokens": 1402,
+      "total_tokens": 4687,
+      "cached_tokens": 3072,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 13
+    },
+    "known_returned_call_duration_s": 23.736462095000206,
+    "final_unfinished_call_usage": null,
+    "actual_billing_usd": null,
+    "note": "Model-started events show attempted dispatch, not proof of billing. Initial zeros in state.json are placeholders, not final usage. Preserve gateway billing separately."
+  },
+  "analysis_policy": "Exclude this incomplete infrastructure attempt from completed-request latency statistics with explicit disclosure; retain it in attempt/failure/expenditure accounting. Identify the affected paired sequence and include a sensitivity analysis. Successful completed-prefix requests were preserved, not rerun."
+}

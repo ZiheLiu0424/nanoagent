@@ -1,0 +1,17 @@
+{
+  "server": "https://rush-lab.org",
+  "login": "ZiheLiu0424",
+  "userId": "6JfvFDHj9I7RO8qGl7r0USZRjBuLlned",
+  "workspaceId": "qsicB5hMcRxdFG3km2ix3FSSIDhgslIa",
+  "plugin": "pc-payment-ledger",
+  "task": "reconcile-ledger",
+  "version": "0.1.0",
+  "sha256": "1f7801b21efb79ff1190a544d1ebd14cb5bc65e0dd2fa9617a5679b6f1829802",
+  "inputHash": "6c1807fca04378afed8ca4115661b6452a12dbaff78a76081af1c83929c1f3a4",
+  "expectedHash": "8c04762b72b898c954644548fb94ccb3c8358b37970f7d41416d42f86e7d1222",
+  "sessionId": "919c5d55-76b0-4fc9-bf73-4b1e1b4d89e0",
+  "phase": "verified",
+  "createdAt": "2026-12-11T17:06:36.802Z",
+  "requestedAt": "2026-12-11T17:06:37.509Z",
+  "finishedAt": "2026-12-11T17:06:51.904Z"
+}

@@ -1,0 +1,17 @@
+{
+  "server": "https://rush-lab.org",
+  "login": "ZiheLiu0424",
+  "userId": "6JfvFDHj9I7RO8qGl7r0USZRjBuLlned",
+  "workspaceId": "qsicB5hMcRxdFG3km2ix3FSSIDhgslIa",
+  "plugin": "pc-evidence-audit",
+  "task": "audit-evidence",
+  "version": "0.1.0",
+  "sha256": "ed4233e606b0acf9f7ba8c9275619749183487db895c538dd14bf165fd1a6b41",
+  "inputHash": "a0afc80132bf65df319644a19a6cfef46180932ccc435412a1a73561be873298",
+  "expectedHash": "e0b4048ddfc2d9a7845270952a93aa76fa8d03d1011873e0db4424307b7dd344",
+  "sessionId": "a5f85a8e-097b-4492-92b8-82ca49a3db29",
+  "phase": "verified",
+  "createdAt": "2026-12-11T17:06:52.906Z",
+  "requestedAt": "2026-12-11T17:06:53.583Z",
+  "finishedAt": "2026-12-11T17:07:06.655Z"
+}

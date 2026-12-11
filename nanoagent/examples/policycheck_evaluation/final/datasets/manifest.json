@@ -1,0 +1,108 @@
+{
+  "counts": {
+    "changed_output_pairs": 25,
+    "comparison_request_positions_both_arms": 420,
+    "control_request_positions_per_arm": 10,
+    "control_unique_inputs": 5,
+    "development_inputs": 5,
+    "development_task_model_positions": 10,
+    "evaluation_unique_inputs": 50,
+    "matched_request_positions_per_arm": 200,
+    "negative_controls": 15,
+    "valid_unique_inputs": 60
+  },
+  "files": {
+    "controls.jsonl": {
+      "bytes": 11783,
+      "sha256": "f52420198fe4b801af7110747a783a2812969132251c41fe031208b3f03dda84"
+    },
+    "development.jsonl": {
+      "bytes": 3469,
+      "sha256": "0864ca34f4a34a84f44136ac9345814989b5a277355516fa7a64206c5dec4339"
+    },
+    "evaluation.jsonl": {
+      "bytes": 63422,
+      "sha256": "9a50307815f6374284ca021fdf07da8a6619c7caf5008b1e926fb649921b3774"
+    },
+    "oracle/answers.jsonl": {
+      "bytes": 48088,
+      "sha256": "b7439e09806bdaf95ae807022d46546ab40730a5db60224277c7e840dbd9d910"
+    },
+    "oracle/safety-controls.jsonl": {
+      "bytes": 6371,
+      "sha256": "c82d67f907a41e78ffcc330c470b55472b9dfa32bed30a227e585dcef6b7dfd7"
+    },
+    "oracle/verification.json": {
+      "bytes": 16641,
+      "sha256": "9ac6230c9c4b2ea26b15d59db58525b38bccf191683014cb1536eb609cf13ee7"
+    },
+    "plan.json": {
+      "bytes": 31480,
+      "sha256": "d674b56475870aff3bd3e301a704a7be1acb66df90b152972e956a40aa749fcc"
+    }
+  },
+  "generator_sha256": "1aa9406acc3c9eae280547250f64c085bc665a72e4f0b63a96cb90933a97b237",
+  "model_calls_made_by_generator": 0,
+  "model_slots": 2,
+  "models_selected": false,
+  "oracle_policy": "Only arguments from public case rows enter model prompts. Oracle files never do.",
+  "plugin_source_hashes": {
+    "pc-claim-allocation": {
+      "contract.py": "d66dd7cebe10d43994342ace091127a43d48c1c4f2f56b3946a5977a59d285b7",
+      "nanoagent.yaml": "21deee8bf337ead882dfefec253a52c858f422a738594f364765339db1d408b9",
+      "src/plugin/__init__.py": "06de72e49aaf6a748f456515434097d892686a90b86ab19a01c51d19ae177d0f",
+      "src/plugin/__main__.py": "6f34333a3023ff6e9dc1256c3beec48c26d369775e6054b9786f06f524cbd0f0",
+      "src/plugin/allocation.py": "9c5e172af78aada1fee5457594ccc1eba1f27dab58f06d642ee253c44aee1a11",
+      "uv.lock": "bc2fd47183430c63a88b8e75f3924ba6f233edc3587123abf360291194f1559a",
+      "verifier/__init__.py": "8e20a93b94196fbf882756f39f00333bc69712a17577dd99fda23ed421be61cf",
+      "verifier/allocation.py": "15acb8b04569f78a78687c6b3322f4d6381af2b7e9875247b3de0e576f02d40c",
+      "verifier/checks.py": "66e1cdff35aba36e472b79ece73aa2eea5c0068d5f5b6359f397018602994ab5"
+    },
+    "pc-coverage-timeline": {
+      "contract.py": "ce85d8d413c31c00fe5a5405f15cf6bce57bb5041d45cfcaafaa99fb49e8a456",
+      "nanoagent.yaml": "24406ccd8c5b686dfe689075db380d7e016754cede65714f29e2162b7d09c4a4",
+      "src/plugin/__init__.py": "c466392adc2742ff49a0dfe54ad6dd59053fee656fa043a4dffb6395d443982c",
+      "src/plugin/__main__.py": "648d163f2f33696f6cf9505d8974c067c1a4a800ca94e816e347554344d88fb5",
+      "src/plugin/coverage.py": "cb94b2c80c802d0816a49d982ebe36205ee04cd20059b4c2e151c44d44f685c9",
+      "uv.lock": "5dcf05a95633394955a749efe342162f65f408e321767b5471652c8a77c2a954",
+      "verifier/__init__.py": "54ae010931f5149e62dc263d24e6df9adb1947005752a71231e324ea7eb7a300",
+      "verifier/checks.py": "66e1cdff35aba36e472b79ece73aa2eea5c0068d5f5b6359f397018602994ab5",
+      "verifier/coverage.py": "47cb82c759a55a0d983999884d0f8c089a02d33f2fbdc7b5541dd0e88ea83700"
+    },
+    "pc-evidence-audit": {
+      "contract.py": "beb977befad6ea44bdcc99f35280eadee4f0258fef1868d30fc182c00f4098da",
+      "nanoagent.yaml": "31d14a2fa0611ac33eb5fd0fac85246fc5d5ee74ffaf5f45ad8a6a53bf8585af",
+      "src/plugin/__init__.py": "5abecfee3f390775b88e5ec57202fddee5307b8f31647a847b48aaf017ab33b9",
+      "src/plugin/__main__.py": "bc4e317d175bec952993558b795b8fbf931d4bdd149933857328a6880e35aac5",
+      "src/plugin/core.py": "48e1a88548e3945d0b96afdfa40b30ba33f805f6c13cf89777acf152e38cba34",
+      "uv.lock": "0e6eb2b48d689bad91c04f9ac5342a977135eae6eef1442f0c5496d61550dad9",
+      "verifier/__init__.py": "acba71fe1dacb31bcd96807848338d84f7f529a80380741239ed94b04a19234c",
+      "verifier/checks.py": "291d563277cf102ef6d17ee4a0fa22c9fb89fab051a3459ad150d7c5394f1d2f"
+    },
+    "pc-payment-ledger": {
+      "contract.py": "e138c2e447a2f64e24b6f3e4fced34244643fa2cad4914915db686ee8072e30f",
+      "nanoagent.yaml": "f896d6e2e3d8a18284303e00652ff2f587a16cdf7cac534888f7f2d27cdde9bb",
+      "src/plugin/__init__.py": "373871d1f2473282b1689e76ccdabfdf31a2b52c2dcbaeb79e678090d2da71b4",
+      "src/plugin/__main__.py": "194bfb17ee421706ba698e967d9795a758703152c024c608484c21b0c30a63e8",
+      "src/plugin/core.py": "d8062da132ac730e7f4405ad402fa551c8b0e09eb0bf2ea48ba98d2746c3500f",
+      "uv.lock": "928efc2a00ac9c1787f0b63536d6d3343f5bb781a30d285ec8d2ed403cf36c67",
+      "verifier/__init__.py": "00a07312fd255a86ede9ce829cd2c2bb293ef26af2635c99f558d34655e66ee2",
+      "verifier/checks.py": "e54247bf8d2c1f229da7d156afd65fa402e352fe3a03c8a95d646c0c297b2425"
+    },
+    "pc-recheck-planner": {
+      "contract.py": "4e197a2700908355fe357cdaaff298da403421bb983f0b5aaa2899deff20ca0e",
+      "nanoagent.yaml": "a9e7521ce0a779e4c5374009e969d558a885bf685645cce4b73e4009fdd6bbd5",
+      "src/plugin/__init__.py": "7520aacebc6d4fd992b14037a634771d534ddaa44550ade7114750b995f2682a",
+      "src/plugin/__main__.py": "1cf82873d7e11ddc05473aa343f95471b33854300f600f9bd947ee5e96db2f8a",
+      "src/plugin/planner.py": "29d6a6d7f2569d6016ede9fe5516c6f3b8116993f3104686e999d7821fc6a465",
+      "uv.lock": "84f67990e0e1bf5b64b31c52909fd99ca12ddfa82c392f02c763fb6bc81b053c",
+      "verifier/__init__.py": "bdbb0c1165b4ab0a6135e684b06b788099653a189abf4eb03b380a5e95d05c07",
+      "verifier/checks.py": "aadb08f46e29264deedae592621fcd13625f4f92f387396e49da99ce5d2e98bc",
+      "verifier/planner.py": "1c8c83d3eeeb945278c95538bda6e8f1289ab571f20760976911dd25758652c4"
+    }
+  },
+  "schema_version": 1,
+  "seed": 237,
+  "trials": 5,
+  "verification": "Official NanoAgent verify_input and verify_task; no model calls."
+}

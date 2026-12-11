@@ -1,0 +1,47 @@
+{
+  "as_of": "2026-11-02",
+  "claims": [
+    {
+      "claim_id": "a",
+      "expected_cents": 1000
+    },
+    {
+      "claim_id": "b",
+      "expected_cents": 0
+    }
+  ],
+  "events": [
+    {
+      "event_id": "p1",
+      "claim_id": "a",
+      "posted_on": "2026-11-01",
+      "kind": "payment",
+      "amount_cents": 300,
+      "reverses_id": ""
+    },
+    {
+      "event_id": "p1",
+      "claim_id": "a",
+      "posted_on": "2026-11-01",
+      "kind": "payment",
+      "amount_cents": 300,
+      "reverses_id": ""
+    },
+    {
+      "event_id": "p2",
+      "claim_id": "a",
+      "posted_on": "2026-11-01",
+      "kind": "payment",
+      "amount_cents": 200,
+      "reverses_id": ""
+    },
+    {
+      "event_id": "p3",
+      "claim_id": "a",
+      "posted_on": "2026-11-03",
+      "kind": "payment",
+      "amount_cents": 100,
+      "reverses_id": ""
+    }
+  ]
+}

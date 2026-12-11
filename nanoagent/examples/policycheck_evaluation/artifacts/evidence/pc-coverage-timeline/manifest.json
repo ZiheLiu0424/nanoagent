@@ -1,0 +1,78 @@
+{
+  "spec": "nanoagent.plugin/v0001",
+  "id": "pc-coverage-timeline",
+  "name": "Policy Coverage Timeline",
+  "version": "0.1.0",
+  "status": "ready",
+  "runtime": {
+    "type": "mcp_stdio",
+    "command": [
+      "uv",
+      "run",
+      "--frozen",
+      "python",
+      "-m",
+      "plugin"
+    ]
+  },
+  "env": [],
+  "permissions": {
+    "network": {
+      "hosts": []
+    },
+    "filesystem": {
+      "write": [
+        "workspace"
+      ]
+    }
+  },
+  "product": {
+    "tagline": "Find the policy terms that applied on the event date.",
+    "summary": "Audit structured policy versions and endorsements without guessing through overlapping coverage or contradictory changes. Every resolution is checked by independent deterministic code.",
+    "highlights": [
+      "Half-open date intervals with exact category matching",
+      "Conflicting endorsements remain explicitly unresolved",
+      "Independent Gregorian interval verifier"
+    ],
+    "steps": [
+      "Supply synthetic policies, endorsements and claim events",
+      "Run the coverage resolver through MCP",
+      "Inspect selected terms or a precise ambiguity status"
+    ],
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMjVlNTUiLz48cGF0aCBkPSJNMTcgMjBoMzBNMTcgMzJoMzBNMTcgNDRoMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI0NyIgY3k9IjQ0IiByPSI2IiBmaWxsPSIjYzFlNzllIi8+PC9zdmc+Cg=="
+  },
+  "tools": [
+    {
+      "name": "resolve_coverage",
+      "description": "Compute the complete deterministic policy coverage timeline result from structured source records",
+      "input": "CoverageInput",
+      "output": "CoverageOutput"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "resolve-coverage",
+      "description": "Audit structured records and submit the complete verified policy coverage timeline result",
+      "runner": "agent",
+      "tools": [
+        "resolve_coverage"
+      ],
+      "input": "CoverageInput",
+      "output": "CoverageOutput",
+      "reference": null,
+      "instructions": "Call resolve_coverage with the task input, then submit its complete structured output. Do not invent records or alter source values. Every result is checked independently by deterministic code."
+    },
+    {
+      "id": "resolve-coverage-local",
+      "description": "Execute the same audit directly without a model for reproducible offline validation",
+      "runner": "tool",
+      "tools": [
+        "resolve_coverage"
+      ],
+      "input": "CoverageInput",
+      "output": "CoverageOutput",
+      "reference": null,
+      "instructions": "Compute the complete result from the provided structured source records."
+    }
+  ]
+}

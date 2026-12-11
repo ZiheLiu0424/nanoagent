@@ -1,0 +1,352 @@
+{
+  "label": "health-cap-and-auto-deductible",
+  "task": "allocate-claims-local",
+  "runner": "tool",
+  "arguments": {
+    "claims": [
+      {
+        "claim_id": "health",
+        "category": "health",
+        "line_items": [
+          {
+            "line_id": "visit",
+            "billed_cents": 20000,
+            "allowed_cents": 18000
+          },
+          {
+            "line_id": "lab",
+            "billed_cents": 5000,
+            "allowed_cents": 2000
+          }
+        ],
+        "deductible_cents": 10000,
+        "deductible_used_cents": 6000,
+        "coinsurance_bps": 2000,
+        "limit_cents": 10000
+      },
+      {
+        "claim_id": "auto",
+        "category": "auto",
+        "line_items": [
+          {
+            "line_id": "repair",
+            "billed_cents": 25000,
+            "allowed_cents": 20000
+          }
+        ],
+        "deductible_cents": 5000,
+        "deductible_used_cents": 0,
+        "coinsurance_bps": 0,
+        "limit_cents": 50000
+      }
+    ]
+  },
+  "expected": {
+    "allocations": [
+      {
+        "claim_id": "health",
+        "billed_cents": 25000,
+        "allowed_cents": 20000,
+        "remaining_deductible_cents": 4000,
+        "deductible_share_cents": 4000,
+        "coinsurance_cents": 3200,
+        "insurer_before_limit_cents": 12800,
+        "limit_reduction_cents": 2800,
+        "insurer_cents": 10000,
+        "patient_cents": 10000
+      },
+      {
+        "claim_id": "auto",
+        "billed_cents": 25000,
+        "allowed_cents": 20000,
+        "remaining_deductible_cents": 5000,
+        "deductible_share_cents": 5000,
+        "coinsurance_cents": 0,
+        "insurer_before_limit_cents": 15000,
+        "limit_reduction_cents": 0,
+        "insurer_cents": 15000,
+        "patient_cents": 5000
+      }
+    ]
+  },
+  "output": {
+    "allocations": [
+      {
+        "claim_id": "health",
+        "billed_cents": 25000,
+        "allowed_cents": 20000,
+        "remaining_deductible_cents": 4000,
+        "deductible_share_cents": 4000,
+        "coinsurance_cents": 3200,
+        "insurer_before_limit_cents": 12800,
+        "limit_reduction_cents": 2800,
+        "insurer_cents": 10000,
+        "patient_cents": 10000
+      },
+      {
+        "claim_id": "auto",
+        "billed_cents": 25000,
+        "allowed_cents": 20000,
+        "remaining_deductible_cents": 5000,
+        "deductible_share_cents": 5000,
+        "coinsurance_cents": 0,
+        "insurer_before_limit_cents": 15000,
+        "limit_reduction_cents": 0,
+        "insurer_cents": 15000,
+        "patient_cents": 5000
+      }
+    ]
+  },
+  "verdict": {
+    "valid": true,
+    "score": 1.0,
+    "message": "all components match independent Decimal arithmetic",
+    "details": {
+      "claims": 2
+    }
+  },
+  "events": [
+    {
+      "event": "task.started",
+      "data": {
+        "task": "allocate-claims-local"
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "input",
+          "type": "task_input",
+          "kind": "value",
+          "label": "Task input",
+          "value": {
+            "claims": [
+              {
+                "claim_id": "health",
+                "category": "health",
+                "line_items": [
+                  {
+                    "line_id": "visit",
+                    "billed_cents": 20000,
+                    "allowed_cents": 18000
+                  },
+                  {
+                    "line_id": "lab",
+                    "billed_cents": 5000,
+                    "allowed_cents": 2000
+                  }
+                ],
+                "deductible_cents": 10000,
+                "deductible_used_cents": 6000,
+                "coinsurance_bps": 2000,
+                "limit_cents": 10000
+              },
+              {
+                "claim_id": "auto",
+                "category": "auto",
+                "line_items": [
+                  {
+                    "line_id": "repair",
+                    "billed_cents": 25000,
+                    "allowed_cents": 20000
+                  }
+                ],
+                "deductible_cents": 5000,
+                "deductible_used_cents": 0,
+                "coinsurance_bps": 0,
+                "limit_cents": 50000
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "calls[0]",
+          "type": "tool",
+          "kind": "call",
+          "label": "allocate_claims",
+          "isError": false
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "input",
+          "to": "calls[0]",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "output",
+          "type": "task_output",
+          "kind": "value",
+          "label": "Task output",
+          "value": {
+            "allocations": [
+              {
+                "claim_id": "health",
+                "billed_cents": 25000,
+                "allowed_cents": 20000,
+                "remaining_deductible_cents": 4000,
+                "deductible_share_cents": 4000,
+                "coinsurance_cents": 3200,
+                "insurer_before_limit_cents": 12800,
+                "limit_reduction_cents": 2800,
+                "insurer_cents": 10000,
+                "patient_cents": 10000
+              },
+              {
+                "claim_id": "auto",
+                "billed_cents": 25000,
+                "allowed_cents": 20000,
+                "remaining_deductible_cents": 5000,
+                "deductible_share_cents": 5000,
+                "coinsurance_cents": 0,
+                "insurer_before_limit_cents": 15000,
+                "limit_reduction_cents": 0,
+                "insurer_cents": 15000,
+                "patient_cents": 5000
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "calls[0]",
+          "to": "output",
+          "relation": "generated"
+        }
+      }
+    },
+    {
+      "event": "task.result",
+      "data": {
+        "response": {
+          "allocations": [
+            {
+              "claim_id": "health",
+              "billed_cents": 25000,
+              "allowed_cents": 20000,
+              "remaining_deductible_cents": 4000,
+              "deductible_share_cents": 4000,
+              "coinsurance_cents": 3200,
+              "insurer_before_limit_cents": 12800,
+              "limit_reduction_cents": 2800,
+              "insurer_cents": 10000,
+              "patient_cents": 10000
+            },
+            {
+              "claim_id": "auto",
+              "billed_cents": 25000,
+              "allowed_cents": 20000,
+              "remaining_deductible_cents": 5000,
+              "deductible_share_cents": 5000,
+              "coinsurance_cents": 0,
+              "insurer_before_limit_cents": 15000,
+              "limit_reduction_cents": 0,
+              "insurer_cents": 15000,
+              "patient_cents": 5000
+            }
+          ]
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "verify",
+          "type": "verifier",
+          "kind": "call",
+          "label": "Output check",
+          "isError": false
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "input",
+          "to": "verify",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "output",
+          "to": "verify",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "verdict",
+          "type": "verdict",
+          "kind": "value",
+          "label": "Verdict",
+          "value": {
+            "valid": true,
+            "score": 1.0,
+            "message": "all components match independent Decimal arithmetic",
+            "details": {
+              "claims": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "verify",
+          "to": "verdict",
+          "relation": "generated"
+        }
+      }
+    },
+    {
+      "event": "task.verdict",
+      "data": {
+        "valid": true,
+        "score": 1.0,
+        "message": "all components match independent Decimal arithmetic",
+        "details": {
+          "claims": 2
+        }
+      }
+    }
+  ]
+}

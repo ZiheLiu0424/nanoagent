@@ -1,0 +1,78 @@
+{
+  "spec": "nanoagent.plugin/v0001",
+  "id": "pc-evidence-audit",
+  "name": "PolicyCheck Evidence Audit",
+  "version": "0.1.0",
+  "status": "ready",
+  "runtime": {
+    "type": "mcp_stdio",
+    "command": [
+      "uv",
+      "run",
+      "--frozen",
+      "python",
+      "-m",
+      "plugin"
+    ]
+  },
+  "env": [],
+  "permissions": {
+    "network": {
+      "hosts": []
+    },
+    "filesystem": {
+      "write": [
+        "workspace"
+      ]
+    }
+  },
+  "product": {
+    "tagline": "Check exact field provenance on synthetic document pages",
+    "summary": "Audit claimed values against complete source lines with explicit field syntax. Detect missing sources, invented quotes, wrong fields, wrong values, and conflicting source values without a model judge.",
+    "highlights": [
+      "Exact page, line, key, and value checks",
+      "Clear failure reasons with observed source values",
+      "Independent deterministic verification and complete fact coverage"
+    ],
+    "steps": [
+      "Provide synthetic pages and claimed field citations",
+      "Run the audit agent or its offline tool equivalent",
+      "Review supported facts and the precise reason for every rejection"
+    ],
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iMTIiIGZpbGw9IiMxNTVlNzUiLz48cGF0aCBkPSJNMTggMzJsOSA5IDIwLTIyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNiIvPjwvc3ZnPgo="
+  },
+  "tools": [
+    {
+      "name": "audit_evidence",
+      "description": "Calculate the complete deterministic audit from the supplied synthetic records",
+      "input": "AuditInput",
+      "output": "AuditOutput"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "audit-evidence",
+      "description": "Audit the supplied synthetic records through a typed tool and submit its complete result",
+      "runner": "agent",
+      "tools": [
+        "audit_evidence"
+      ],
+      "input": "AuditInput",
+      "output": "AuditOutput",
+      "reference": null,
+      "instructions": "Call audit_evidence with the complete task input. Submit the complete typed result unchanged. All arithmetic and rule decisions belong in code."
+    },
+    {
+      "id": "audit-evidence-local",
+      "description": "Execute the same audit directly without a model for reproducible offline validation",
+      "runner": "tool",
+      "tools": [
+        "audit_evidence"
+      ],
+      "input": "AuditInput",
+      "output": "AuditOutput",
+      "reference": null,
+      "instructions": "Execute audit_evidence and return every audit result."
+    }
+  ]
+}

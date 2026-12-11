@@ -1,0 +1,252 @@
+{
+  "label": "zero-allowed-and-zero-cap",
+  "task": "allocate-claims-local",
+  "runner": "tool",
+  "arguments": {
+    "claims": [
+      {
+        "claim_id": "empty-lines",
+        "category": "health",
+        "line_items": [],
+        "deductible_cents": 100,
+        "deductible_used_cents": 25,
+        "coinsurance_bps": 10000,
+        "limit_cents": 0
+      }
+    ]
+  },
+  "expected": {
+    "allocations": [
+      {
+        "claim_id": "empty-lines",
+        "billed_cents": 0,
+        "allowed_cents": 0,
+        "remaining_deductible_cents": 75,
+        "deductible_share_cents": 0,
+        "coinsurance_cents": 0,
+        "insurer_before_limit_cents": 0,
+        "limit_reduction_cents": 0,
+        "insurer_cents": 0,
+        "patient_cents": 0
+      }
+    ]
+  },
+  "output": {
+    "allocations": [
+      {
+        "claim_id": "empty-lines",
+        "billed_cents": 0,
+        "allowed_cents": 0,
+        "remaining_deductible_cents": 75,
+        "deductible_share_cents": 0,
+        "coinsurance_cents": 0,
+        "insurer_before_limit_cents": 0,
+        "limit_reduction_cents": 0,
+        "insurer_cents": 0,
+        "patient_cents": 0
+      }
+    ]
+  },
+  "verdict": {
+    "valid": true,
+    "score": 1.0,
+    "message": "all components match independent Decimal arithmetic",
+    "details": {
+      "claims": 1
+    }
+  },
+  "events": [
+    {
+      "event": "task.started",
+      "data": {
+        "task": "allocate-claims-local"
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "input",
+          "type": "task_input",
+          "kind": "value",
+          "label": "Task input",
+          "value": {
+            "claims": [
+              {
+                "claim_id": "empty-lines",
+                "category": "health",
+                "line_items": [],
+                "deductible_cents": 100,
+                "deductible_used_cents": 25,
+                "coinsurance_bps": 10000,
+                "limit_cents": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "calls[0]",
+          "type": "tool",
+          "kind": "call",
+          "label": "allocate_claims",
+          "isError": false
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "input",
+          "to": "calls[0]",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "output",
+          "type": "task_output",
+          "kind": "value",
+          "label": "Task output",
+          "value": {
+            "allocations": [
+              {
+                "claim_id": "empty-lines",
+                "billed_cents": 0,
+                "allowed_cents": 0,
+                "remaining_deductible_cents": 75,
+                "deductible_share_cents": 0,
+                "coinsurance_cents": 0,
+                "insurer_before_limit_cents": 0,
+                "limit_reduction_cents": 0,
+                "insurer_cents": 0,
+                "patient_cents": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "calls[0]",
+          "to": "output",
+          "relation": "generated"
+        }
+      }
+    },
+    {
+      "event": "task.result",
+      "data": {
+        "response": {
+          "allocations": [
+            {
+              "claim_id": "empty-lines",
+              "billed_cents": 0,
+              "allowed_cents": 0,
+              "remaining_deductible_cents": 75,
+              "deductible_share_cents": 0,
+              "coinsurance_cents": 0,
+              "insurer_before_limit_cents": 0,
+              "limit_reduction_cents": 0,
+              "insurer_cents": 0,
+              "patient_cents": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "verify",
+          "type": "verifier",
+          "kind": "call",
+          "label": "Output check",
+          "isError": false
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "input",
+          "to": "verify",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "output",
+          "to": "verify",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "verdict",
+          "type": "verdict",
+          "kind": "value",
+          "label": "Verdict",
+          "value": {
+            "valid": true,
+            "score": 1.0,
+            "message": "all components match independent Decimal arithmetic",
+            "details": {
+              "claims": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "verify",
+          "to": "verdict",
+          "relation": "generated"
+        }
+      }
+    },
+    {
+      "event": "task.verdict",
+      "data": {
+        "valid": true,
+        "score": 1.0,
+        "message": "all components match independent Decimal arithmetic",
+        "details": {
+          "claims": 1
+        }
+      }
+    }
+  ]
+}

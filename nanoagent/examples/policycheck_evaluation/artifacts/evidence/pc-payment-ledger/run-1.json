@@ -1,0 +1,278 @@
+{
+  "label": "full-reversal",
+  "task": "reconcile-ledger-local",
+  "runner": "tool",
+  "arguments": {
+    "as_of": "2026-11-02",
+    "claims": [
+      {
+        "claim_id": "a",
+        "expected_cents": 700
+      }
+    ],
+    "events": [
+      {
+        "event_id": "r1",
+        "claim_id": "a",
+        "posted_on": "2026-11-01",
+        "kind": "reversal",
+        "amount_cents": 700,
+        "reverses_id": "p1"
+      },
+      {
+        "event_id": "p1",
+        "claim_id": "a",
+        "posted_on": "2026-10-30",
+        "kind": "payment",
+        "amount_cents": 700,
+        "reverses_id": ""
+      }
+    ]
+  },
+  "expected": {
+    "balances": [
+      {
+        "claim_id": "a",
+        "expected_cents": 700,
+        "paid_cents": 0,
+        "balance_cents": 700,
+        "status": "underpaid",
+        "included_event_ids": [
+          "p1",
+          "r1"
+        ],
+        "excluded_event_ids": [],
+        "duplicate_event_ids": []
+      }
+    ]
+  },
+  "output": {
+    "balances": [
+      {
+        "claim_id": "a",
+        "expected_cents": 700,
+        "paid_cents": 0,
+        "balance_cents": 700,
+        "status": "underpaid",
+        "included_event_ids": [
+          "p1",
+          "r1"
+        ],
+        "excluded_event_ids": [],
+        "duplicate_event_ids": []
+      }
+    ]
+  },
+  "verdict": {
+    "valid": true,
+    "score": 1.0,
+    "message": "Every claim, cent, classification, and event ID verified",
+    "details": {}
+  },
+  "events": [
+    {
+      "event": "task.started",
+      "data": {
+        "task": "reconcile-ledger-local"
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "input",
+          "type": "task_input",
+          "kind": "value",
+          "label": "Task input",
+          "value": {
+            "as_of": "2026-11-02",
+            "claims": [
+              {
+                "claim_id": "a",
+                "expected_cents": 700
+              }
+            ],
+            "events": [
+              {
+                "event_id": "r1",
+                "claim_id": "a",
+                "posted_on": "2026-11-01",
+                "kind": "reversal",
+                "amount_cents": 700,
+                "reverses_id": "p1"
+              },
+              {
+                "event_id": "p1",
+                "claim_id": "a",
+                "posted_on": "2026-10-30",
+                "kind": "payment",
+                "amount_cents": 700,
+                "reverses_id": ""
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "calls[0]",
+          "type": "tool",
+          "kind": "call",
+          "label": "reconcile_ledger",
+          "isError": false
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "input",
+          "to": "calls[0]",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "output",
+          "type": "task_output",
+          "kind": "value",
+          "label": "Task output",
+          "value": {
+            "balances": [
+              {
+                "claim_id": "a",
+                "expected_cents": 700,
+                "paid_cents": 0,
+                "balance_cents": 700,
+                "status": "underpaid",
+                "included_event_ids": [
+                  "p1",
+                  "r1"
+                ],
+                "excluded_event_ids": [],
+                "duplicate_event_ids": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "calls[0]",
+          "to": "output",
+          "relation": "generated"
+        }
+      }
+    },
+    {
+      "event": "task.result",
+      "data": {
+        "response": {
+          "balances": [
+            {
+              "claim_id": "a",
+              "expected_cents": 700,
+              "paid_cents": 0,
+              "balance_cents": 700,
+              "status": "underpaid",
+              "included_event_ids": [
+                "p1",
+                "r1"
+              ],
+              "excluded_event_ids": [],
+              "duplicate_event_ids": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "verify",
+          "type": "verifier",
+          "kind": "call",
+          "label": "Output check",
+          "isError": false
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "input",
+          "to": "verify",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "output",
+          "to": "verify",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "verdict",
+          "type": "verdict",
+          "kind": "value",
+          "label": "Verdict",
+          "value": {
+            "valid": true,
+            "score": 1.0,
+            "message": "Every claim, cent, classification, and event ID verified",
+            "details": {}
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "verify",
+          "to": "verdict",
+          "relation": "generated"
+        }
+      }
+    },
+    {
+      "event": "task.verdict",
+      "data": {
+        "valid": true,
+        "score": 1.0,
+        "message": "Every claim, cent, classification, and event ID verified",
+        "details": {}
+      }
+    }
+  ]
+}

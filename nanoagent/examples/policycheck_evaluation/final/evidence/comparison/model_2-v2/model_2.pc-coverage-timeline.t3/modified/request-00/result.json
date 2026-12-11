@@ -1,0 +1,91 @@
+{
+  "schema": "policycheck.baseline-evidence/v1",
+  "phase": "paired_comparison",
+  "mode": "unmodified_nanoagent",
+  "case_id": "pc-coverage-timeline.evaluation.03.A",
+  "plugin": "pc-coverage-timeline",
+  "task": "resolve-coverage",
+  "trial": 3,
+  "started_at": "2026-12-11T17:56:42.894423+00:00",
+  "input_sha256": "cda311406b331d1615cde9afc2d11b601b61e26d7aa63629b7203d1f98ccbb9a",
+  "plugin_source_sha256": "b96b1f177dcf4052c500c9b27df5e39e969e7495a3fd15e96a780c74b27bec86",
+  "settings": {
+    "temperature": 0,
+    "max_tokens": 16384,
+    "max_steps": 8,
+    "max_model_calls": 8,
+    "token_limit": 100000,
+    "request_timeout_s": 180,
+    "task_timeout_s": 120,
+    "wall_timeout_s": 600
+  },
+  "settings_sha256": "022649967240035c5a762abed84f28a3ab54566edd4c49256bb54ad9b8e20d53",
+  "model": "google/gemini-2.5-flash-lite",
+  "model_identity_source": "Explicit OpenRouter model ID checked against live /api/v1/models; response model field is not independently captured",
+  "execution_environment": "independent_openrouter_api",
+  "rush_attempt_id": null,
+  "success": false,
+  "failure_stage": "model_request",
+  "failure": {
+    "type": "APIError",
+    "message": "Provider returned an empty response"
+  },
+  "output": null,
+  "verdict": null,
+  "model_calls": 3,
+  "model_time_s": 3.421769584179856,
+  "usage": {
+    "prompt_tokens": {
+      "value": null,
+      "known_sum": 4290,
+      "missing_calls": 1
+    },
+    "completion_tokens": {
+      "value": null,
+      "known_sum": 716,
+      "missing_calls": 1
+    },
+    "total_tokens": {
+      "value": null,
+      "known_sum": 5006,
+      "missing_calls": 1
+    },
+    "cached_tokens": {
+      "value": null,
+      "known_sum": 1731,
+      "missing_calls": 1
+    },
+    "reasoning_tokens": {
+      "value": null,
+      "known_sum": 0,
+      "missing_calls": 1
+    }
+  },
+  "wall_s": 4.30349933297839,
+  "runtime_cost_usd": null,
+  "cost_note": "Use the RUSH gateway accounting record; this client does not infer provider billing from static prices.",
+  "original_harness": {
+    "version": "0.7.0",
+    "selected_source_hashes": {
+      "core/agent.py": "467e422d27b03b9e2d1c2fbb8c78b74c335b94bcc44531674c64068e44e86308",
+      "plugin/tasks.py": "27adee21888e553090ae004716b6be27684bc9b25704218779785b9603be55f6",
+      "plugin/runtime.py": "5248ce523ff856b1ba9f1178514400d0d88eab1f94cddf0b874f36b9b1efe96c",
+      "plugin/verifier.py": "2212b5a2f37b5805d4b93a8efd06561a3d0e6c7f1f14e0237536c8a1448eda3c",
+      "runtime/model.py": "08ad5986b19c76bfe4722e6926ba6ed574b22622a54df9e058fccef7d33372ba",
+      "runtime/config.py": "86fc57cba4a76d56bab24b5f5fa975691000714dc92ea7a685e49dd729fb9f57",
+      "inference/providers.py": "e2ec7d3299514c4fb0da354219d52d4599334b7f7737fb570e588ac546d79022",
+      "inference/backends/sglang.py": "d13e1aadbea591c58fe04f7dab0c578257da4e81d39170162b41ee42ad048da4",
+      "profiler/__init__.py": "fc43e642787a4858664bdc34eace6837d2d5c354a5753936dd49825509caa0a7"
+    },
+    "selected_source_sha256": "1aaf0e71527189e29f8fd4d3689da00d6503e3ca76bc9740bae8412d6755264f"
+  },
+  "client_sha256": "0423dfddc4eafd607d56c6a364dc9421a53db0e9c2e4706310676c315387a90b",
+  "finished_at": "2026-12-11T17:56:47.061089+00:00",
+  "task_runner_wall_s": 4.165743249934167,
+  "arm": "modified",
+  "history_hit": false,
+  "history_reason": "absent",
+  "history_lookup_s": 0.06634695804677904,
+  "history_verifier_s": 0.0,
+  "history_store_s": 0.0
+}

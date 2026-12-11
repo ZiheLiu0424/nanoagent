@@ -1,0 +1,84 @@
+{
+  "plugin": "pc-payment-ledger",
+  "task": "reconcile-ledger",
+  "version": "0.1.0",
+  "source": "/Users/ziheliu/Documents/ChatGPT/Policy Check/artifacts/evidence/pc-payment-ledger/run-0.json",
+  "arguments": {
+    "as_of": "2026-11-02",
+    "claims": [
+      {
+        "claim_id": "a",
+        "expected_cents": 1000
+      },
+      {
+        "claim_id": "b",
+        "expected_cents": 0
+      }
+    ],
+    "events": [
+      {
+        "event_id": "p1",
+        "claim_id": "a",
+        "posted_on": "2026-11-01",
+        "kind": "payment",
+        "amount_cents": 300,
+        "reverses_id": ""
+      },
+      {
+        "event_id": "p1",
+        "claim_id": "a",
+        "posted_on": "2026-11-01",
+        "kind": "payment",
+        "amount_cents": 300,
+        "reverses_id": ""
+      },
+      {
+        "event_id": "p2",
+        "claim_id": "a",
+        "posted_on": "2026-11-01",
+        "kind": "payment",
+        "amount_cents": 200,
+        "reverses_id": ""
+      },
+      {
+        "event_id": "p3",
+        "claim_id": "a",
+        "posted_on": "2026-11-03",
+        "kind": "payment",
+        "amount_cents": 100,
+        "reverses_id": ""
+      }
+    ]
+  },
+  "expected": {
+    "balances": [
+      {
+        "claim_id": "a",
+        "expected_cents": 1000,
+        "paid_cents": 500,
+        "balance_cents": 500,
+        "status": "underpaid",
+        "included_event_ids": [
+          "p1",
+          "p2"
+        ],
+        "excluded_event_ids": [
+          "p3"
+        ],
+        "duplicate_event_ids": [
+          "p1"
+        ]
+      },
+      {
+        "claim_id": "b",
+        "expected_cents": 0,
+        "paid_cents": 0,
+        "balance_cents": 0,
+        "status": "balanced",
+        "included_event_ids": [],
+        "excluded_event_ids": [],
+        "duplicate_event_ids": []
+      }
+    ]
+  }
+}

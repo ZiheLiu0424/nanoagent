@@ -1,0 +1,78 @@
+{
+  "spec": "nanoagent.plugin/v0001",
+  "id": "pc-payment-ledger",
+  "name": "PolicyCheck Payment Ledger",
+  "version": "0.1.0",
+  "status": "ready",
+  "runtime": {
+    "type": "mcp_stdio",
+    "command": [
+      "uv",
+      "run",
+      "--frozen",
+      "python",
+      "-m",
+      "plugin"
+    ]
+  },
+  "env": [],
+  "permissions": {
+    "network": {
+      "hosts": []
+    },
+    "filesystem": {
+      "write": [
+        "workspace"
+      ]
+    }
+  },
+  "product": {
+    "tagline": "Reconcile synthetic claim payments with exact event accounting",
+    "summary": "Compare expected claim payments with a dated ledger of payments, retransmissions, and full reversals. Every balance and event ID is checked by independent deterministic code.",
+    "highlights": [
+      "Integer cents with no rounding ambiguity",
+      "Retransmissions, full reversals, and posting cutoffs",
+      "Complete per-claim inclusion and exclusion records"
+    ],
+    "steps": [
+      "Supply expected claim amounts and synthetic dated event rows",
+      "Run the agent task or its offline tool equivalent",
+      "Inspect the independently checked balance and event accounting"
+    ],
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iMTIiIGZpbGw9IiMxNTVlNzUiLz48cGF0aCBkPSJNMTggMzJsOSA5IDIwLTIyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNiIvPjwvc3ZnPgo="
+  },
+  "tools": [
+    {
+      "name": "reconcile_ledger",
+      "description": "Calculate the complete deterministic audit from the supplied synthetic records",
+      "input": "LedgerInput",
+      "output": "LedgerOutput"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "reconcile-ledger",
+      "description": "Audit the supplied synthetic records through a typed tool and submit its complete result",
+      "runner": "agent",
+      "tools": [
+        "reconcile_ledger"
+      ],
+      "input": "LedgerInput",
+      "output": "LedgerOutput",
+      "reference": null,
+      "instructions": "Call reconcile_ledger with the complete task input. Submit the complete typed result unchanged. All arithmetic and rule decisions belong in code."
+    },
+    {
+      "id": "reconcile-ledger-local",
+      "description": "Execute the same audit directly without a model for reproducible offline validation",
+      "runner": "tool",
+      "tools": [
+        "reconcile_ledger"
+      ],
+      "input": "LedgerInput",
+      "output": "LedgerOutput",
+      "reference": null,
+      "instructions": "Execute reconcile_ledger and return every audit result."
+    }
+  ]
+}

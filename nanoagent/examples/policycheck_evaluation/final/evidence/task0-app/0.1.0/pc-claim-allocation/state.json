@@ -1,0 +1,17 @@
+{
+  "server": "https://rush-lab.org",
+  "login": "ZiheLiu0424",
+  "userId": "6JfvFDHj9I7RO8qGl7r0USZRjBuLlned",
+  "workspaceId": "qsicB5hMcRxdFG3km2ix3FSSIDhgslIa",
+  "plugin": "pc-claim-allocation",
+  "task": "allocate-claims",
+  "version": "0.1.0",
+  "sha256": "ebf6722fda5d3d8523653681bace3bce63429529d9d574e5f5a4a1346532eb86",
+  "inputHash": "2b879a9deda02b41cbb1e70feb6df0c4450229a960aa496ea31c484e8a611a82",
+  "expectedHash": "760ca3de538cb7556fafd5e95f8711a6a6a247919ec68918d8f8ddd610ff2ad5",
+  "sessionId": "2e64149d-7f4e-4442-aeb4-4672e803b6ab",
+  "phase": "verified",
+  "createdAt": "2026-12-11T17:06:22.090Z",
+  "requestedAt": "2026-12-11T17:06:22.776Z",
+  "finishedAt": "2026-12-11T17:06:35.931Z"
+}

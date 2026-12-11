@@ -1,0 +1,197 @@
+{
+  "label": "empty-graph-with-unconsumed-change",
+  "task": "plan-rechecks-local",
+  "runner": "tool",
+  "arguments": {
+    "nodes": [],
+    "changed_fields": [
+      "unused"
+    ]
+  },
+  "expected": {
+    "rerun_ids": [],
+    "reused_ids": [],
+    "execution_order": []
+  },
+  "output": {
+    "rerun_ids": [],
+    "reused_ids": [],
+    "execution_order": []
+  },
+  "verdict": {
+    "valid": true,
+    "score": 1.0,
+    "message": "plan is minimal, complete, and respects dependency order",
+    "details": {
+      "rerun_count": 0,
+      "reused_count": 0
+    }
+  },
+  "events": [
+    {
+      "event": "task.started",
+      "data": {
+        "task": "plan-rechecks-local"
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "input",
+          "type": "task_input",
+          "kind": "value",
+          "label": "Task input",
+          "value": {
+            "nodes": [],
+            "changed_fields": [
+              "unused"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "calls[0]",
+          "type": "tool",
+          "kind": "call",
+          "label": "compute_recheck_plan",
+          "isError": false
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "input",
+          "to": "calls[0]",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "output",
+          "type": "task_output",
+          "kind": "value",
+          "label": "Task output",
+          "value": {
+            "rerun_ids": [],
+            "reused_ids": [],
+            "execution_order": []
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "calls[0]",
+          "to": "output",
+          "relation": "generated"
+        }
+      }
+    },
+    {
+      "event": "task.result",
+      "data": {
+        "response": {
+          "rerun_ids": [],
+          "reused_ids": [],
+          "execution_order": []
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "verify",
+          "type": "verifier",
+          "kind": "call",
+          "label": "Output check",
+          "isError": false
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "input",
+          "to": "verify",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "output",
+          "to": "verify",
+          "relation": "used"
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "node",
+        "node": {
+          "id": "verdict",
+          "type": "verdict",
+          "kind": "value",
+          "label": "Verdict",
+          "value": {
+            "valid": true,
+            "score": 1.0,
+            "message": "plan is minimal, complete, and respects dependency order",
+            "details": {
+              "rerun_count": 0,
+              "reused_count": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "event": "task.graph",
+      "data": {
+        "op": "edge",
+        "edge": {
+          "from": "verify",
+          "to": "verdict",
+          "relation": "generated"
+        }
+      }
+    },
+    {
+      "event": "task.verdict",
+      "data": {
+        "valid": true,
+        "score": 1.0,
+        "message": "plan is minimal, complete, and respects dependency order",
+        "details": {
+          "rerun_count": 0,
+          "reused_count": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "status": "started",
+  "schema": "policycheck.baseline-evidence/v1",
+  "phase": "task0",
+  "mode": "unmodified_nanoagent",
+  "case_id": "pc-coverage-timeline.evaluation.02.A",
+  "plugin": "pc-coverage-timeline",
+  "task": "resolve-coverage",
+  "trial": 2,
+  "started_at": "2026-12-11T18:01:29.895801+00:00",
+  "input_sha256": "68b6145fcfe565387772dc3aced5e0d315704a40559fbeb8e34429a18fbf8fbb",
+  "plugin_source_sha256": "b96b1f177dcf4052c500c9b27df5e39e969e7495a3fd15e96a780c74b27bec86",
+  "settings": {
+    "temperature": 0,
+    "max_tokens": 16384,
+    "max_steps": 8,
+    "max_model_calls": 8,
+    "token_limit": 100000,
+    "request_timeout_s": 180,
+    "task_timeout_s": 120,
+    "wall_timeout_s": 600
+  },
+  "settings_sha256": "022649967240035c5a762abed84f28a3ab54566edd4c49256bb54ad9b8e20d53",
+  "model": "deepseek/deepseek-v4-flash-0731",
+  "model_identity_source": "RUSH_REQUEST pinned gateway model; not an independently captured response model field",
+  "execution_environment": "rush_harness_official_gateway",
+  "rush_attempt_id": "77ab709d-7b44-4b3a-87c6-d257a484afb9",
+  "success": false,
+  "failure_stage": null,
+  "failure": null,
+  "output": null,
+  "verdict": null,
+  "model_calls": 0,
+  "model_time_s": 0.0,
+  "usage": {
+    "prompt_tokens": {
+      "value": 0,
+      "known_sum": 0,
+      "missing_calls": 0
+    },
+    "completion_tokens": {
+      "value": 0,
+      "known_sum": 0,
+      "missing_calls": 0
+    },
+    "total_tokens": {
+      "value": 0,
+      "known_sum": 0,
+      "missing_calls": 0
+    },
+    "cached_tokens": {
+      "value": 0,
+      "known_sum": 0,
+      "missing_calls": 0
+    },
+    "reasoning_tokens": {
+      "value": 0,
+      "known_sum": 0,
+      "missing_calls": 0
+    }
+  },
+  "wall_s": null,
+  "runtime_cost_usd": null,
+  "cost_note": "Use the RUSH gateway accounting record; this client does not infer provider billing from static prices.",
+  "original_harness": null,
+  "client_sha256": "0423dfddc4eafd607d56c6a364dc9421a53db0e9c2e4706310676c315387a90b"
+}

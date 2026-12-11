@@ -1,0 +1,35 @@
+{
+  "author": "Zihe Liu",
+  "netids": [
+    "zl237"
+  ],
+  "individual_project": true,
+  "code_repository_url": "https://github.com/ZiheLiu0424/nanoagent/tree/codex/policycheck-verified-history",
+  "pull_request_url": "https://github.com/RUSH-LAB/nanoagent/pull/62",
+  "canvas_status": "Not performed by this report generator.",
+  "auxiliary_model_note": "A later supplementary google/gemini-2.5-flash-lite baseline exploration covered all five tasks. Its subsequent paired attempt stopped after 32 of 210 planned positions and is retained as an incomplete reliability/compatibility probe, not a completed second-model efficacy comparison. Provider empty responses, missing submissions and a local usage-rollback admission stop are disclosed separately; these do not isolate intrinsic model competence.",
+  "pilot_failure_notes": [
+    "Pilot 01 has no retained structured result and its initial terminal output was unavailable. Its exact error and model-call count are unknown; neither zero calls nor a specific import failure is asserted. It is excluded from all numerical comparisons.",
+    "Pilot 02 failed importing load_manifest from nanoagent.plugin. The captured terminal traceback and RUSH token counter support zero dispatched model calls. This setup failure is excluded from the formal comparison.",
+    "Pilot 03 failed at task startup with UnsupportedOperation: fileno. Its retained result.json records failure and zero model calls, corroborated by the RUSH counter. This setup failure is excluded from the formal comparison.",
+    "Pilot 04 completed successfully with three actual model calls and 24.46157672000004 seconds of measured wall time. Its retained structured result tests the repaired runtime/client path; this functional pilot is excluded from all formal trial denominators.",
+    "An initial eight-position v1 comparison batch exposed a measurement logging-lifetime bug: one accepted request used three real model calls, followed by seven zero-call instrumentation failures. All eight are retained separately and excluded from the repaired v2 performance denominator. The three paid calls remain part of project expenditure. Before v2, a fresh-process check executed two consecutive actual MCP tool sessions and independent verifiers with an explicit offline scripted model; both passed without provider calls."
+  ],
+  "recorded_validator_review_prompts": [
+    {
+      "date": "2026-12-11",
+      "text": "Final开发任务。只读审查五个插件、existing tests/verifiers/run输入与历史真实模型证据。提出用于效率hypothesis验证的平衡数据集设计（fresh/repeat/changed inputs, malformed/cornercases），检验cache不会绕过validity/篡改错误复用。独立列出旧milestone已有证据能用哪些、不能证明什么。不要写改进代码、不要运行模型、不要读凭据。先读适用AGENTS。",
+      "translation": "For the final development task, read-only review the five plugins, existing tests/verifiers/run inputs and historical real-model evidence. Propose a balanced dataset for evaluating the efficiency hypothesis (fresh/repeated/changed inputs, malformed inputs and corner cases), and check that a cache cannot bypass validity checks or incorrectly reuse tampered results. Independently identify what the old milestone evidence can and cannot establish. Do not write improvement code, run models or read credentials. Read applicable AGENTS instructions first.",
+      "source": "Current project conversation: final_dataset_audit assignment on 2026-12-11. This is a final review prompt, not a reconstructed original milestone-development prompt."
+    }
+  ],
+  "runtime_preflight_notes": [
+    "The early root .venv, RUSH VM, and later .runtime-final-direct complete-runtime preflights recorded NanoAgent 0.7.0 and source-manifest SHA-256 4c3c15a1057477c6f17ca3c7f30de12de0aa58914b7fa74889b2a1719a76e2fe. Each checked all five independent input verifiers and the isolated helper import path without model calls. The early local environment was preparation evidence, not the direct-provider experiment interpreter.",
+    "Nine selected runtime files match upstream production commit 189454718dad10404b92147b52dc07b3e6a8e598 byte-for-byte, as retained in final/evidence/runtime-source-comparison.json. This selected-file check does not assert equality of every upstream file or all dependency versions.",
+    "The early root .venv preflight listed SlimConfig 0.19.0. The RUSH VM preflight listed 0.20.1. The actual direct-provider environment .runtime-final-direct puts the app dependency directory ahead of the fallback root environment: its preflight enumerated both distributions, while the retained post-run isolated import resolves app SlimConfig 0.20.1. This confirms the selected dependency boundary without claiming every transitive dependency or both execution environments are identical."
+  ],
+  "pull_request_status": "Draft; evaluation update pending",
+  "reproduction_url": null,
+  "reproduction_status": "Complete reproduction bundle release not yet confirmed.",
+  "pull_request_scope": "Core harness example files; full datasets, experiment evidence, analysis and PDF tools are distributed separately."
+}

@@ -1,0 +1,4 @@
+matplotlib>=3.11,<4
+reportlab>=4,<5
+pypdf>=6,<7
+pypdfium2>=4,<6

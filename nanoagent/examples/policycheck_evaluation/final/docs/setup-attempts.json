@@ -1,0 +1,28 @@
+{
+  "recorded_at": "2026-12-11T17:22:49.522988+00:00",
+  "purpose": "Retain setup failures outside the formal comparative dataset",
+  "attempts": [
+    {
+      "id": "pilot-01",
+      "result": "No structured result; initial terminal output unavailable",
+      "error": null,
+      "model_calls": null,
+      "basis": "Empty pilot-01 evidence directory only",
+      "qualification": "The exact error and call count were not independently retained; exclude this setup attempt from numerical claims"
+    },
+    {
+      "id": "pilot-02",
+      "result": "import failure",
+      "error": "ImportError: cannot import name load_manifest from nanoagent.plugin",
+      "model_calls": 0,
+      "basis": "captured terminal traceback and RUSH 0/0 token counter"
+    },
+    {
+      "id": "pilot-03",
+      "result": "task startup failure",
+      "error": "UnsupportedOperation: fileno",
+      "model_calls": 0,
+      "basis": "result.json and RUSH 0/0 token counter"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "server": "https://rush-lab.org",
+  "login": "ZiheLiu0424",
+  "userId": "6JfvFDHj9I7RO8qGl7r0USZRjBuLlned",
+  "workspaceId": "qsicB5hMcRxdFG3km2ix3FSSIDhgslIa",
+  "plugin": "pc-recheck-planner",
+  "task": "plan-rechecks",
+  "version": "0.1.0",
+  "sha256": "3c55d78a9c7e4f29e83381a6ea0c58ba663330594a6d79ca7dd5c0425cdbff0d",
+  "inputHash": "e221323a967b0c45ee85e7ba92b1a5728cf834a3350673ebfb7120715fe6b14b",
+  "expectedHash": "bc9c3395e1b93930b196158bbbbcda359cf9aaa1aa149415045e17f0f9fbe316",
+  "sessionId": "2984ed2c-0fe8-4178-8ef1-f5a2341bea4d",
+  "phase": "verified",
+  "createdAt": "2026-12-11T17:07:07.558Z",
+  "requestedAt": "2026-12-11T17:07:08.225Z",
+  "finishedAt": "2026-12-11T17:07:19.037Z"
+}

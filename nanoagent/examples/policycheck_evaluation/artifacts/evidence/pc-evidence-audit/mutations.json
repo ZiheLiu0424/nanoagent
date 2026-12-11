@@ -1,0 +1,3785 @@
+[
+  {
+    "case": "citation-failures",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput is missing field(s): findings, rejected_count, supported_count"
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput is not a AuditOutput mapping: []"
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.missing-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Every fact requires exactly one finding",
+      "details": {}
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.duplicate-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Every fact requires exactly one finding",
+      "details": {}
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.0.fact_id.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok__forged",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Missing output fact",
+      "details": {}
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.0.status.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported__forged",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput.findings[0].status: 'supported__forged' is not a valid EvidenceStatus"
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.0.observed_values.missing-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "ok"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.0.observed_values.duplicate-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100",
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Repeated observed field value",
+      "details": {
+        "fact_id": "ok"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.0.observed_values.0.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100__forged"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "ok"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.1.fact_id.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc__forged",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Missing output fact",
+      "details": {}
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.1.status.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document__forged",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput.findings[1].status: 'missing_document__forged' is not a valid EvidenceStatus"
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.2.fact_id.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page__forged",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Missing output fact",
+      "details": {}
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.2.status.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page__forged",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput.findings[2].status: 'missing_page__forged' is not a valid EvidenceStatus"
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.3.fact_id.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote__forged",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Missing output fact",
+      "details": {}
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.3.status.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote__forged",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput.findings[3].status: 'missing_quote__forged' is not a valid EvidenceStatus"
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.3.observed_values.missing-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": []
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "no-quote"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.3.observed_values.duplicate-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100",
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Repeated observed field value",
+      "details": {
+        "fact_id": "no-quote"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.3.observed_values.0.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100__forged"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "no-quote"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.4.fact_id.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented__forged",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Missing output fact",
+      "details": {}
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.4.status.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch__forged",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput.findings[4].status: 'quote_mismatch__forged' is not a valid EvidenceStatus"
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.4.observed_values.missing-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": []
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "invented"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.4.observed_values.duplicate-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100",
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Repeated observed field value",
+      "details": {
+        "fact_id": "invented"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.4.observed_values.0.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100__forged"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "invented"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.5.fact_id.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key__forged",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Missing output fact",
+      "details": {}
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.5.status.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch__forged",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput.findings[5].status: 'key_mismatch__forged' is not a valid EvidenceStatus"
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.5.observed_values.missing-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": []
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "wrong-key"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.5.observed_values.duplicate-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900",
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Repeated observed field value",
+      "details": {
+        "fact_id": "wrong-key"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.5.observed_values.0.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900__forged"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "wrong-key"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.6.fact_id.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value__forged",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Missing output fact",
+      "details": {}
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.6.status.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch__forged",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput.findings[6].status: 'value_mismatch__forged' is not a valid EvidenceStatus"
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.6.observed_values.missing-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": []
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "wrong-value"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.6.observed_values.duplicate-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100",
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Repeated observed field value",
+      "details": {
+        "fact_id": "wrong-value"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.6.observed_values.0.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100__forged"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "wrong-value"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.7.fact_id.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose__forged",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Missing output fact",
+      "details": {}
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.7.status.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote__forged",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput.findings[7].status: 'malformed_quote__forged' is not a valid EvidenceStatus"
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.7.observed_values.missing-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": []
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "prose"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.7.observed_values.duplicate-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100",
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Repeated observed field value",
+      "details": {
+        "fact_id": "prose"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "findings.7.observed_values.0.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100__forged"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "prose"
+      }
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "supported_count.one-unit-error",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 2,
+      "rejected_count": 7
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect summary counts",
+      "details": {}
+    }
+  },
+  {
+    "case": "citation-failures",
+    "mutation": "rejected_count.one-unit-error",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "ok",
+          "status": "supported",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "missing-doc",
+          "status": "missing_document",
+          "observed_values": []
+        },
+        {
+          "fact_id": "missing-page",
+          "status": "missing_page",
+          "observed_values": []
+        },
+        {
+          "fact_id": "no-quote",
+          "status": "missing_quote",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "invented",
+          "status": "quote_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "wrong-key",
+          "status": "key_mismatch",
+          "observed_values": [
+            "900"
+          ]
+        },
+        {
+          "fact_id": "wrong-value",
+          "status": "value_mismatch",
+          "observed_values": [
+            "100"
+          ]
+        },
+        {
+          "fact_id": "prose",
+          "status": "malformed_quote",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 8
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect summary counts",
+      "details": {}
+    }
+  },
+  {
+    "case": "conflicting-source",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "conflicting-source",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput is missing field(s): findings, rejected_count, supported_count"
+  },
+  {
+    "case": "conflicting-source",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput is not a AuditOutput mapping: []"
+  },
+  {
+    "case": "conflicting-source",
+    "mutation": "findings.missing-member",
+    "candidate": {
+      "findings": [],
+      "supported_count": 0,
+      "rejected_count": 1
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Every fact requires exactly one finding",
+      "details": {}
+    }
+  },
+  {
+    "case": "conflicting-source",
+    "mutation": "findings.duplicate-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "conflict",
+          "status": "source_conflict",
+          "observed_values": [
+            "100",
+            "200"
+          ]
+        },
+        {
+          "fact_id": "conflict",
+          "status": "source_conflict",
+          "observed_values": [
+            "100",
+            "200"
+          ]
+        }
+      ],
+      "supported_count": 0,
+      "rejected_count": 1
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Every fact requires exactly one finding",
+      "details": {}
+    }
+  },
+  {
+    "case": "conflicting-source",
+    "mutation": "findings.0.fact_id.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "conflict__forged",
+          "status": "source_conflict",
+          "observed_values": [
+            "100",
+            "200"
+          ]
+        }
+      ],
+      "supported_count": 0,
+      "rejected_count": 1
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Missing output fact",
+      "details": {}
+    }
+  },
+  {
+    "case": "conflicting-source",
+    "mutation": "findings.0.status.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "conflict",
+          "status": "source_conflict__forged",
+          "observed_values": [
+            "100",
+            "200"
+          ]
+        }
+      ],
+      "supported_count": 0,
+      "rejected_count": 1
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput.findings[0].status: 'source_conflict__forged' is not a valid EvidenceStatus"
+  },
+  {
+    "case": "conflicting-source",
+    "mutation": "findings.0.observed_values.missing-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "conflict",
+          "status": "source_conflict",
+          "observed_values": [
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 0,
+      "rejected_count": 1
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "conflict"
+      }
+    }
+  },
+  {
+    "case": "conflicting-source",
+    "mutation": "findings.0.observed_values.duplicate-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "conflict",
+          "status": "source_conflict",
+          "observed_values": [
+            "100",
+            "200",
+            "100"
+          ]
+        }
+      ],
+      "supported_count": 0,
+      "rejected_count": 1
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Repeated observed field value",
+      "details": {
+        "fact_id": "conflict"
+      }
+    }
+  },
+  {
+    "case": "conflicting-source",
+    "mutation": "findings.0.observed_values.0.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "conflict",
+          "status": "source_conflict",
+          "observed_values": [
+            "100__forged",
+            "200"
+          ]
+        }
+      ],
+      "supported_count": 0,
+      "rejected_count": 1
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "conflict"
+      }
+    }
+  },
+  {
+    "case": "conflicting-source",
+    "mutation": "findings.0.observed_values.1.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "conflict",
+          "status": "source_conflict",
+          "observed_values": [
+            "100",
+            "200__forged"
+          ]
+        }
+      ],
+      "supported_count": 0,
+      "rejected_count": 1
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "conflict"
+      }
+    }
+  },
+  {
+    "case": "conflicting-source",
+    "mutation": "supported_count.one-unit-error",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "conflict",
+          "status": "source_conflict",
+          "observed_values": [
+            "100",
+            "200"
+          ]
+        }
+      ],
+      "supported_count": 1,
+      "rejected_count": 1
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect summary counts",
+      "details": {}
+    }
+  },
+  {
+    "case": "conflicting-source",
+    "mutation": "rejected_count.one-unit-error",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "conflict",
+          "status": "source_conflict",
+          "observed_values": [
+            "100",
+            "200"
+          ]
+        }
+      ],
+      "supported_count": 0,
+      "rejected_count": 2
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect summary counts",
+      "details": {}
+    }
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput is missing field(s): findings, rejected_count, supported_count"
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput is not a AuditOutput mapping: []"
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "findings.missing-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": [
+            "王明"
+          ]
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported",
+          "observed_values": [
+            ""
+          ]
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Every fact requires exactly one finding",
+      "details": {}
+    }
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "findings.duplicate-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": [
+            "王明"
+          ]
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported",
+          "observed_values": [
+            ""
+          ]
+        },
+        {
+          "fact_id": "equals",
+          "status": "supported",
+          "observed_values": [
+            "a=b"
+          ]
+        },
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": [
+            "王明"
+          ]
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Every fact requires exactly one finding",
+      "details": {}
+    }
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "findings.0.fact_id.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode__forged",
+          "status": "supported",
+          "observed_values": [
+            "王明"
+          ]
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported",
+          "observed_values": [
+            ""
+          ]
+        },
+        {
+          "fact_id": "equals",
+          "status": "supported",
+          "observed_values": [
+            "a=b"
+          ]
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Missing output fact",
+      "details": {}
+    }
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "findings.0.status.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported__forged",
+          "observed_values": [
+            "王明"
+          ]
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported",
+          "observed_values": [
+            ""
+          ]
+        },
+        {
+          "fact_id": "equals",
+          "status": "supported",
+          "observed_values": [
+            "a=b"
+          ]
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput.findings[0].status: 'supported__forged' is not a valid EvidenceStatus"
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "findings.0.observed_values.missing-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": []
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported",
+          "observed_values": [
+            ""
+          ]
+        },
+        {
+          "fact_id": "equals",
+          "status": "supported",
+          "observed_values": [
+            "a=b"
+          ]
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "unicode"
+      }
+    }
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "findings.0.observed_values.duplicate-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": [
+            "王明",
+            "王明"
+          ]
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported",
+          "observed_values": [
+            ""
+          ]
+        },
+        {
+          "fact_id": "equals",
+          "status": "supported",
+          "observed_values": [
+            "a=b"
+          ]
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Repeated observed field value",
+      "details": {
+        "fact_id": "unicode"
+      }
+    }
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "findings.0.observed_values.0.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": [
+            "王明__forged"
+          ]
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported",
+          "observed_values": [
+            ""
+          ]
+        },
+        {
+          "fact_id": "equals",
+          "status": "supported",
+          "observed_values": [
+            "a=b"
+          ]
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "unicode"
+      }
+    }
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "findings.1.fact_id.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": [
+            "王明"
+          ]
+        },
+        {
+          "fact_id": "empty__forged",
+          "status": "supported",
+          "observed_values": [
+            ""
+          ]
+        },
+        {
+          "fact_id": "equals",
+          "status": "supported",
+          "observed_values": [
+            "a=b"
+          ]
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Missing output fact",
+      "details": {}
+    }
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "findings.1.status.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": [
+            "王明"
+          ]
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported__forged",
+          "observed_values": [
+            ""
+          ]
+        },
+        {
+          "fact_id": "equals",
+          "status": "supported",
+          "observed_values": [
+            "a=b"
+          ]
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput.findings[1].status: 'supported__forged' is not a valid EvidenceStatus"
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "findings.1.observed_values.missing-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": [
+            "王明"
+          ]
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported",
+          "observed_values": []
+        },
+        {
+          "fact_id": "equals",
+          "status": "supported",
+          "observed_values": [
+            "a=b"
+          ]
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "empty"
+      }
+    }
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "findings.1.observed_values.duplicate-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": [
+            "王明"
+          ]
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported",
+          "observed_values": [
+            "",
+            ""
+          ]
+        },
+        {
+          "fact_id": "equals",
+          "status": "supported",
+          "observed_values": [
+            "a=b"
+          ]
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Repeated observed field value",
+      "details": {
+        "fact_id": "empty"
+      }
+    }
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "findings.1.observed_values.0.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": [
+            "王明"
+          ]
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported",
+          "observed_values": [
+            "__forged"
+          ]
+        },
+        {
+          "fact_id": "equals",
+          "status": "supported",
+          "observed_values": [
+            "a=b"
+          ]
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "empty"
+      }
+    }
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "findings.2.fact_id.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": [
+            "王明"
+          ]
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported",
+          "observed_values": [
+            ""
+          ]
+        },
+        {
+          "fact_id": "equals__forged",
+          "status": "supported",
+          "observed_values": [
+            "a=b"
+          ]
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Missing output fact",
+      "details": {}
+    }
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "findings.2.status.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": [
+            "王明"
+          ]
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported",
+          "observed_values": [
+            ""
+          ]
+        },
+        {
+          "fact_id": "equals",
+          "status": "supported__forged",
+          "observed_values": [
+            "a=b"
+          ]
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput.findings[2].status: 'supported__forged' is not a valid EvidenceStatus"
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "findings.2.observed_values.missing-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": [
+            "王明"
+          ]
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported",
+          "observed_values": [
+            ""
+          ]
+        },
+        {
+          "fact_id": "equals",
+          "status": "supported",
+          "observed_values": []
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "equals"
+      }
+    }
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "findings.2.observed_values.duplicate-member",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": [
+            "王明"
+          ]
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported",
+          "observed_values": [
+            ""
+          ]
+        },
+        {
+          "fact_id": "equals",
+          "status": "supported",
+          "observed_values": [
+            "a=b",
+            "a=b"
+          ]
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Repeated observed field value",
+      "details": {
+        "fact_id": "equals"
+      }
+    }
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "findings.2.observed_values.0.fabricated-string",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": [
+            "王明"
+          ]
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported",
+          "observed_values": [
+            ""
+          ]
+        },
+        {
+          "fact_id": "equals",
+          "status": "supported",
+          "observed_values": [
+            "a=b__forged"
+          ]
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect source field values",
+      "details": {
+        "fact_id": "equals"
+      }
+    }
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "supported_count.one-unit-error",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": [
+            "王明"
+          ]
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported",
+          "observed_values": [
+            ""
+          ]
+        },
+        {
+          "fact_id": "equals",
+          "status": "supported",
+          "observed_values": [
+            "a=b"
+          ]
+        }
+      ],
+      "supported_count": 4,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect summary counts",
+      "details": {}
+    }
+  },
+  {
+    "case": "exact-unicode-and-empty-value",
+    "mutation": "rejected_count.one-unit-error",
+    "candidate": {
+      "findings": [
+        {
+          "fact_id": "unicode",
+          "status": "supported",
+          "observed_values": [
+            "王明"
+          ]
+        },
+        {
+          "fact_id": "empty",
+          "status": "supported",
+          "observed_values": [
+            ""
+          ]
+        },
+        {
+          "fact_id": "equals",
+          "status": "supported",
+          "observed_values": [
+            "a=b"
+          ]
+        }
+      ],
+      "supported_count": 3,
+      "rejected_count": 1
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect summary counts",
+      "details": {}
+    }
+  },
+  {
+    "case": "empty-evidence",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "empty-evidence",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput is missing field(s): findings, rejected_count, supported_count"
+  },
+  {
+    "case": "empty-evidence",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "AuditOutput is not a AuditOutput mapping: []"
+  },
+  {
+    "case": "empty-evidence",
+    "mutation": "supported_count.one-unit-error",
+    "candidate": {
+      "findings": [],
+      "supported_count": 1,
+      "rejected_count": 0
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect summary counts",
+      "details": {}
+    }
+  },
+  {
+    "case": "empty-evidence",
+    "mutation": "rejected_count.one-unit-error",
+    "candidate": {
+      "findings": [],
+      "supported_count": 0,
+      "rejected_count": 1
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "Incorrect summary counts",
+      "details": {}
+    }
+  }
+]

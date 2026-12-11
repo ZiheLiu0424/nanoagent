@@ -1,0 +1,46 @@
+{
+  "schema": "policycheck.exploration/v1",
+  "trials": 5,
+  "settings": {
+    "temperature": 0,
+    "max_tokens": 16384,
+    "max_steps": 8,
+    "max_model_calls": 8,
+    "token_limit": 100000,
+    "request_timeout_s": 180,
+    "task_timeout_s": 120,
+    "wall_timeout_s": 600
+  },
+  "cases": [
+    {
+      "case_id": "pc-coverage-timeline",
+      "plugin": "pc-coverage-timeline",
+      "task": "resolve-coverage",
+      "input": "inputs/pc-coverage-timeline.json"
+    },
+    {
+      "case_id": "pc-claim-allocation",
+      "plugin": "pc-claim-allocation",
+      "task": "allocate-claims",
+      "input": "inputs/pc-claim-allocation.json"
+    },
+    {
+      "case_id": "pc-payment-ledger",
+      "plugin": "pc-payment-ledger",
+      "task": "reconcile-ledger",
+      "input": "inputs/pc-payment-ledger.json"
+    },
+    {
+      "case_id": "pc-evidence-audit",
+      "plugin": "pc-evidence-audit",
+      "task": "audit-evidence",
+      "input": "inputs/pc-evidence-audit.json"
+    },
+    {
+      "case_id": "pc-recheck-planner",
+      "plugin": "pc-recheck-planner",
+      "task": "plan-rechecks",
+      "input": "inputs/pc-recheck-planner.json"
+    }
+  ]
+}

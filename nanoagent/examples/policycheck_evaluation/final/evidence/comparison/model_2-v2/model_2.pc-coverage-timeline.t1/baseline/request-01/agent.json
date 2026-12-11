@@ -1,0 +1,372 @@
+{
+  "answer": "",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You work one task with the Policy Coverage Timeline plugin's tools. Every file a tool saves goes into your workspace; paths you pass to tools are relative to it.\n\nTask: Audit structured records and submit the complete verified policy coverage timeline result.\nCall resolve_coverage with the task input, then submit its complete structured output. Do not invent records or alter source values. Every result is checked independently by deterministic code.\n\nWhen the task is done, call submit with its result."
+    },
+    {
+      "role": "user",
+      "content": "Task input:\n{\n  \"claims\": [\n    {\n      \"category\": \"health\",\n      \"claim_id\": \"eva1-237-p0-before\",\n      \"event_date\": \"2026-06-30\",\n      \"policy_id\": \"eva1-237-p0\"\n    },\n    {\n      \"category\": \"health\",\n      \"claim_id\": \"eva1-237-p0-after\",\n      \"event_date\": \"2026-07-01\",\n      \"policy_id\": \"eva1-237-p0\"\n    },\n    {\n      \"category\": \"health\",\n      \"claim_id\": \"eva1-237-p1-before\",\n      \"event_date\": \"2026-06-30\",\n      \"policy_id\": \"eva1-237-p1\"\n    },\n    {\n      \"category\": \"health\",\n      \"claim_id\": \"eva1-237-p1-after\",\n      \"event_date\": \"2026-07-01\",\n      \"policy_id\": \"eva1-237-p1\"\n    },\n    {\n      \"category\": \"health\",\n      \"claim_id\": \"eva1-237-missing\",\n      \"event_date\": \"2026-07-01\",\n      \"policy_id\": \"eva1-237-absent\"\n    }\n  ],\n  \"endorsements\": [\n    {\n      \"category\": \"health\",\n      \"effective_from\": \"2026-07-01\",\n      \"effective_to\": null,\n      \"endorsement_id\": \"eva1-237-p1-e0\",\n      \"overrides\": [\n        {\n          \"field\": \"deductible_cents\",\n          \"value\": 700\n        }\n      ],\n      \"policy_id\": \"eva1-237-p1\"\n    },\n    {\n      \"category\": \"health\",\n      \"effective_from\": \"2026-07-01\",\n      \"effective_to\": null,\n      \"endorsement_id\": \"eva1-237-p1-e1\",\n      \"overrides\": [\n        {\n          \"field\": \"deductible_cents\",\n          \"value\": 800\n        }\n      ],\n      \"policy_id\": \"eva1-237-p1\"\n    }\n  ],\n  \"policies\": [\n    {\n      \"category\": \"health\",\n      \"effective_from\": \"2026-01-01\",\n      \"effective_to\": \"2026-07-01\",\n      \"policy_id\": \"eva1-237-p0\",\n      \"terms\": {\n        \"coinsurance_bps\": 1500,\n        \"deductible_cents\": 1700,\n        \"limit_cents\": 100000\n      },\n      \"version_id\": \"eva1-237-p0-v1\"\n    },\n    {\n      \"category\": \"health\",\n      \"effective_from\": \"2026-07-01\",\n      \"effective_to\": null,\n      \"policy_id\": \"eva1-237-p0\",\n      \"terms\": {\n        \"coinsurance_bps\": 1500,\n        \"deductible_cents\": 3400,\n        \"limit_cents\": 200000\n      },\n      \"version_id\": \"eva1-237-p0-v2\"\n    },\n    {\n      \"category\": \"health\",\n      \"effective_from\": \"2026-01-01\",\n      \"effective_to\": \"2026-07-01\",\n      \"policy_id\": \"eva1-237-p1\",\n      \"terms\": {\n        \"coinsurance_bps\": 1500,\n        \"deductible_cents\": 8200,\n        \"limit_cents\": 100000\n      },\n      \"version_id\": \"eva1-237-p1-v1\"\n    },\n    {\n      \"category\": \"health\",\n      \"effective_from\": \"2026-07-01\",\n      \"effective_to\": null,\n      \"policy_id\": \"eva1-237-p1\",\n      \"terms\": {\n        \"coinsurance_bps\": 1500,\n        \"deductible_cents\": 16400,\n        \"limit_cents\": 200000\n      },\n      \"version_id\": \"eva1-237-p1-v2\"\n    }\n  ]\n}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "tool_resolve_coverage_7Dtgqzm0wKew2x5knQSH",
+          "type": "function",
+          "function": {
+            "name": "resolve_coverage",
+            "arguments": "{\"policies\":[{\"policy_id\":\"eva1-237-p0\",\"terms\":{\"coinsurance_bps\":1500,\"deductible_cents\":1700,\"limit_cents\":100000},\"category\":\"health\",\"effective_to\":\"2026-07-01\",\"effective_from\":\"2026-01-01\",\"version_id\":\"eva1-237-p0-v1\"},{\"category\":\"health\",\"effective_to\":null,\"version_id\":\"eva1-237-p0-v2\",\"policy_id\":\"eva1-237-p0\",\"terms\":{\"coinsurance_bps\":1500,\"deductible_cents\":3400,\"limit_cents\":200000},\"effective_from\":\"2026-07-01\"},{\"category\":\"health\",\"version_id\":\"eva1-237-p1-v1\",\"effective_to\":\"2026-07-01\",\"terms\":{\"coinsurance_bps\":1500,\"deductible_cents\":8200,\"limit_cents\":100000},\"effective_from\":\"2026-01-01\",\"policy_id\":\"eva1-237-p1\"},{\"policy_id\":\"eva1-237-p1\",\"version_id\":\"eva1-237-p1-v2\",\"effective_from\":\"2026-07-01\",\"terms\":{\"coinsurance_bps\":1500,\"deductible_cents\":16400,\"limit_cents\":200000},\"category\":\"health\",\"effective_to\":null}],\"endorsements\":[{\"policy_id\":\"eva1-237-p1\",\"category\":\"health\",\"overrides\":[{\"value\":700,\"field\":\"deductible_cents\"}],\"effective_from\":\"2026-07-01\",\"effective_to\":null,\"endorsement_id\":\"eva1-237-p1-e0\"},{\"overrides\":[{\"value\":800,\"field\":\"deductible_cents\"}],\"policy_id\":\"eva1-237-p1\",\"effective_to\":null,\"effective_from\":\"2026-07-01\",\"endorsement_id\":\"eva1-237-p1-e1\",\"category\":\"health\"}],\"claims\":[{\"claim_id\":\"eva1-237-p0-before\",\"event_date\":\"2026-06-30\",\"category\":\"health\",\"policy_id\":\"eva1-237-p0\"},{\"claim_id\":\"eva1-237-p0-after\",\"policy_id\":\"eva1-237-p0\",\"event_date\":\"2026-07-01\",\"category\":\"health\"},{\"policy_id\":\"eva1-237-p1\",\"claim_id\":\"eva1-237-p1-before\",\"category\":\"health\",\"event_date\":\"2026-06-30\"},{\"claim_id\":\"eva1-237-p1-after\",\"policy_id\":\"eva1-237-p1\",\"event_date\":\"2026-07-01\",\"category\":\"health\"},{\"category\":\"health\",\"event_date\":\"2026-07-01\",\"claim_id\":\"eva1-237-missing\",\"policy_id\":\"eva1-237-absent\"}]}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "tool_resolve_coverage_7Dtgqzm0wKew2x5knQSH",
+      "content": "{\"resolutions\": [{\"claim_id\": \"eva1-237-p0-before\", \"status\": \"selected\", \"candidate_version_ids\": [\"eva1-237-p0-v1\"], \"version_id\": \"eva1-237-p0-v1\", \"endorsement_ids\": [], \"conflicting_fields\": [], \"terms\": {\"deductible_cents\": 1700, \"coinsurance_bps\": 1500, \"limit_cents\": 100000}}, {\"claim_id\": \"eva1-237-p0-after\", \"status\": \"selected\", \"candidate_version_ids\": [\"eva1-237-p0-v2\"], \"version_id\": \"eva1-237-p0-v2\", \"endorsement_ids\": [], \"conflicting_fields\": [], \"terms\": {\"deductible_cents\": 3400, \"coinsurance_bps\": 1500, \"limit_cents\": 200000}}, {\"claim_id\": \"eva1-237-p1-before\", \"status\": \"selected\", \"candidate_version_ids\": [\"eva1-237-p1-v1\"], \"version_id\": \"eva1-237-p1-v1\", \"endorsement_ids\": [], \"conflicting_fields\": [], \"terms\": {\"deductible_cents\": 8200, \"coinsurance_bps\": 1500, \"limit_cents\": 100000}}, {\"claim_id\": \"eva1-237-p1-after\", \"status\": \"endorsement_conflict\", \"candidate_version_ids\": [\"eva1-237-p1-v2\"], \"version_id\": \"eva1-237-p1-v2\", \"endorsement_ids\": [\"eva1-237-p1-e0\", \"eva1-237-p1-e1\"], \"conflicting_fields\": [\"deductible_cents\"], \"terms\": null}, {\"claim_id\": \"eva1-237-missing\", \"status\": \"missing\", \"candidate_version_ids\": [], \"version_id\": null, \"endorsement_ids\": [], \"conflicting_fields\": [], \"terms\": null}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "tool_submit_xuYL03t2ARKXDPflIOzk",
+          "type": "function",
+          "function": {
+            "name": "submit",
+            "arguments": "{\"resolutions\":[{\"conflicting_fields\":[],\"claim_id\":\"eva1-237-p0-before\",\"endorsement_ids\":[],\"candidate_version_ids\":[\"eva1-237-p0-v1\"],\"version_id\":\"eva1-237-p0-v1\",\"status\":\"selected\",\"terms\":{\"deductible_cents\":1700,\"limit_cents\":100000,\"coinsurance_bps\":1500}},{\"version_id\":\"eva1-237-p0-v2\",\"endorsement_ids\":[],\"terms\":{\"limit_cents\":200000,\"coinsurance_bps\":1500,\"deductible_cents\":3400},\"candidate_version_ids\":[\"eva1-237-p0-v2\"],\"claim_id\":\"eva1-237-p0-after\",\"conflicting_fields\":[],\"status\":\"selected\"},{\"version_id\":\"eva1-237-p1-v1\",\"conflicting_fields\":[],\"status\":\"selected\",\"claim_id\":\"eva1-237-p1-before\",\"endorsement_ids\":[],\"terms\":{\"deductible_cents\":8200,\"coinsurance_bps\":1500,\"limit_cents\":100000},\"candidate_version_ids\":[\"eva1-237-p1-v1\"]},{\"version_id\":\"eva1-237-p1-v2\",\"conflicting_fields\":[\"deductible_cents\"],\"status\":\"endorsement_conflict\",\"endorsement_ids\":[\"eva1-237-p1-e0\",\"eva1-237-p1-e1\"],\"claim_id\":\"eva1-237-p1-after\",\"candidate_version_ids\":[\"eva1-237-p1-v2\"],\"terms\":null},{\"status\":\"missing\",\"claim_id\":\"eva1-237-missing\",\"terms\":null,\"version_id\":null,\"candidate_version_ids\":[],\"conflicting_fields\":[],\"endorsement_ids\":[]}]}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "tool_submit_xuYL03t2ARKXDPflIOzk",
+      "content": "Submitted."
+    }
+  ],
+  "tool_calls": [
+    {
+      "id": "tool_resolve_coverage_7Dtgqzm0wKew2x5knQSH",
+      "name": "resolve_coverage",
+      "arguments": {
+        "policies": [
+          {
+            "policy_id": "eva1-237-p0",
+            "terms": {
+              "coinsurance_bps": 1500,
+              "deductible_cents": 1700,
+              "limit_cents": 100000
+            },
+            "category": "health",
+            "effective_to": "2026-07-01",
+            "effective_from": "2026-01-01",
+            "version_id": "eva1-237-p0-v1"
+          },
+          {
+            "category": "health",
+            "effective_to": null,
+            "version_id": "eva1-237-p0-v2",
+            "policy_id": "eva1-237-p0",
+            "terms": {
+              "coinsurance_bps": 1500,
+              "deductible_cents": 3400,
+              "limit_cents": 200000
+            },
+            "effective_from": "2026-07-01"
+          },
+          {
+            "category": "health",
+            "version_id": "eva1-237-p1-v1",
+            "effective_to": "2026-07-01",
+            "terms": {
+              "coinsurance_bps": 1500,
+              "deductible_cents": 8200,
+              "limit_cents": 100000
+            },
+            "effective_from": "2026-01-01",
+            "policy_id": "eva1-237-p1"
+          },
+          {
+            "policy_id": "eva1-237-p1",
+            "version_id": "eva1-237-p1-v2",
+            "effective_from": "2026-07-01",
+            "terms": {
+              "coinsurance_bps": 1500,
+              "deductible_cents": 16400,
+              "limit_cents": 200000
+            },
+            "category": "health",
+            "effective_to": null
+          }
+        ],
+        "endorsements": [
+          {
+            "policy_id": "eva1-237-p1",
+            "category": "health",
+            "overrides": [
+              {
+                "value": 700,
+                "field": "deductible_cents"
+              }
+            ],
+            "effective_from": "2026-07-01",
+            "effective_to": null,
+            "endorsement_id": "eva1-237-p1-e0"
+          },
+          {
+            "overrides": [
+              {
+                "value": 800,
+                "field": "deductible_cents"
+              }
+            ],
+            "policy_id": "eva1-237-p1",
+            "effective_to": null,
+            "effective_from": "2026-07-01",
+            "endorsement_id": "eva1-237-p1-e1",
+            "category": "health"
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "eva1-237-p0-before",
+            "event_date": "2026-06-30",
+            "category": "health",
+            "policy_id": "eva1-237-p0"
+          },
+          {
+            "claim_id": "eva1-237-p0-after",
+            "policy_id": "eva1-237-p0",
+            "event_date": "2026-07-01",
+            "category": "health"
+          },
+          {
+            "policy_id": "eva1-237-p1",
+            "claim_id": "eva1-237-p1-before",
+            "category": "health",
+            "event_date": "2026-06-30"
+          },
+          {
+            "claim_id": "eva1-237-p1-after",
+            "policy_id": "eva1-237-p1",
+            "event_date": "2026-07-01",
+            "category": "health"
+          },
+          {
+            "category": "health",
+            "event_date": "2026-07-01",
+            "claim_id": "eva1-237-missing",
+            "policy_id": "eva1-237-absent"
+          }
+        ]
+      },
+      "output": "{\"resolutions\": [{\"claim_id\": \"eva1-237-p0-before\", \"status\": \"selected\", \"candidate_version_ids\": [\"eva1-237-p0-v1\"], \"version_id\": \"eva1-237-p0-v1\", \"endorsement_ids\": [], \"conflicting_fields\": [], \"terms\": {\"deductible_cents\": 1700, \"coinsurance_bps\": 1500, \"limit_cents\": 100000}}, {\"claim_id\": \"eva1-237-p0-after\", \"status\": \"selected\", \"candidate_version_ids\": [\"eva1-237-p0-v2\"], \"version_id\": \"eva1-237-p0-v2\", \"endorsement_ids\": [], \"conflicting_fields\": [], \"terms\": {\"deductible_cents\": 3400, \"coinsurance_bps\": 1500, \"limit_cents\": 200000}}, {\"claim_id\": \"eva1-237-p1-before\", \"status\": \"selected\", \"candidate_version_ids\": [\"eva1-237-p1-v1\"], \"version_id\": \"eva1-237-p1-v1\", \"endorsement_ids\": [], \"conflicting_fields\": [], \"terms\": {\"deductible_cents\": 8200, \"coinsurance_bps\": 1500, \"limit_cents\": 100000}}, {\"claim_id\": \"eva1-237-p1-after\", \"status\": \"endorsement_conflict\", \"candidate_version_ids\": [\"eva1-237-p1-v2\"], \"version_id\": \"eva1-237-p1-v2\", \"endorsement_ids\": [\"eva1-237-p1-e0\", \"eva1-237-p1-e1\"], \"conflicting_fields\": [\"deductible_cents\"], \"terms\": null}, {\"claim_id\": \"eva1-237-missing\", \"status\": \"missing\", \"candidate_version_ids\": [], \"version_id\": null, \"endorsement_ids\": [], \"conflicting_fields\": [], \"terms\": null}]}",
+      "is_error": false
+    },
+    {
+      "id": "tool_submit_xuYL03t2ARKXDPflIOzk",
+      "name": "submit",
+      "arguments": {
+        "resolutions": [
+          {
+            "conflicting_fields": [],
+            "claim_id": "eva1-237-p0-before",
+            "endorsement_ids": [],
+            "candidate_version_ids": [
+              "eva1-237-p0-v1"
+            ],
+            "version_id": "eva1-237-p0-v1",
+            "status": "selected",
+            "terms": {
+              "deductible_cents": 1700,
+              "limit_cents": 100000,
+              "coinsurance_bps": 1500
+            }
+          },
+          {
+            "version_id": "eva1-237-p0-v2",
+            "endorsement_ids": [],
+            "terms": {
+              "limit_cents": 200000,
+              "coinsurance_bps": 1500,
+              "deductible_cents": 3400
+            },
+            "candidate_version_ids": [
+              "eva1-237-p0-v2"
+            ],
+            "claim_id": "eva1-237-p0-after",
+            "conflicting_fields": [],
+            "status": "selected"
+          },
+          {
+            "version_id": "eva1-237-p1-v1",
+            "conflicting_fields": [],
+            "status": "selected",
+            "claim_id": "eva1-237-p1-before",
+            "endorsement_ids": [],
+            "terms": {
+              "deductible_cents": 8200,
+              "coinsurance_bps": 1500,
+              "limit_cents": 100000
+            },
+            "candidate_version_ids": [
+              "eva1-237-p1-v1"
+            ]
+          },
+          {
+            "version_id": "eva1-237-p1-v2",
+            "conflicting_fields": [
+              "deductible_cents"
+            ],
+            "status": "endorsement_conflict",
+            "endorsement_ids": [
+              "eva1-237-p1-e0",
+              "eva1-237-p1-e1"
+            ],
+            "claim_id": "eva1-237-p1-after",
+            "candidate_version_ids": [
+              "eva1-237-p1-v2"
+            ],
+            "terms": null
+          },
+          {
+            "status": "missing",
+            "claim_id": "eva1-237-missing",
+            "terms": null,
+            "version_id": null,
+            "candidate_version_ids": [],
+            "conflicting_fields": [],
+            "endorsement_ids": []
+          }
+        ]
+      },
+      "output": "Submitted.",
+      "is_error": false
+    }
+  ],
+  "stop_reason": "error",
+  "steps": 2,
+  "error": "APIError: Provider returned an empty response",
+  "profile": {
+    "duration_s": 4.6062619999283925,
+    "model_s": 4.401990207028575,
+    "tools_s": 0.19888004194945097,
+    "overhead_s": 0.005391750950366259,
+    "ttft_s": null,
+    "generation_s": null,
+    "usage": {
+      "prompt_tokens": 6331,
+      "completion_tokens": 1465,
+      "total_tokens": 7796,
+      "cached_tokens": 5497,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "cost": 0.0,
+    "steps": [
+      {
+        "step": 1,
+        "duration_s": 2.5227183339884505,
+        "model_s": 2.3255035410402343,
+        "tools_s": 0.1971648340113461,
+        "overhead_s": 4.9958936870098114e-05,
+        "usage": {
+          "prompt_tokens": 2454,
+          "completion_tokens": 922,
+          "total_tokens": 3376,
+          "cached_tokens": 1775,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "cost": 0.0,
+        "model_calls": [
+          {
+            "kind": "agent",
+            "duration_s": 2.3255035410402343,
+            "ttft_s": null,
+            "generation_s": null,
+            "output_tokens_per_second": null,
+            "usage": {
+              "prompt_tokens": 2454,
+              "completion_tokens": 922,
+              "total_tokens": 3376,
+              "cached_tokens": 1775,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "cost": 0.0,
+            "error": null
+          }
+        ],
+        "tool_calls": [
+          {
+            "id": "tool_resolve_coverage_7Dtgqzm0wKew2x5knQSH",
+            "name": "resolve_coverage",
+            "duration_s": 0.19709841592703015,
+            "is_error": false,
+            "error": null
+          }
+        ]
+      },
+      {
+        "step": 2,
+        "duration_s": 1.519688457949087,
+        "model_s": 1.5179287909995764,
+        "tools_s": 0.001715207938104868,
+        "overhead_s": 4.4459011405706406e-05,
+        "usage": {
+          "prompt_tokens": 3877,
+          "completion_tokens": 543,
+          "total_tokens": 4420,
+          "cached_tokens": 3722,
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        "cost": 0.0,
+        "model_calls": [
+          {
+            "kind": "agent",
+            "duration_s": 1.5179287909995764,
+            "ttft_s": null,
+            "generation_s": null,
+            "output_tokens_per_second": null,
+            "usage": {
+              "prompt_tokens": 3877,
+              "completion_tokens": 543,
+              "total_tokens": 4420,
+              "cached_tokens": 3722,
+              "cache_write_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "cost": 0.0,
+            "error": null
+          }
+        ],
+        "tool_calls": [
+          {
+            "id": "tool_submit_xuYL03t2ARKXDPflIOzk",
+            "name": "submit",
+            "duration_s": 0.0014419170329347253,
+            "is_error": false,
+            "error": null
+          }
+        ]
+      },
+      {
+        "step": 3,
+        "duration_s": 0.5626604170538485,
+        "model_s": 0.5585578749887645,
+        "tools_s": 0.0,
+        "overhead_s": 0.0041025420650839806,
+        "usage": {},
+        "cost": 0.0,
+        "model_calls": [],
+        "tool_calls": []
+      }
+    ]
+  }
+}

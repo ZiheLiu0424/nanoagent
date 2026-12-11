@@ -1,0 +1,22 @@
+{
+  "pc-payment-ledger/.env": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "pc-payment-ledger/.gitignore": "657f181f1417967685b2478a9b2e8fab900f56feb2d39fd4e54f1250e1b654cb",
+  "pc-payment-ledger/LICENSE": "4d14274a9f99873b497890e634ce4eb6aa85649cfa661dbc6c95390819189569",
+  "pc-payment-ledger/README.md": "bab0a7e2b909299e4889fd04de99c4fc25566c34b6fe295901e44b8cc6cdf05d",
+  "pc-payment-ledger/contract.py": "e138c2e447a2f64e24b6f3e4fced34244643fa2cad4914915db686ee8072e30f",
+  "pc-payment-ledger/nanoagent.yaml": "f896d6e2e3d8a18284303e00652ff2f587a16cdf7cac534888f7f2d27cdde9bb",
+  "pc-payment-ledger/product/icon.svg": "3232fa45d4f4dd08011b0282924a1293b57d569984d7f1c76736ca2dcc0a1185",
+  "pc-payment-ledger/product/product.yaml": "f415ddc6597f558c0b6f37430683399f5ddb2cc29c7df4daa8b5ead45b905ea0",
+  "pc-payment-ledger/pyproject.toml": "ecbe3e1584b527183025a43a7792a8a23c36a5ea8748944b7f0be54bace2cbde",
+  "pc-payment-ledger/src/plugin/__init__.py": "373871d1f2473282b1689e76ccdabfdf31a2b52c2dcbaeb79e678090d2da71b4",
+  "pc-payment-ledger/src/plugin/__main__.py": "194bfb17ee421706ba698e967d9795a758703152c024c608484c21b0c30a63e8",
+  "pc-payment-ledger/src/plugin/core.py": "d8062da132ac730e7f4405ad402fa551c8b0e09eb0bf2ea48ba98d2746c3500f",
+  "pc-payment-ledger/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "pc-payment-ledger/tests/cases.py": "e7c9f1a870f8b8c1ba3870ba7648672162bb8146626e0d0766c1e02aefd3946e",
+  "pc-payment-ledger/tests/test_verifier.py": "764bc7be83d58a0b8cfbf589dffa42b8c688aa729b85ca942a7c09284a3fb17f",
+  "pc-payment-ledger/ui/renderers.css": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "pc-payment-ledger/ui/renderers.js": "450f0af4f4c1ecc4c7180f2e364c8a59bfed69dd350fb6b47bce8641c2a37786",
+  "pc-payment-ledger/uv.lock": "928efc2a00ac9c1787f0b63536d6d3343f5bb781a30d285ec8d2ed403cf36c67",
+  "pc-payment-ledger/verifier/__init__.py": "00a07312fd255a86ede9ce829cd2c2bb293ef26af2635c99f558d34655e66ee2",
+  "pc-payment-ledger/verifier/checks.py": "e54247bf8d2c1f229da7d156afd65fa402e352fe3a03c8a95d646c0c297b2425"
+}

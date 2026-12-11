@@ -1,0 +1,24 @@
+{
+  "plugin_id": "pc-payment-ledger",
+  "pytest": {
+    "tests": 50,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "local_runs": 4,
+  "run_files": [
+    "run-0.json",
+    "run-1.json",
+    "run-2.json",
+    "run-3.json"
+  ],
+  "mutations": 59,
+  "mutations_rejected": 59,
+  "accepted_mutations": [],
+  "package_sha256": "1f7801b21efb79ff1190a544d1ebd14cb5bc65e0dd2fa9617a5679b6f1829802",
+  "package_bytes": 60414,
+  "manifest": "passed",
+  "package_inspection": "passed",
+  "reproducible_package": true
+}

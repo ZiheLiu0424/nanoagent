@@ -1,0 +1,20 @@
+{
+  "recorded_at": "2026-12-11T18:04:31.365483+00:00",
+  "reason": "Observed CLI terminal closure near the configured one-hour session limit, followed by explicit cancellation to finalize the old session",
+  "attempt_id": "77ab709d-7b44-4b3a-87c6-d257a484afb9",
+  "sequence": "model_1.pc-coverage-timeline.t2",
+  "arm": "modified",
+  "request_index": 0,
+  "finished_model_call_records": 1,
+  "started_model_call_records": 2,
+  "final_usage_unknown": true,
+  "primary_request_policy": "Preserve interrupted attempt separately; resume the same frozen input and empty per-sequence modified history in a new authorized session. Completed requests are not rerun. Report excluded infrastructure interruption and count known expenditure.",
+  "files": {
+    "state.json": "a6f7fd271a00c2c05b0177ec3ea407ee17a0f5d5d1e2b1eeed1ead933909265a",
+    "input.json": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+    "prompt.json": "f24d9356addd49d17f2a023e73283fbf25146d705dfb5b85a429a2c02e0f159e",
+    "events.jsonl": "d9ea0648ba612c73428cae570c199cbcdfe9dd7199da97a2635d17a1b77ee2fb",
+    "runtime.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "cause_qualification": "The client showed terminal closure; the time-limit explanation is inferred from the configured 3600000 ms limit and session age, not an independently retained server timeout verdict."
+}

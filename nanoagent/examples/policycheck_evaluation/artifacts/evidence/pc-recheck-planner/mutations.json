@@ -1,0 +1,1074 @@
+[
+  {
+    "case": "payment-only-change-reuses-amount",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "payment-only-change-reuses-amount",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "RecheckOutput is missing field(s): execution_order, rerun_ids, reused_ids"
+  },
+  {
+    "case": "payment-only-change-reuses-amount",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "RecheckOutput is not a RecheckOutput mapping: []"
+  },
+  {
+    "case": "payment-only-change-reuses-amount",
+    "mutation": "rerun_ids.missing-member",
+    "candidate": {
+      "rerun_ids": [
+        "balance"
+      ],
+      "reused_ids": [
+        "amount"
+      ],
+      "execution_order": [
+        "balance",
+        "report"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "rerun_ids is not the exact minimal invalidation set",
+      "details": {}
+    }
+  },
+  {
+    "case": "payment-only-change-reuses-amount",
+    "mutation": "rerun_ids.duplicate-member",
+    "candidate": {
+      "rerun_ids": [
+        "balance",
+        "report",
+        "balance"
+      ],
+      "reused_ids": [
+        "amount"
+      ],
+      "execution_order": [
+        "balance",
+        "report"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "output lists must not contain duplicates",
+      "details": {}
+    }
+  },
+  {
+    "case": "payment-only-change-reuses-amount",
+    "mutation": "rerun_ids.0.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "balance__forged",
+        "report"
+      ],
+      "reused_ids": [
+        "amount"
+      ],
+      "execution_order": [
+        "balance",
+        "report"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "rerun_ids is not the exact minimal invalidation set",
+      "details": {}
+    }
+  },
+  {
+    "case": "payment-only-change-reuses-amount",
+    "mutation": "rerun_ids.1.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "balance",
+        "report__forged"
+      ],
+      "reused_ids": [
+        "amount"
+      ],
+      "execution_order": [
+        "balance",
+        "report"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "rerun_ids is not the exact minimal invalidation set",
+      "details": {}
+    }
+  },
+  {
+    "case": "payment-only-change-reuses-amount",
+    "mutation": "reused_ids.missing-member",
+    "candidate": {
+      "rerun_ids": [
+        "balance",
+        "report"
+      ],
+      "reused_ids": [],
+      "execution_order": [
+        "balance",
+        "report"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "reused_ids is not exactly the unaffected cached set",
+      "details": {}
+    }
+  },
+  {
+    "case": "payment-only-change-reuses-amount",
+    "mutation": "reused_ids.duplicate-member",
+    "candidate": {
+      "rerun_ids": [
+        "balance",
+        "report"
+      ],
+      "reused_ids": [
+        "amount",
+        "amount"
+      ],
+      "execution_order": [
+        "balance",
+        "report"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "output lists must not contain duplicates",
+      "details": {}
+    }
+  },
+  {
+    "case": "payment-only-change-reuses-amount",
+    "mutation": "reused_ids.0.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "balance",
+        "report"
+      ],
+      "reused_ids": [
+        "amount__forged"
+      ],
+      "execution_order": [
+        "balance",
+        "report"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "reused_ids is not exactly the unaffected cached set",
+      "details": {}
+    }
+  },
+  {
+    "case": "payment-only-change-reuses-amount",
+    "mutation": "execution_order.missing-member",
+    "candidate": {
+      "rerun_ids": [
+        "balance",
+        "report"
+      ],
+      "reused_ids": [
+        "amount"
+      ],
+      "execution_order": [
+        "balance"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "execution_order must contain every rerun node exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "payment-only-change-reuses-amount",
+    "mutation": "execution_order.duplicate-member",
+    "candidate": {
+      "rerun_ids": [
+        "balance",
+        "report"
+      ],
+      "reused_ids": [
+        "amount"
+      ],
+      "execution_order": [
+        "balance",
+        "report",
+        "balance"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "output lists must not contain duplicates",
+      "details": {}
+    }
+  },
+  {
+    "case": "payment-only-change-reuses-amount",
+    "mutation": "execution_order.0.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "balance",
+        "report"
+      ],
+      "reused_ids": [
+        "amount"
+      ],
+      "execution_order": [
+        "balance__forged",
+        "report"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "execution_order must contain every rerun node exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "payment-only-change-reuses-amount",
+    "mutation": "execution_order.1.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "balance",
+        "report"
+      ],
+      "reused_ids": [
+        "amount"
+      ],
+      "execution_order": [
+        "balance",
+        "report__forged"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "execution_order must contain every rerun node exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "diamond-ancestor-change",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "diamond-ancestor-change",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "RecheckOutput is missing field(s): execution_order, rerun_ids, reused_ids"
+  },
+  {
+    "case": "diamond-ancestor-change",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "RecheckOutput is not a RecheckOutput mapping: []"
+  },
+  {
+    "case": "diamond-ancestor-change",
+    "mutation": "rerun_ids.missing-member",
+    "candidate": {
+      "rerun_ids": [
+        "join",
+        "left",
+        "right"
+      ],
+      "reused_ids": [],
+      "execution_order": [
+        "source",
+        "left",
+        "right",
+        "join"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "rerun_ids is not the exact minimal invalidation set",
+      "details": {}
+    }
+  },
+  {
+    "case": "diamond-ancestor-change",
+    "mutation": "rerun_ids.duplicate-member",
+    "candidate": {
+      "rerun_ids": [
+        "join",
+        "left",
+        "right",
+        "source",
+        "join"
+      ],
+      "reused_ids": [],
+      "execution_order": [
+        "source",
+        "left",
+        "right",
+        "join"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "output lists must not contain duplicates",
+      "details": {}
+    }
+  },
+  {
+    "case": "diamond-ancestor-change",
+    "mutation": "rerun_ids.0.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "join__forged",
+        "left",
+        "right",
+        "source"
+      ],
+      "reused_ids": [],
+      "execution_order": [
+        "source",
+        "left",
+        "right",
+        "join"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "rerun_ids is not the exact minimal invalidation set",
+      "details": {}
+    }
+  },
+  {
+    "case": "diamond-ancestor-change",
+    "mutation": "rerun_ids.1.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "join",
+        "left__forged",
+        "right",
+        "source"
+      ],
+      "reused_ids": [],
+      "execution_order": [
+        "source",
+        "left",
+        "right",
+        "join"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "rerun_ids is not the exact minimal invalidation set",
+      "details": {}
+    }
+  },
+  {
+    "case": "diamond-ancestor-change",
+    "mutation": "rerun_ids.2.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "join",
+        "left",
+        "right__forged",
+        "source"
+      ],
+      "reused_ids": [],
+      "execution_order": [
+        "source",
+        "left",
+        "right",
+        "join"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "rerun_ids is not the exact minimal invalidation set",
+      "details": {}
+    }
+  },
+  {
+    "case": "diamond-ancestor-change",
+    "mutation": "rerun_ids.3.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "join",
+        "left",
+        "right",
+        "source__forged"
+      ],
+      "reused_ids": [],
+      "execution_order": [
+        "source",
+        "left",
+        "right",
+        "join"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "rerun_ids is not the exact minimal invalidation set",
+      "details": {}
+    }
+  },
+  {
+    "case": "diamond-ancestor-change",
+    "mutation": "execution_order.missing-member",
+    "candidate": {
+      "rerun_ids": [
+        "join",
+        "left",
+        "right",
+        "source"
+      ],
+      "reused_ids": [],
+      "execution_order": [
+        "source",
+        "left",
+        "right"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "execution_order must contain every rerun node exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "diamond-ancestor-change",
+    "mutation": "execution_order.duplicate-member",
+    "candidate": {
+      "rerun_ids": [
+        "join",
+        "left",
+        "right",
+        "source"
+      ],
+      "reused_ids": [],
+      "execution_order": [
+        "source",
+        "left",
+        "right",
+        "join",
+        "source"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "output lists must not contain duplicates",
+      "details": {}
+    }
+  },
+  {
+    "case": "diamond-ancestor-change",
+    "mutation": "execution_order.0.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "join",
+        "left",
+        "right",
+        "source"
+      ],
+      "reused_ids": [],
+      "execution_order": [
+        "source__forged",
+        "left",
+        "right",
+        "join"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "execution_order must contain every rerun node exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "diamond-ancestor-change",
+    "mutation": "execution_order.1.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "join",
+        "left",
+        "right",
+        "source"
+      ],
+      "reused_ids": [],
+      "execution_order": [
+        "source",
+        "left__forged",
+        "right",
+        "join"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "execution_order must contain every rerun node exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "diamond-ancestor-change",
+    "mutation": "execution_order.2.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "join",
+        "left",
+        "right",
+        "source"
+      ],
+      "reused_ids": [],
+      "execution_order": [
+        "source",
+        "left",
+        "right__forged",
+        "join"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "execution_order must contain every rerun node exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "diamond-ancestor-change",
+    "mutation": "execution_order.3.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "join",
+        "left",
+        "right",
+        "source"
+      ],
+      "reused_ids": [],
+      "execution_order": [
+        "source",
+        "left",
+        "right",
+        "join__forged"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "execution_order must contain every rerun node exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "missing-cache-propagates-without-input-changes",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "missing-cache-propagates-without-input-changes",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "RecheckOutput is missing field(s): execution_order, rerun_ids, reused_ids"
+  },
+  {
+    "case": "missing-cache-propagates-without-input-changes",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "RecheckOutput is not a RecheckOutput mapping: []"
+  },
+  {
+    "case": "missing-cache-propagates-without-input-changes",
+    "mutation": "rerun_ids.missing-member",
+    "candidate": {
+      "rerun_ids": [
+        "a"
+      ],
+      "reused_ids": [
+        "unrelated"
+      ],
+      "execution_order": [
+        "a",
+        "b"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "rerun_ids is not the exact minimal invalidation set",
+      "details": {}
+    }
+  },
+  {
+    "case": "missing-cache-propagates-without-input-changes",
+    "mutation": "rerun_ids.duplicate-member",
+    "candidate": {
+      "rerun_ids": [
+        "a",
+        "b",
+        "a"
+      ],
+      "reused_ids": [
+        "unrelated"
+      ],
+      "execution_order": [
+        "a",
+        "b"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "output lists must not contain duplicates",
+      "details": {}
+    }
+  },
+  {
+    "case": "missing-cache-propagates-without-input-changes",
+    "mutation": "rerun_ids.0.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "a__forged",
+        "b"
+      ],
+      "reused_ids": [
+        "unrelated"
+      ],
+      "execution_order": [
+        "a",
+        "b"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "rerun_ids is not the exact minimal invalidation set",
+      "details": {}
+    }
+  },
+  {
+    "case": "missing-cache-propagates-without-input-changes",
+    "mutation": "rerun_ids.1.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "a",
+        "b__forged"
+      ],
+      "reused_ids": [
+        "unrelated"
+      ],
+      "execution_order": [
+        "a",
+        "b"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "rerun_ids is not the exact minimal invalidation set",
+      "details": {}
+    }
+  },
+  {
+    "case": "missing-cache-propagates-without-input-changes",
+    "mutation": "reused_ids.missing-member",
+    "candidate": {
+      "rerun_ids": [
+        "a",
+        "b"
+      ],
+      "reused_ids": [],
+      "execution_order": [
+        "a",
+        "b"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "reused_ids is not exactly the unaffected cached set",
+      "details": {}
+    }
+  },
+  {
+    "case": "missing-cache-propagates-without-input-changes",
+    "mutation": "reused_ids.duplicate-member",
+    "candidate": {
+      "rerun_ids": [
+        "a",
+        "b"
+      ],
+      "reused_ids": [
+        "unrelated",
+        "unrelated"
+      ],
+      "execution_order": [
+        "a",
+        "b"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "output lists must not contain duplicates",
+      "details": {}
+    }
+  },
+  {
+    "case": "missing-cache-propagates-without-input-changes",
+    "mutation": "reused_ids.0.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "a",
+        "b"
+      ],
+      "reused_ids": [
+        "unrelated__forged"
+      ],
+      "execution_order": [
+        "a",
+        "b"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "reused_ids is not exactly the unaffected cached set",
+      "details": {}
+    }
+  },
+  {
+    "case": "missing-cache-propagates-without-input-changes",
+    "mutation": "execution_order.missing-member",
+    "candidate": {
+      "rerun_ids": [
+        "a",
+        "b"
+      ],
+      "reused_ids": [
+        "unrelated"
+      ],
+      "execution_order": [
+        "a"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "execution_order must contain every rerun node exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "missing-cache-propagates-without-input-changes",
+    "mutation": "execution_order.duplicate-member",
+    "candidate": {
+      "rerun_ids": [
+        "a",
+        "b"
+      ],
+      "reused_ids": [
+        "unrelated"
+      ],
+      "execution_order": [
+        "a",
+        "b",
+        "a"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "output lists must not contain duplicates",
+      "details": {}
+    }
+  },
+  {
+    "case": "missing-cache-propagates-without-input-changes",
+    "mutation": "execution_order.0.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "a",
+        "b"
+      ],
+      "reused_ids": [
+        "unrelated"
+      ],
+      "execution_order": [
+        "a__forged",
+        "b"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "execution_order must contain every rerun node exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "missing-cache-propagates-without-input-changes",
+    "mutation": "execution_order.1.fabricated-string",
+    "candidate": {
+      "rerun_ids": [
+        "a",
+        "b"
+      ],
+      "reused_ids": [
+        "unrelated"
+      ],
+      "execution_order": [
+        "a",
+        "b__forged"
+      ]
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "execution_order must contain every rerun node exactly once",
+      "details": {}
+    }
+  },
+  {
+    "case": "empty-graph-with-unconsumed-change",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "empty-graph-with-unconsumed-change",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "RecheckOutput is missing field(s): execution_order, rerun_ids, reused_ids"
+  },
+  {
+    "case": "empty-graph-with-unconsumed-change",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "RecheckOutput is not a RecheckOutput mapping: []"
+  },
+  {
+    "case": "unchanged-cached-graph",
+    "mutation": "missing-output",
+    "candidate": null,
+    "rejected": true,
+    "layer": "missing_output",
+    "error": "No candidate output was supplied"
+  },
+  {
+    "case": "unchanged-cached-graph",
+    "mutation": "empty-output",
+    "candidate": {},
+    "rejected": true,
+    "layer": "contract",
+    "error": "RecheckOutput is missing field(s): execution_order, rerun_ids, reused_ids"
+  },
+  {
+    "case": "unchanged-cached-graph",
+    "mutation": "malformed-output",
+    "candidate": [],
+    "rejected": true,
+    "layer": "contract",
+    "error": "RecheckOutput is not a RecheckOutput mapping: []"
+  },
+  {
+    "case": "unchanged-cached-graph",
+    "mutation": "reused_ids.missing-member",
+    "candidate": {
+      "rerun_ids": [],
+      "reused_ids": [
+        "a"
+      ],
+      "execution_order": []
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "reused_ids is not exactly the unaffected cached set",
+      "details": {}
+    }
+  },
+  {
+    "case": "unchanged-cached-graph",
+    "mutation": "reused_ids.duplicate-member",
+    "candidate": {
+      "rerun_ids": [],
+      "reused_ids": [
+        "a",
+        "b",
+        "a"
+      ],
+      "execution_order": []
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "output lists must not contain duplicates",
+      "details": {}
+    }
+  },
+  {
+    "case": "unchanged-cached-graph",
+    "mutation": "reused_ids.0.fabricated-string",
+    "candidate": {
+      "rerun_ids": [],
+      "reused_ids": [
+        "a__forged",
+        "b"
+      ],
+      "execution_order": []
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "reused_ids is not exactly the unaffected cached set",
+      "details": {}
+    }
+  },
+  {
+    "case": "unchanged-cached-graph",
+    "mutation": "reused_ids.1.fabricated-string",
+    "candidate": {
+      "rerun_ids": [],
+      "reused_ids": [
+        "a",
+        "b__forged"
+      ],
+      "execution_order": []
+    },
+    "rejected": true,
+    "layer": "semantic_verifier",
+    "verdict": {
+      "valid": false,
+      "score": 0.0,
+      "message": "reused_ids is not exactly the unaffected cached set",
+      "details": {}
+    }
+  }
+]
