@@ -123,6 +123,9 @@ def build(analysis_path, metadata_path, output):
     story = []
     def p(text, style="BodyFinal"):
         story.append(Paragraph(text, styles[style]))
+    def shell_command(lines):
+        p("<br/>".join(escape(line + (" " + chr(92) if index < len(lines) - 1 else ""))
+                      for index, line in enumerate(lines)), "CodeFinal")
     def h(text, level=1):
         story.append(Paragraph(escape(text), styles[f"Heading{level}"]))
     def table(headers, rows, widths=None):
@@ -151,6 +154,14 @@ def build(analysis_path, metadata_path, output):
       f"{len(analysis['models'])} underlying model(s), with <b>{analysis['success_count']} independently accepted results</b>. "
       "Every four-request sequence includes its initial computation. Results are reported separately by task and model; "
       "the benefit is conditional on exact repeated inputs.")
+    token_reductions = [g["paired_percent_reduction"]["total_tokens"]["mean"]
+                        for g in analysis["groups"] if g["kind"] == "matched"]
+    known_reductions = [value for value in token_reductions if value is not None]
+    if known_reductions:
+        p("<b>Primary quantitative finding:</b> mean paired token reductions range from "
+          f"<b>{number(min(known_reductions))}% to {number(max(known_reductions))}%</b> across the reported "
+          "task/model groups, with initial computation included. Section 8 gives each task's numerical "
+          "baseline, correctness and timing results, plus the session-boundary sensitivity check.")
     p("<b>Model-availability limitation.</b> The observed RUSH endpoint advertised only "
       "<b>deepseek/deepseek-v4-flash-0731</b>. Five fresh app explorations were completed before implementing the "
       "improvement. The assignment requests exploration with different models. Later supplementary experiments, "
@@ -239,14 +250,8 @@ def build(analysis_path, metadata_path, output):
       "boundary tests and output corruptions reduce implementation risk, but finite tests do not prove the absence "
       "of every possible shared-specification error. Historical validator-design prompts were not preserved verbatim "
       "and are not reconstructed as if they were. Exact final evaluation prompts are preserved in per-request "
-      "prompt.json and model-start events; Appendix B gives the executable prompt provenance.")
-    for item in metadata.get("recorded_validator_review_prompts", []):
-        p("<b>Retained final validator-review prompt</b> (exact JSON string; Unicode escapes preserve the original text):")
-        p(escape(json.dumps(item["text"], ensure_ascii=True)), "CodeFinal")
-        if item.get("translation"):
-            p("English translation: " + escape(item["translation"]))
-        p(f"Provenance: {escape(item['source'])}", "SmallFinal")
-
+      "prompt.json and model-start events; Appendix B includes the retained final validator-review prompt "
+      "and the executable evaluation-prompt provenance.")
     h("3. Idea and Hypothesis")
     p("The hypothesis is that an LLM-backed agent spends unnecessary tokens and latency recomputing a pure task when "
       "the complete input and executable task definition are unchanged. We add exact verified-result reuse before "
@@ -307,44 +312,10 @@ def build(analysis_path, metadata_path, output):
     p("Fixed conditions mean the same frozen task inputs, NanoAgent implementation, model identifier, model "
       "settings and four experiment source files. They do not establish identical network/provider state "
       "throughout the study or byte-identical transitive dependencies across every restored VM session.")
-    p("For the direct-provider environment, a GET /key budget-admission check runs before every actual model "
-      "dispatch in both arms. Its network cost is inside request wall time. A verified history hit dispatches "
-      "no model and therefore performs no admission request. Saved wall time in that environment includes "
-      "avoided budget-check overhead as well as avoided model inference; it cannot all be attributed to "
-      "generation time.")
-    if analysis.get("infrastructure_interruptions"):
-        h("Interrupted session and resumed request", 3)
-        for interruption in analysis["infrastructure_interruptions"]:
-            p(f"An infrastructure interruption affected {escape(interruption['sequence_id'])}, "
-              f"{escape(interruption['arm'])} request {interruption['request_index']}. "
-              + escape(interruption["reason"]) + ". " + escape(interruption["cause_qualification"]))
-            p("The incomplete attempt was archived separately. Previously completed request records were "
-              "preserved, and only the unfinished planned position was retried in a new authenticated session "
-              "using the same frozen input, model, settings and runtime identities. The primary collection "
-              "therefore counts one completed result per planned position, while retaining this extra attempt "
-              "as infrastructure overhead rather than pretending the interruption did not occur.")
-            known = interruption["usage"]
-            p(f"The interrupted trace records {interruption['started_model_calls']} model-call starts and "
-              f"{interruption['finished_model_calls']} finishes. Returned usage establishes at least "
-              f"{number(known['prompt_tokens']['known_sum'], 0)} input and "
-              f"{number(known['completion_tokens']['known_sum'], 0)} output tokens "
-              f"({number(known['total_tokens']['known_sum'], 0)} total). "
-              "The unfinished call's usage, full-attempt latency and exact charge are unknown. These extra "
-              f"started calls are outside the primary {analysis['request_count']} positions; their missing usage is never filled with "
-              "zero, and primary token totals are not claimed as the total cost of conducting the study.")
-        p("Coverage trial t2 spans the session boundary: its baseline ran in the old session and its modified "
-          "arm in the resumed session. Model/provider/network conditions can change between sessions. "
-          "Its latency difference cannot be attributed entirely to result reuse. Section 8 retains the primary "
-          "five-trial result and adds a four-trial sensitivity analysis excluding that pair; neither result "
-          "erases the archived interruption.")
-    if metadata.get("session_recovery_notes"):
-        h("Later session boundary and bounded dependency reconstruction", 3)
-        for note in metadata["session_recovery_notes"]:
-            p(escape(note))
-        p("Later planned session changes occur at complete paired-sequence boundaries. Apart from the "
-          "explicitly identified coverage t2 pair, both arms of a pair remain in the same session. This limits "
-          "within-pair session confounding but cannot prove that conditions across all trials or tasks were "
-          "identical. The original five-trial inputs and ordering are retained.")
+    p("Execution provenance limits the timing interpretation: coverage t2 crosses a session boundary, "
+      "and later VM restorations do not establish identical historical dependency imports. The primary "
+      "five-trial results remain intact; Section 8 adds the documented four-trial sensitivity check. "
+      "Appendix E preserves interruption overhead, recovery records, measurement boundaries and accounting.")
 
     h("6. Harness Modifications")
     p("The implementation adds a bounded VerifiedHistory module plus a comparison controller selecting baseline "
@@ -397,7 +368,10 @@ def build(analysis_path, metadata_path, output):
                        and hashlib.sha256(model.encode()).hexdigest()[:8] in f), None)
         if figure is None or not figure.exists():
             raise ValueError("the final report requires a real-data main plot")
-        story.append(Image(str(figure), width=528, height=211))
+        figure_image = Image(str(figure))
+        figure_image.drawWidth = 528
+        figure_image.drawHeight = 528 * figure_image.imageHeight / figure_image.imageWidth
+        story.append(figure_image)
         p("Figure 1. Complete four-request sequence totals, including initial computation and all primary-position failures. "
           "Bars are means and error bars are sample standard deviations across five trials per task and arm. "
           "The repeat workload is 50%; these are not cold-only speedups.", "SmallFinal")
@@ -460,69 +434,18 @@ def build(analysis_path, metadata_path, output):
           "reduction is not a precise causal estimate of caching alone.")
 
     for probe in analysis.get("incomplete_probes", []):
-        h("Supplementary reliability and compatibility probe (incomplete)", 2)
-        p(f"<b>Model:</b> {escape(probe['model'])}; <b>environment:</b> {escape(probe['execution_environment'])}. "
-          f"The planned second-model comparison contains {probe['planned']} request positions. "
-          f"Only {probe['observed']} positions were executed and preserved; {probe['unexecuted']} were not executed. "
-          "This interrupted collection is not a completed second-model comparison and is excluded from the "
-          "primary five-trial figures, efficacy estimates and completeness condition. The per-request CSV retains "
-          "every observed failure, rather than deleting the unsuccessful collection.")
-        table(["Task", "Planned", "Observed", "Unexecuted", "Successes", "Calls"],
-              [[LABELS[r["plugin"]], r["planned"], r["observed"], r["unexecuted"], r["successes"], r["model_calls"]]
-               for r in probe["tasks"]], [168, 65, 65, 85, 70, 75])
-        table(["Arm", "Observed", "Successes", "History hits", "Actual calls"],
-              [[r["arm"], r["observed"], r["successes"], r["history_hits"], r["model_calls"]]
-               for r in probe["arms"]], [148, 90, 90, 100, 100])
-        table(["Observed failure stage", "Type and recorded message", "Positions"],
-              [[r["stage"], r["type"] + ": " + r["message"], r["count"]] for r in probe["failure_reasons"]],
-              [115, 343, 70])
-        p(f"The probe contains {probe['model_calls']} actual model calls, {probe['successes']} successful task "
-          f"submissions and {probe['history_hits']} verified history hits. "
-          f"{probe['calls_without_complete_token_usage']} calls lack complete token usage, which remains unknown. "
-          "Differences in calls between its two arms cannot demonstrate a caching benefit in the absence of "
-          "successful stored results or hits. Empty API responses and missing submit calls concern the combined "
-          "provider/adapter/harness path; this probe does not isolate intrinsic model competence.")
-        rollback = any("usage rollback" in (r.get("error") or {}).get("message", "")
-                       for r in probe["admission_rejections"])
-        if rollback:
-            p("The final position was interrupted locally before a subsequent model dispatch because the budget "
-              "guard reported a decreasing cumulative usage observation. This was a guard-triggered stop, not "
-              "evidence that the key's dollar limit was exhausted. The lowered reading itself was not retained, "
-              "so the size and cause of that apparent rollback cannot be established. Prior returned model work "
-              "within the interrupted request remains counted; the rejected next dispatch is not counted as "
-              "a model call or a model task failure.")
-        cost = probe.get("cost_observation")
-        if cost:
-            snapshot = cost["latest_snapshot"]
-            p("This probe cost ledger's last retained snapshot, at " + escape(snapshot["checked_at"]) + ", shows "
-              "cumulative usage USD " + escape(str(snapshot["usage_usd"])) + " and remaining allowance USD "
-              + escape(str(snapshot["remaining_usd"])) + ". This is an as-of account observation, not a settled "
-              "final invoice or necessarily the latest account observation. Earlier exploration ledger observations lagged later readings; neither those "
-              "earlier cumulative amounts nor separately reported run deltas may be added to this final "
-              "cumulative key reading as if they were independent charges.")
-
-    accounting = analysis.get("accounting_observation")
-    if accounting:
-        h("Separate as-of account observations", 2)
-        p("The selected " + escape(accounting["observation_stage"]) + " accounting observation was recorded at "
-          + escape(accounting["checked_at"]) + ". It is separate from the earlier probe ledger and takes "
-          "precedence for the most recent retained cumulative account figures. A final snapshot is preferred "
-          "when present; otherwise the retained midpoint snapshot is used.")
-        direct, rush = accounting.get("direct", {}), accounting.get("rush", {})
-        table(["Account", "Cumulative usage (USD)", "Limit (USD)", "Remaining (USD)"],
-              [["Direct OpenRouter", number(direct.get("usage"), 8), number(direct.get("limit"), 2),
-                number(direct.get("remaining"), 8)],
-               ["RUSH", number(rush.get("usage"), 8), number(rush.get("limit"), 2),
-                number(rush.get("remaining"), 8)]], [110, 150, 110, 158])
-        if rush.get("usage") is None:
-            status = "HTTP " + str(rush["http_status"]) if rush.get("http_status") is not None else "no numerical usage"
-            p("The RUSH accounting query returned " + escape(status) + "; exact cumulative usage and remaining "
-              "balance are unavailable. The RUSH key's USD 0.50 limit was confirmed by the user, not independently "
-              "verified by this unavailable accounting response. Its usage may also include earlier milestone work.")
-        p("These are cumulative observations at their stated time, not a settled invoice. No phase delta, earlier "
-          "probe/exploration reading, or inferred token price is added to these values. Provider accounting may "
-          "update after a run; unknown RUSH amounts remain unknown, and no exact combined study charge is "
-          "claimed without complete account evidence.")
+        h("Additional model: incomplete compatibility probe", 2)
+        p(f"{escape(probe['model'])} completed {probe['observed']} of {probe['planned']} planned positions "
+          f"({probe['unexecuted']} unexecuted), with {probe['model_calls']} actual calls, "
+          f"{probe['successes']} successful submissions and {probe['history_hits']} verified history hits. "
+          "It is excluded from the primary efficacy estimates. The observed failure stages are:")
+        table(["Failure stage", "Observed positions"],
+              [[stage, count] for stage, count in sorted(probe["failure_stages"].items())], [350, 178])
+        p("The final stop was a local admission-guard interruption, not demonstrated dollar-limit exhaustion. "
+          "Empty provider responses and missing submissions characterize this combined provider/adapter/harness "
+          "path; they do not isolate the model's intrinsic task ability. With no successful stored results or "
+          "hits, differences between its arms cannot establish caching benefit. Appendix F retains task/arm "
+          "counts, recorded error messages, missing-usage details and the earlier ledger observation.")
 
     h("Failures and incomplete measurements in the primary comparison", 2)
     if analysis["failures"]:
@@ -535,10 +458,7 @@ def build(analysis_path, metadata_path, output):
     unknown = sum(any(v["value"] is None for v in r["usage"].values()) for r in analysis["requests"])
     p(f"{unknown} request records contain at least one unavailable provider usage field. Unknown fields remain "
       "N/A in the exported tables; they are never converted into zero. Separate setup or pilot failures, if any, "
-      "are retained outside the primary matched denominator and disclosed in the project metadata.")
-    for note in metadata.get("pilot_failure_notes", []):
-        p(escape(note))
-
+      "are retained outside the primary matched denominator and disclosed in Appendix E.")
     h("9. Conclusion")
     reduction = [g["paired_percent_reduction"]["total_tokens"]["mean"] for g in analysis["groups"] if g["kind"] == "matched"]
     observed_positive = all(x is not None and x > 0 for x in reduction)
@@ -555,6 +475,9 @@ def build(analysis_path, metadata_path, output):
     h("Appendix A. Reproducibility and Delivery")
     p("All team members: <b>Zihe Liu, zl237</b>. The report PDF is the Canvas submission artifact. Code uses the "
       "repository contribution workflow; code-delivery status below is separate from Canvas upload status.")
+    p("The report PDF is a local deliverable intended for Canvas. The public release is the separate "
+      "code/evidence ZIP, including the PDF-generation code; this report does not claim that the finished "
+      "PDF itself is publicly hosted.")
     for name, url in (("Code repository", metadata.get("code_repository_url")), ("Upstream pull request", metadata.get("pull_request_url"))):
         p(f"<b>{name}:</b> " + (f'<link href="{escape(url)}">{escape(url)}</link>' if url else "Not yet confirmed at report generation."))
     p("<b>PR status:</b> " + escape(metadata.get("pull_request_status", "Not confirmed at report generation.")))
@@ -564,8 +487,6 @@ def build(analysis_path, metadata_path, output):
       if reproduction_url else "Release/upload link not yet confirmed at report generation."))
     p("<b>Bundle status:</b> " + escape(metadata.get("reproduction_status", "Not confirmed at report generation.")))
     p("<b>Canvas submission:</b> " + escape(metadata.get("canvas_status", "Not performed by this report generator.")))
-    for note in metadata.get("runtime_preflight_notes", []):
-        p(escape(note), "SmallFinal")
     p("The five unchanged plugin repositories are:")
     for plugin in LABELS:
         url = "https://github.com/ZiheLiu0424/" + plugin
@@ -579,21 +500,29 @@ def build(analysis_path, metadata_path, output):
       "with final trials.")
     p("Complete report reproduction command from the delivered project root (all three evidence collections "
       "are required to retain the second-model disclosures):", "SmallFinal")
-    p("make -C final report "
-      "PRIMARY_RUN=final/evidence/comparison/model_1-v2 "
-      "SUPPLEMENTARY_RUN=final/evidence/supplementary/model_2-v2 "
-      "INCOMPLETE_PROBE=final/evidence/comparison/model_2-v2", "CodeFinal")
+    p("Run each block as one shell command; the backslashes continue onto the following line.", "SmallFinal")
+    shell_command(["make -C final report",
+                   "  PRIMARY_RUN=final/evidence/comparison/model_1-v2",
+                   "  SUPPLEMENTARY_RUN=final/evidence/supplementary/model_2-v2",
+                   "  INCOMPLETE_PROBE=final/evidence/comparison/model_2-v2"])
     p("Equivalent offline analysis and standalone main-plot command:", "SmallFinal")
-    p("final/.venv/bin/python final/tools/analyze_results.py "
-      "--comparison-root final/evidence/comparison/model_1-v2 "
-      "--supplementary-root final/evidence/supplementary/model_2-v2 "
-      "--incomplete-probe-root final/evidence/comparison/model_2-v2<br/>"
-      "final/.venv/bin/python final/tools/build_final_report.py", "CodeFinal")
+    shell_command(["final/.venv/bin/python final/tools/analyze_results.py",
+                   "  --comparison-root final/evidence/comparison/model_1-v2",
+                   "  --supplementary-root final/evidence/supplementary/model_2-v2",
+                   "  --incomplete-probe-root final/evidence/comparison/model_2-v2"])
+    shell_command(["final/.venv/bin/python final/tools/build_final_report.py"])
     p("The default interruption archive is also audited. Rebuilding with only the primary comparison "
       "argument would omit the later baseline exploration and interrupted second-model probe, and would "
       "not reproduce this complete report.", "SmallFinal")
 
     h("Appendix B. Prompt and Raw-Evidence Provenance")
+    for item in metadata.get("recorded_validator_review_prompts", []):
+        p("<b>Retained final validator-review prompt</b> (exact JSON string; Unicode escapes preserve the original text):")
+        p(escape(json.dumps(item["text"], ensure_ascii=True)), "CodeFinal")
+        if item.get("translation"):
+            p("English translation: " + escape(item["translation"]))
+        p(f"Provenance: {escape(item['source'])}", "SmallFinal")
+
     p("No prompt contains a precomputed expected answer. For uncached requests, prompt.json stores the original "
       "NanoAgent task system and user prompts; events.jsonl stores actual model-start messages/tool schemas, "
       "model completion usage and actual task outputs. For history hits, hit-verification.json stores the fresh "
@@ -654,6 +583,122 @@ def build(analysis_path, metadata_path, output):
                              number(b["wall_s"]["mean"], 2), f"{a['successes']}/{a['n']}; {b['successes']}/{b['n']}"])
         table(["Task", "Role", "Base tokens", "Reuse tokens", "Base s", "Reuse s", "Success B;R"],
               rows, [92, 92, 75, 75, 58, 58, 78])
+
+    h("Appendix E. Execution Provenance and Accounting")
+    p("The details below preserve operational failures and recovery boundaries without changing the primary "
+      "one-result-per-planned-position denominator. They are separate from the task-level performance findings.")
+    h("Runtime provenance", 2)
+    for note in metadata.get("runtime_preflight_notes", []):
+        p(escape(note), "SmallFinal")
+    h("Direct-provider measurement boundary", 2)
+    p("For the direct-provider environment, a GET /key budget-admission check runs before every actual model "
+      "dispatch in both arms. Its network cost is inside request wall time. A verified history hit dispatches "
+      "no model and therefore performs no admission request. Saved wall time in that environment includes "
+      "avoided budget-check overhead as well as avoided model inference; it cannot all be attributed to "
+      "generation time.")
+    if analysis.get("infrastructure_interruptions"):
+        h("Interrupted session and resumed request", 3)
+        for interruption in analysis["infrastructure_interruptions"]:
+            p(f"An infrastructure interruption affected {escape(interruption['sequence_id'])}, "
+              f"{escape(interruption['arm'])} request {interruption['request_index']}. "
+              + escape(interruption["reason"]) + ". " + escape(interruption["cause_qualification"]))
+            p("The incomplete attempt was archived separately. Previously completed request records were "
+              "preserved, and only the unfinished planned position was retried in a new authenticated session "
+              "using the same frozen input, model, settings and runtime identities. The primary collection "
+              "therefore counts one completed result per planned position, while retaining this extra attempt "
+              "as infrastructure overhead rather than pretending the interruption did not occur.")
+            known = interruption["usage"]
+            p(f"The interrupted trace records {interruption['started_model_calls']} model-call starts and "
+              f"{interruption['finished_model_calls']} finishes. Returned usage establishes at least "
+              f"{number(known['prompt_tokens']['known_sum'], 0)} input and "
+              f"{number(known['completion_tokens']['known_sum'], 0)} output tokens "
+              f"({number(known['total_tokens']['known_sum'], 0)} total). "
+              "The unfinished call's usage, full-attempt latency and exact charge are unknown. These extra "
+              f"started calls are outside the primary {analysis['request_count']} positions; their missing usage is never filled with "
+              "zero, and primary token totals are not claimed as the total cost of conducting the study.")
+        p("Coverage trial t2 spans the session boundary: its baseline ran in the old session and its modified "
+          "arm in the resumed session. Model/provider/network conditions can change between sessions. "
+          "Its latency difference cannot be attributed entirely to result reuse. Section 8 retains the primary "
+          "five-trial result and adds a four-trial sensitivity analysis excluding that pair; neither result "
+          "erases the archived interruption.")
+    if metadata.get("session_recovery_notes"):
+        h("Later session boundary and bounded dependency reconstruction", 3)
+        for note in metadata["session_recovery_notes"]:
+            p(escape(note))
+        p("Later planned session changes occur at complete paired-sequence boundaries. Apart from the "
+          "explicitly identified coverage t2 pair, both arms of a pair remain in the same session. This limits "
+          "within-pair session confounding but cannot prove that conditions across all trials or tasks were "
+          "identical. The original five-trial inputs and ordering are retained.")
+
+    h("Setup and instrumentation pilots", 2)
+    for note in metadata.get("pilot_failure_notes", []):
+        p(escape(note))
+
+    accounting = analysis.get("accounting_observation")
+    if accounting:
+        h("Separate as-of account observations", 2)
+        p("The selected " + escape(accounting["observation_stage"]) + " accounting observation was recorded at "
+          + escape(accounting["checked_at"]) + ". It is separate from the earlier probe ledger and takes "
+          "precedence for the most recent retained cumulative account figures. A final snapshot is preferred "
+          "when present; otherwise the retained midpoint snapshot is used.")
+        direct, rush = accounting.get("direct", {}), accounting.get("rush", {})
+        table(["Account", "Cumulative usage (USD)", "Limit (USD)", "Remaining (USD)"],
+              [["Direct OpenRouter", number(direct.get("usage"), 8), number(direct.get("limit"), 2),
+                number(direct.get("remaining"), 8)],
+               ["RUSH", number(rush.get("usage"), 8), number(rush.get("limit"), 2),
+                number(rush.get("remaining"), 8)]], [110, 150, 110, 158])
+        if rush.get("usage") is None:
+            status = "HTTP " + str(rush["http_status"]) if rush.get("http_status") is not None else "no numerical usage"
+            p("The RUSH accounting query returned " + escape(status) + "; exact cumulative usage and remaining "
+              "balance are unavailable. The RUSH key's USD 0.50 limit was confirmed by the user, not independently "
+              "verified by this unavailable accounting response. Its usage may also include earlier milestone work.")
+        p("These are cumulative observations at their stated time, not a settled invoice. No phase delta, earlier "
+          "probe/exploration reading, or inferred token price is added to these values. Provider accounting may "
+          "update after a run; unknown RUSH amounts remain unknown, and no exact combined study charge is "
+          "claimed without complete account evidence.")
+
+    h("Appendix F. Interrupted Second-Model Probe Details")
+    for probe in analysis.get("incomplete_probes", []):
+        h("Supplementary reliability and compatibility probe (incomplete)", 2)
+        p(f"<b>Model:</b> {escape(probe['model'])}; <b>environment:</b> {escape(probe['execution_environment'])}. "
+          f"The planned second-model comparison contains {probe['planned']} request positions. "
+          f"Only {probe['observed']} positions were executed and preserved; {probe['unexecuted']} were not executed. "
+          "This interrupted collection is not a completed second-model comparison and is excluded from the "
+          "primary five-trial figures, efficacy estimates and completeness condition. The per-request CSV retains "
+          "every observed failure, rather than deleting the unsuccessful collection.")
+        table(["Task", "Planned", "Observed", "Unexecuted", "Successes", "Calls"],
+              [[LABELS[r["plugin"]], r["planned"], r["observed"], r["unexecuted"], r["successes"], r["model_calls"]]
+               for r in probe["tasks"]], [168, 65, 65, 85, 70, 75])
+        table(["Arm", "Observed", "Successes", "History hits", "Actual calls"],
+              [[r["arm"], r["observed"], r["successes"], r["history_hits"], r["model_calls"]]
+               for r in probe["arms"]], [148, 90, 90, 100, 100])
+        table(["Observed failure stage", "Type and recorded message", "Positions"],
+              [[r["stage"], r["type"] + ": " + r["message"], r["count"]] for r in probe["failure_reasons"]],
+              [115, 343, 70])
+        p(f"The probe contains {probe['model_calls']} actual model calls, {probe['successes']} successful task "
+          f"submissions and {probe['history_hits']} verified history hits. "
+          f"{probe['calls_without_complete_token_usage']} calls lack complete token usage, which remains unknown. "
+          "Differences in calls between its two arms cannot demonstrate a caching benefit in the absence of "
+          "successful stored results or hits. Empty API responses and missing submit calls concern the combined "
+          "provider/adapter/harness path; this probe does not isolate intrinsic model competence.")
+        rollback = any("usage rollback" in (r.get("error") or {}).get("message", "")
+                       for r in probe["admission_rejections"])
+        if rollback:
+            p("The final position was interrupted locally before a subsequent model dispatch because the budget "
+              "guard reported a decreasing cumulative usage observation. This was a guard-triggered stop, not "
+              "evidence that the key's dollar limit was exhausted. The lowered reading itself was not retained, "
+              "so the size and cause of that apparent rollback cannot be established. Prior returned model work "
+              "within the interrupted request remains counted; the rejected next dispatch is not counted as "
+              "a model call or a model task failure.")
+        cost = probe.get("cost_observation")
+        if cost:
+            snapshot = cost["latest_snapshot"]
+            p("This probe cost ledger's last retained snapshot, at " + escape(snapshot["checked_at"]) + ", shows "
+              "cumulative usage USD " + number(float(snapshot["usage_usd"]), 8) + " and remaining allowance USD "
+              + number(float(snapshot["remaining_usd"]), 8) + ". This is an as-of account observation, not a settled "
+              "final invoice or necessarily the latest account observation. Earlier exploration ledger observations lagged later readings; neither those "
+              "earlier cumulative amounts nor separately reported run deltas may be added to this final "
+              "cumulative key reading as if they were independent charges.")
 
     output.parent.mkdir(parents=True, exist_ok=True)
     def footer(canvas, doc):

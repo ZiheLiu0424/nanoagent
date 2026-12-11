@@ -97,6 +97,33 @@ def test_code_profile_retains_fixtures_but_omits_formal_records_pdf(tmp_path):
         "artifacts/evidence/pc-payment-ledger/run-0.json", "final/experiment/history.py", "final/report/test_analysis.py"]
 
 
+def test_public_profile_includes_primary_evidence_but_excludes_final_report_receipts():
+    for name in package.REPORT_OUTPUT:
+        assert not package.allowed("final/report/" + name, "public")
+        assert package.allowed("final/report/" + name, "full")
+    assert not package.allowed("final/pr/publication.json", "public")
+    assert package.allowed("final/pr/publication.json", "full")
+    for name in ("final/evidence/comparison/model_1-v2/sequence/baseline/request-00/result.json",
+                 "final/report/analysis/analysis.json", "final/report/analysis/main-comparison-test.pdf",
+                 "final/pr/evaluation-validation.json"):
+        assert package.allowed(name, "public")
+
+
+def test_public_archive_declares_profile_and_never_includes_final_pdf(tmp_path):
+    root = tmp_path / "source"
+    put(root, "final/README.md")
+    for name in package.REPORT_OUTPUT:
+        put(root, "final/report/" + name, b"private final report artifact")
+    archive = tmp_path / "public.zip"
+    package.write_archive(root, package.collect_files(root, "public"), archive, profile="public")
+    assert package.verify_archive(archive)["profile"] == "public"
+    with zipfile.ZipFile(archive) as zipped:
+        manifest = json.loads(zipped.read(f"{package.PREFIX}/{package.MANIFEST}"))
+        assert manifest["final_report_included"] is False
+        assert not any(row["path"] == "final/report/" + name
+                       for row in manifest["files"] for name in package.REPORT_OUTPUT)
+
+
 def test_all_nineteen_historical_fixtures_are_required():
     files = [f"artifacts/evidence/{plugin}/run-{index}.json"
              for plugin, count in package.RUN_COUNTS.items() for index in range(count)]
@@ -221,6 +248,61 @@ def test_build_readiness_rejects_incomplete_analysis(tmp_path, monkeypatch):
              "final/evidence/interruptions/rush-session-01/recovery.json"]
     put(tmp_path, files[2], b'{"complete": false}')
     with pytest.raises(package.PackageError, match="incomplete"):
+        package.verify_readiness(tmp_path, files)
+
+
+def ready_public_fixture(root):
+    source = "final/README.md"
+    put(root, source, b"public source")
+    implementation = "final/experiment/baseline.py"
+    put(root, implementation, b"# frozen synthetic code\n")
+    analysis = {"complete": True, "missing_requests": [], "figures": [],
+                "sources": [{"path": source, "bytes": 13, "sha256": package.digest(b"public source")}]}
+    put(root, "final/report/analysis/analysis.json", package.json_bytes(analysis))
+    freeze = {"source": {"baseline.py": package.digest((root / implementation).read_bytes())}}
+    put(root, "final/evidence/source-freeze-v2.json", package.json_bytes(freeze))
+    put(root, "final/evidence/interruptions/rush-session-01/recovery.json", b"{}")
+    return package.collect_files(root, "public")
+
+
+def test_public_readiness_retains_source_and_frozen_hash_gates_without_a_pdf(tmp_path, monkeypatch):
+    monkeypatch.setattr(package, "required_sources", lambda _: None)
+    files = ready_public_fixture(tmp_path)
+    package.verify_readiness(tmp_path, files, profile="public")
+    with pytest.raises(package.PackageError, match="source is absent"):
+        package.verify_readiness(tmp_path, [p for p in files if p != "final/README.md"], profile="public")
+    with pytest.raises(package.PackageError, match="artifacts missing"):
+        package.verify_readiness(tmp_path, files, profile="full")
+    put(tmp_path, "final/README.md", b"altered")
+    with pytest.raises(package.PackageError, match="analysis source changed"):
+        package.verify_readiness(tmp_path, files, profile="public")
+    put(tmp_path, "final/README.md", b"public source")
+    put(tmp_path, "final/experiment/baseline.py", b"changed implementation")
+    with pytest.raises(package.PackageError, match="frozen experimental source changed"):
+        package.verify_readiness(tmp_path, files, profile="public")
+
+
+def test_full_readiness_still_requires_actual_pdf_hash_and_visual_review(tmp_path, monkeypatch):
+    from pypdf import PdfWriter
+
+    monkeypatch.setattr(package, "required_sources", lambda _: None)
+    ready_public_fixture(tmp_path)
+    pdf = tmp_path / "final/report/Project_Final_Report.pdf"
+    writer = PdfWriter()
+    writer.add_blank_page(width=100, height=100)
+    writer.write(pdf)
+    receipt = {"sha256": package.digest(pdf.read_bytes()), "bytes": pdf.stat().st_size,
+               "layout_review": "pending_render_and_visual_inspection"}
+    put(tmp_path, "final/report/build-result.json", package.json_bytes(receipt))
+    files = package.collect_files(tmp_path, "full")
+    with pytest.raises(package.PackageError, match="visual review"):
+        package.verify_readiness(tmp_path, files)
+    receipt["layout_review"] = "passed"
+    put(tmp_path, "final/report/build-result.json", package.json_bytes(receipt))
+    package.verify_readiness(tmp_path, files)
+    receipt["sha256"] = "0" * 64
+    put(tmp_path, "final/report/build-result.json", package.json_bytes(receipt))
+    with pytest.raises(package.PackageError, match="receipt does not match"):
         package.verify_readiness(tmp_path, files)
 
 

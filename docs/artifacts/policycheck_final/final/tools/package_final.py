@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Build/verify an allowlisted release; never call a model or read private setup.
 
-`plan --profile code` exposes the same portable source/fixture set for a fork
-commit. `build` additionally requires complete audited evidence and a visually
-reviewed PDF. Paths inside the archive preserve final/, plugins/, artifacts/.
+`plan --profile code` exposes the portable source/fixture set for a fork commit.
+`build --profile public` requires complete audited evidence and excludes the
+final PDF. The default full build also requires a visually reviewed PDF.
+Paths inside every archive preserve final/, plugins/, artifacts/.
 """
 
 from __future__ import annotations
@@ -38,7 +39,7 @@ PROOF_FILES = {"summary.json", "pytest.xml", "pytest.log", "mutations.json", "so
 EVIDENCE_ROOTS = {"comparison", "instrumentation-v1", "interruptions", "supplementary", "task0-app", "terminal-setup",
                   "terminal-sessions"}
 EVIDENCE_FILES = {
-    "accounting-midpoint.json", "accounting-final.json",
+    "accounting-midpoint.json", "accounting-final.json", "independent-audit.json",
     "agent.json", "batch.json", "comparison.json", "consecutive-mcp-check.json", "cost-ledger.json",
     "direct-runtime-preflight.json", "events.jsonl", "failure-trace.json", "hit-verification.json",
     "input.json", "interruption.json", "model-calls.json", "platform-capabilities.json", "prompt.json",
@@ -100,6 +101,8 @@ def excluded(path):
 
 
 def allowed(value, profile="full"):
+    if profile not in {"code", "public", "full"}:
+        raise PackageError("unknown packaging profile")
     path = safe_relative(value)
     parts = path.parts
     if excluded(path):
@@ -119,16 +122,16 @@ def allowed(value, profile="full"):
         return path.suffix in SOURCE_EXTENSIONS
     if parts[1] == "report":
         return (len(parts) == 3 and path.name in REPORT_CODE
-                or profile == "full" and (len(parts) == 3 and path.name in REPORT_OUTPUT
-                                         or len(parts) == 4 and parts[2] == "analysis"
-                                         and path.suffix in {".json", ".csv", ".png", ".pdf"}))
+                or profile == "full" and len(parts) == 3 and path.name in REPORT_OUTPUT
+                or profile in {"public", "full"} and len(parts) == 4 and parts[2] == "analysis"
+                and path.suffix in {".json", ".csv", ".png", ".pdf"})
     if parts[1] == "evidence":
         # These bounded real records are required by the offline audit tests.
         # The complete 210-position primary collection remains release-only.
         code_fixture = (parts[2:4] in {("task0-app", "0.1.0"), ("comparison", "model_2-v2"),
                                       ("interruptions", "rush-session-01")}
                         or value == "final/evidence/comparison/model_1-v2/protocol.json")
-        if profile != "full" and not code_fixture:
+        if profile not in {"public", "full"} and not code_fixture:
             return False
         if len(parts) == 4 and re.fullmatch(r"harness-session-\d+", parts[2]):
             # Official raw terminal/event streams are not our redacted task
@@ -137,9 +140,12 @@ def allowed(value, profile="full"):
         return ((len(parts) == 3 or parts[2] in EVIDENCE_ROOTS)
                 and (path.name in EVIDENCE_FILES or SESSION_EVIDENCE.fullmatch(path.name) is not None
                      or "_batch_launcher" in parts and re.fullmatch(r"\d{8}T\d{6}Z-[a-f0-9]+\.json", path.name)))
-    if profile != "full":
+    if profile not in {"public", "full"}:
         return False
     if parts[1] == "pr":
+        # Keep the asset-hash receipt outside the public asset it describes.
+        if profile == "public" and path.name == "publication.json":
+            return False
         return (len(parts) == 3 and path.name in PR_FILES
                 or parts[2:6] == ("staging", "nanoagent", "examples", "verified_history")
                 and path.suffix in {".py", ".md", ".sh"})
@@ -274,12 +280,15 @@ def required_sources(files):
         raise PackageError("required portable source/fixture missing: " + ", ".join(missing))
 
 
-def verify_readiness(root, files):
+def verify_readiness(root, files, *, profile="full"):
+    if profile not in {"public", "full"}:
+        raise PackageError("release readiness requires the public or full profile")
     required_sources(files)
     selected = set(files)
-    required = {"final/report/Project_Final_Report.pdf", "final/report/build-result.json",
-                "final/report/analysis/analysis.json", "final/evidence/source-freeze-v2.json",
+    required = {"final/report/analysis/analysis.json", "final/evidence/source-freeze-v2.json",
                 "final/evidence/interruptions/rush-session-01/recovery.json"}
+    if profile == "full":
+        required |= {"final/report/Project_Final_Report.pdf", "final/report/build-result.json"}
     if not required <= selected:
         raise PackageError("final report/audit artifacts missing: " + ", ".join(sorted(required - selected)))
     analysis = json.loads(read_public(root, "final/report/analysis/analysis.json"))
@@ -303,6 +312,10 @@ def verify_readiness(root, files):
     for name, expected in freeze["source"].items():
         if digest(read_public(root, "final/experiment/" + str(safe_relative(name)))) != expected:
             raise PackageError(f"frozen experimental source changed: {name}")
+    if profile == "public":
+        if any(f"final/report/{name}" in selected for name in REPORT_OUTPUT):
+            raise PackageError("public release must exclude the final PDF and its review/build receipts")
+        return
     pdf = read_public(root, "final/report/Project_Final_Report.pdf")
     receipt = json.loads(read_public(root, "final/report/build-result.json"))
     if not pdf.startswith(b"%PDF-") or receipt.get("sha256") != digest(pdf) or receipt.get("bytes") != len(pdf):
@@ -332,6 +345,7 @@ def write_archive(root, files, destination, *, profile="full"):
     if sum(r["bytes"] for r in records) > MAX_TOTAL_BYTES:
         raise PackageError("bundle exceeds uncompressed size limit")
     manifest = {"schema": "policycheck.release-bundle/v1", "profile": profile, "files": records,
+                "final_report_included": "final/report/Project_Final_Report.pdf" in files,
                 "historical_fixture_count": sum("/run-" in r["path"] and r["path"].startswith("artifacts/")
                                                 for r in records),
                 "excluded": sorted(BLOCKED_PARTS),
@@ -384,7 +398,8 @@ def verify_archive(path, *, extract_to=None):
         if archive.testzip() is not None:
             raise PackageError("archive CRC failed")
         manifest = json.loads(archive.read(f"{PREFIX}/{MANIFEST}"))
-        if manifest.get("schema") != "policycheck.release-bundle/v1" or manifest.get("profile") not in {"code", "full"}:
+        if (manifest.get("schema") != "policycheck.release-bundle/v1"
+                or manifest.get("profile") not in {"code", "public", "full"}):
             raise PackageError("unknown archive manifest")
         expected = [f"{PREFIX}/{row['path']}" for row in manifest["files"]] + [f"{PREFIX}/{MANIFEST}"]
         if len(set(expected)) != len(expected) or set(names) != set(expected):
@@ -436,11 +451,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     plan = commands.add_parser("plan", help="List safe portable files, without reading their content or creating a ZIP")
-    plan.add_argument("--profile", choices=("code", "full"), default="full")
+    plan.add_argument("--profile", choices=("code", "public", "full"), default="full")
     plan.add_argument("--root", type=Path, default=ROOT)
     build = commands.add_parser("build", help="Build a final ZIP only after report readiness gates pass")
     build.add_argument("--root", type=Path, default=ROOT)
-    build.add_argument("--name", default="PolicyCheck_Final_Reproduction.zip")
+    build.add_argument("--profile", choices=("public", "full"), default="full")
+    build.add_argument("--name", help="Defaults to Code_Evidence.zip (public) or PolicyCheck_Final_Reproduction.zip (full)")
     verify = commands.add_parser("verify", help="Recheck ZIP, optionally run actual offline tests after fresh extraction")
     verify.add_argument("archive", type=Path)
     verify.add_argument("--test-python", type=Path)
@@ -451,12 +467,13 @@ def main():
             required_sources(files)
             result = {"profile": args.profile, "files": files, "count": len(files), "historical_run_fixtures": 19}
         elif args.action == "build":
-            if Path(args.name).name != args.name or not args.name.endswith(".zip"):
+            name = args.name or ("Code_Evidence.zip" if args.profile == "public" else "PolicyCheck_Final_Reproduction.zip")
+            if Path(name).name != name or not name.endswith(".zip"):
                 raise PackageError("archive name must be a simple .zip filename")
             root = args.root.absolute()
-            files = collect_files(root)
-            verify_readiness(root, files)
-            result = write_archive(root, files, root / "final/dist" / args.name)
+            files = collect_files(root, args.profile)
+            verify_readiness(root, files, profile=args.profile)
+            result = write_archive(root, files, root / "final/dist" / name, profile=args.profile)
         else:
             result = fresh_tests(args.archive, args.test_python) if args.test_python else verify_archive(args.archive)
             receipt = args.archive.with_suffix(args.archive.suffix + ".verification.json")

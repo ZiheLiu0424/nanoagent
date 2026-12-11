@@ -1,45 +1,49 @@
 # PolicyCheck final project
 
-Author: Zihe Liu. NetID: **zl237**. The author confirmed on 2026-12-11 that this is an individual project.
+Author: **Zihe Liu**. NetID: **zl237**. Individual COMP 480/580 project.
+Final report deadline: **December 15, 2026, 11:59 p.m. America/Chicago**.
 
-Final report deadline: **2026-12-15 23:59 America/Chicago**.
+## Deliverables and requirements
 
-## Authoritative requirements
+`requirements-source.txt` preserves the user's supplied assignment. The final English report follows sections 0–9. **Only the report PDF goes to Canvas.** The code contribution uses the fork and upstream PR workflow; the public code/evidence archive also contains the Makefile, installation instructions, raw evidence and main-plot generator. Creating these files does not establish a Canvas submission.
 
-The final assignment supplied by the author requires a PDF with sections 0–9, including pre-improvement exploration of five tasks using different available models, deterministic validation, a specific efficiency hypothesis, varied data, numerical baseline comparisons with the same model, concrete harness changes, repeated measurements, per-task results, and a conclusion. Canvas receives only the report PDF. Code is submitted through a fork and upstream PR; a separately delivered code ZIP is permitted if that workflow does not work.
+- Complete evaluation source: https://github.com/ZiheLiu0424/nanoagent/tree/codex/policycheck-final-evaluation/docs/artifacts/policycheck_final
+- Core history example PR: https://github.com/RUSH-LAB/nanoagent/pull/62
+- Delivery metadata at the time this source/evidence snapshot was packaged: `report/project.json`. The later confirmed publication receipt and updated report metadata are retained in the local full bundle; use the PR link above for its live review status.
+- Reproduction commands and runtime limitations: `REPRODUCING.md`.
+- Archive selection, integrity and fresh-extraction checks: `tools/PACKAGING.md`.
 
-The source text is preserved in `requirements-source.txt`. The repository's general student guide is supplementary; where its instructions differ, the supplied final assignment takes precedence.
+The PR contributes an opt-in research example, with 49 standalone safety tests. It is not a rebuilt RUSH desktop feature. Complete task plugins, evaluation code, dataset and evidence are delivered separately. The five published milestone plugins remain unchanged at version 0.1.0.
 
-## Evidence boundaries
+## Completed primary experiment
 
-- The five milestone plugins and their published version 0.1.0 remain unchanged.
-- November milestone evidence remains under `../artifacts/`. It is historical evidence, not a newly executed final experiment.
-- There are five historical single-model successful runs, one per task. These do not establish multi-model performance, stability across repeated trials, or an efficiency improvement.
-- Any new experiment must retain actual prompts, inputs, model identifiers and settings, output, independent verifier verdict, cached/input/output token measurements, wall-clock latency, and failures.
-- Missing provider measurements are recorded as unavailable, never invented as zero. Provider prompt caching and our proposed application-level result reuse are different mechanisms.
+The unchanged NanoAgent task runner and a verified-result history wrapper were compared using the same actual RUSH model, `deepseek/deepseek-v4-flash-0731`, task inputs and model settings. The frozen protocol and four measurement/implementation files are preserved in `evidence/source-freeze-v2.json` and the primary collection's `protocol.json`.
 
-## Execution order
+The primary collection at `evidence/comparison/model_1-v2` contains **210 completed positions, 210 accepted outputs, 480 actual model calls and 50 independently reverified history hits**. It includes 25 paired four-request sequences (five tasks × five trials), plus one cold control per task and arm. Each matched sequence is A, A, A', A': initial and changed-input computation are included, and the cache starts empty. The 50% repeat rate is a declared synthetic workload, not an observed real-world rate. The five-task paired token reductions are approximately 50%; cold controls and timing variability are reported separately.
 
-1. Restore RUSH access; verify the installed app against the official latest release and identify the available model options.
-2. Run and preserve Task 0 using the unchanged harness on all five tasks and multiple available models, before implementing an improvement.
-3. Freeze the hypothesis and experimental protocol informed by exploration. A candidate is safe cross-request reuse of deterministic, independently verified results; this is not a claim that earlier runs repeated their tool calls.
-4. Implement a switchable harness change with explicit scope, invalidation and corruption controls.
-5. Run paired baseline/modified conditions with identical task inputs, model/version, settings and tool access. Include cold/unique, repeated and changed inputs, and repeat trials.
-6. Build tables and the main plot from retained records, report uncertainties and limitations, and produce and visually inspect the final English PDF.
-7. Prepare the fork/PR and reproducible code delivery, and verify their actual status separately from Canvas submission.
+Five fresh pre-improvement app runs are retained under `evidence/task0-app`. The observed RUSH workspace exposed one actual model. Those app measurements include outer routing and inner task agents and are not pooled with the later task-runner comparison.
 
-## Current checkpoint (2026-12-11)
+## Supplementary evidence and limitations
 
-- Zihe Liu, NetID zl237, individual project.
-- Current RUSH desktop release and authenticated account verified; official CLI login refreshed.
-- RUSH advertises one actual model: deepseek/deepseek-v4-flash-0731.
-- All five fresh Task 0 app runs passed before the history implementation; raw evidence is under evidence/task0-app.
-- Exact-input verified history, matched dataset and measurement CLI are implemented with offline safety tests.
-- Complete current NanoAgent source is installed in the RUSH Harness terminal. All five independent input verifiers pass its isolated-child preflight. A real baseline pilot passed with three model calls.
-- Formal paired comparisons and the final report are not yet complete. Pilot evidence is excluded from primary results.
-- The GitHub fork https://github.com/ZiheLiu0424/nanoagent and upstream draft PR https://github.com/RUSH-LAB/nanoagent/pull/62 exist. The PR contributes the reusable history module and standalone safety tests; the complete experiment and report are delivered separately as a reproducibility bundle. Final evaluation figures and review-ready status will be updated after the real collection is complete.
-- The separate final environment installed successfully from the declared source pins. Its complete offline suite passed 163 tests, and lint passed. The generated `uv.lock` records this reproduction environment; it is not a retroactive lock of historical experiment dependencies.
+A later, separately authorized `google/gemini-2.5-flash-lite` exploration used the independent OpenRouter environment on all five tasks. Its paired attempt stopped after **32 of 210 planned positions**, with no accepted task outputs or history hits. Retained failures include empty API responses, missing submissions and a local usage-rollback admission stop. This is an incomplete compatibility/reliability probe, not a second completed efficacy comparison or a second pre-improvement app model.
 
-## Authorized second model
+Session 01 interrupted one unfinished primary position; its raw events and known partial usage remain archived separately. Only that unfinished position was retried. Coverage trial t2 crosses sessions, so the report retains the primary n=5 results and a separate n=4 sensitivity analysis. Later session transitions occur at complete paired-sequence boundaries. Source/model/settings continuity is documented without claiming that all older transitive dependencies were byte-identical.
 
-The author approved an independent OpenRouter supplementary model, with combined API expenditure capped at USD 1. The dedicated direct-provider key must have a non-resetting USD 0.50 limit, and the original RUSH key is to be reduced to USD 0.50. Credentials are entered locally, never in report/code/chat. Direct-provider results will carry their actual environment and will not be represented as pre-improvement RUSH app observations.
+Unknown provider usage and costs remain unavailable, never zero. Provider prompt-cache tokens differ from application-level verified-result hits. Pilot/setup and initial instrumentation failures are retained outside the repaired v2 primary denominator. Final cumulative account observations are in `evidence/accounting-final.json`; they are not summed with earlier lagging readings or CLI session charges.
+
+## Reproduce without paid model calls
+
+From the delivered project root, install the pinned environment and run:
+
+```sh
+make -C final install
+make -C final test
+make -C final report \
+  PRIMARY_RUN=final/evidence/comparison/model_1-v2 \
+  SUPPLEMENTARY_RUN=final/evidence/supplementary/model_2-v2 \
+  INCOMPLETE_PROBE=final/evidence/comparison/model_2-v2
+```
+
+The code-only branch contains the bounded fixtures needed for offline tests. Download the complete public evidence bundle before regenerating all report results. Makefile targets never read model credentials or dispatch model calls. The analyzer checks complete primary coverage, raw call and usage records, unchanged input/plugin sources and fresh deterministic verdicts. The report builder checks all recorded source hashes again. New model collection requires separately authorized credentials and budget settings.
+
+The public archive excludes the final report PDF, private credentials, dependency environments and the full third-party runtime. The local full archive additionally contains the final PDF, its visual-review receipt and publication receipt. The separately pinned reproduction lockfile does not retroactively describe every historical experiment dependency.

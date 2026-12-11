@@ -500,12 +500,15 @@ def analyze(comparison_roots, task0_root, dataset_root, allow_partial=False, sup
     selected_protocols = [read(folder / "protocol.json") for folder in (*comparison_roots, *incomplete_probe_roots)]
     static_sources = audit_static_sources(dataset_root, ROOT / "plugins", selected_protocols)
     for relative in ("final/evidence/platform-capabilities.json", "final/evidence/runtime-source-comparison.json",
+                     "final/evidence/independent-audit.json",
                      "final/packaging/local-runtime-preflight.json", "final/evidence/terminal-setup/runtime-preflight.json",
                      "final/evidence/terminal-setup/direct-runtime-preflight.json",
                      "final/report/runtime-dependency-resolution.json"):
         if (ROOT / relative).exists():
             static_sources.append(file_record(ROOT / relative))
     for folder, pattern in ((ROOT / "final/evidence/terminal-setup", "*preflight.json"),
+                            (ROOT / "final/evidence/terminal-setup", "session-*-rebuild.json"),
+                            (ROOT / "final/evidence/terminal-setup", "*consecutive-mcp-check.json"),
                             (ROOT / "final/evidence/terminal-sessions", "session-*.json")):
         static_sources.extend(file_record(path) for path in sorted(folder.glob(pattern)))
     for relative in ("final/packaging/REBUILD_ENVIRONMENT.md", "final/packaging/rebuild-dependencies.txt"):
@@ -627,7 +630,7 @@ def plots(analysis, destination):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.spines.top": False,
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11.5, "axes.spines.top": False,
                          "axes.spines.right": False, "pdf.fonttype": 42})
     paths = []
     for model in analysis["models"]:
@@ -650,9 +653,9 @@ def plots(analysis, destination):
             axis.set_ylim(bottom=0)
             axis.grid(axis="y", alpha=0.18)
             axis.set_axisbelow(True)
-        axes[0].legend(frameon=False, fontsize=8)
+        axes[0].legend(frameon=False, fontsize=10)
         environment = analysis.get("environments", {}).get(model, "not_recorded")
-        figure.suptitle(f"{model} | {environment}\n50% repeat workload; means ± sample SD, n = 5 per task and arm", fontsize=10)
+        figure.suptitle(f"{model} | {environment}\n50% repeat workload; means ± sample SD, n = 5 per task and arm", fontsize=11)
         stem = "main-comparison-" + hashlib.sha256(model.encode()).hexdigest()[:8]
         for extension in ("png", "pdf"):
             path = destination / f"{stem}.{extension}"
