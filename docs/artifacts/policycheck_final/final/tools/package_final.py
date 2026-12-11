@@ -35,11 +35,14 @@ RECOVERY_CODE = {"README.md", "diagnose_transport.py", "diagnose_completion_prom
                  "tests/test_budget_recovery.py", "tests/test_audit_v3.py", "tests/compatibility_mcp_check.py"}
 RECOVERY_CODE |= {"v3/" + name for name in EXPERIMENT_NAMES}
 RECOVERY_PROOFS = {"source-freeze-v3.json", "submission-diagnosis.json", "runtime-preflight.json",
-                   "compatibility-mcp-check.json"}
-RECOVERY_RELEASE_PROOFS = {"independent-audit-v3.json", "accounting-v3-final.json"}
+                   "compatibility-mcp-check.json", "accounting-v3-final.json"}
+RECOVERY_RELEASE_PROOFS = {"independent-audit-v3.json"}
 V3_ROOT = "final/evidence/comparison/model_2-v3"
 V3_PILOT = "final/evidence/recovery/model_2-v3-pilot"
 V3_FREEZE = "final/evidence/recovery/source-freeze-v3.json"
+PILOT_ROOT_FIXTURES = {"protocol.json", "batch.json", "cost-ledger.json", "budget-observations.jsonl"}
+PILOT_TASK_FIXTURES = {"result.json", "supplementary.json", "input.json", "model-calls.json",
+                       "events.jsonl", "prompt.json"}
 SOURCE_EXTENSIONS = {".py", ".md", ".txt", ".json", ".jsonl", ".yaml", ".yml", ".toml",
                      ".lock", ".csv", ".sh", ".svg", ".css", ".js"}
 REPORT_CODE = {"README.md", "artifact-schema.md", "project.json", "requirements.txt", "test_analysis.py",
@@ -144,14 +147,12 @@ def allowed(value, profile="full"):
                 return True  # Bounded public proof used by offline audit tests.
             if len(parts) == 4 and path.name in RECOVERY_RELEASE_PROOFS:
                 return profile in {"public", "full"}
-            if value == V3_PILOT + "/protocol.json":
-                return True
-            if profile not in {"public", "full"} or parts[3:4] != ("model_2-v3-pilot",):
+            if parts[3:4] != ("model_2-v3-pilot",):
                 return False
             if len(parts) == 5:
-                return path.name in {"protocol.json", "batch.json", "cost-ledger.json", "budget-observations.jsonl"}
+                return path.name in PILOT_ROOT_FIXTURES
             return (len(parts) == 7 and parts[4] == "trial-01" and parts[5] in PLUGINS
-                    and path.name in EVIDENCE_FILES)
+                    and path.name in (EVIDENCE_FILES if profile in {"public", "full"} else PILOT_TASK_FIXTURES))
         # These bounded real records are required by the offline audit tests.
         # The complete 210-position primary collection remains release-only.
         code_fixture = (parts[2:4] in {("task0-app", "0.1.0"), ("comparison", "model_2-v2"),
@@ -283,7 +284,11 @@ def required_sources(files):
                  "final/experiment/openrouter_gateway.py", "final/datasets/manifest.json",
                  "final/datasets/oracle/answers.jsonl", "artifacts/evidence/summary.json"}
     required |= {"final/recovery/" + name for name in RECOVERY_CODE}
+    required |= {"final/evidence/recovery/" + name for name in RECOVERY_PROOFS}
+    required |= {V3_ROOT + "/protocol.json"}
+    required |= {V3_PILOT + "/" + name for name in PILOT_ROOT_FIXTURES}
     for plugin in PLUGINS:
+        required |= {f"{V3_PILOT}/trial-01/{plugin}/{name}" for name in PILOT_TASK_FIXTURES}
         required |= {f"plugins/{plugin}/{name}" for name in
                      ("nanoagent.yaml", "contract.py", "pyproject.toml", "uv.lock", ".env")}
         required.add(f"plugins/{plugin}/src/nanoagent_{plugin.replace('-', '_')}.egg-info/PKG-INFO")

@@ -1,0 +1,74 @@
+[
+  {
+    "index": 1,
+    "started_at": "2026-12-11T22:22:45.001403+00:00",
+    "usage": {
+      "prompt_tokens": 1421,
+      "completion_tokens": 455,
+      "total_tokens": 1876,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "error": null,
+    "request_sha256": "fa544f30e4d597dc5cab7b6222200977e5d90bb96672b8c6ec37472c3dc56493",
+    "response": {
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "tool_audit_evidence_pxCnyeyb5H4ak8Ows9fp",
+          "name": "audit_evidence",
+          "arguments": "{\"facts\":[{\"value\":\"100\",\"page\":1,\"key\":\"deductible\",\"quote\":\"deductible=100\",\"document_id\":\"policy\",\"fact_id\":\"ok\"},{\"value\":\"100\",\"key\":\"deductible\",\"page\":1,\"quote\":\"deductible=100\",\"document_id\":\"absent\",\"fact_id\":\"missing-doc\"},{\"value\":\"100\",\"page\":2,\"quote\":\"deductible=100\",\"key\":\"deductible\",\"document_id\":\"policy\",\"fact_id\":\"missing-page\"},{\"value\":\"100\",\"key\":\"deductible\",\"page\":1,\"quote\":\"\",\"fact_id\":\"no-quote\",\"document_id\":\"policy\"},{\"value\":\"100\",\"page\":1,\"key\":\"deductible\",\"quote\":\"deductible=101\",\"document_id\":\"policy\",\"fact_id\":\"invented\"},{\"page\":1,\"key\":\"limit\",\"document_id\":\"policy\",\"value\":\"100\",\"quote\":\"deductible=100\",\"fact_id\":\"wrong-key\"},{\"fact_id\":\"wrong-value\",\"key\":\"deductible\",\"document_id\":\"policy\",\"quote\":\"deductible=100\",\"value\":\"101\",\"page\":1},{\"key\":\"deductible\",\"page\":1,\"document_id\":\"policy\",\"fact_id\":\"prose\",\"value\":\"100\",\"quote\":\"Policy summary\"}],\"documents\":[{\"document_id\":\"policy\",\"pages\":[{\"page\":1,\"text\":\"deductible=100\\nlimit=900\\nPolicy summary\"}]}]}"
+        }
+      ]
+    },
+    "duration_s": 1.403739249915816,
+    "finished_at": "2026-12-11T22:22:46.405301+00:00"
+  },
+  {
+    "index": 2,
+    "started_at": "2026-12-11T22:22:46.669793+00:00",
+    "usage": {
+      "prompt_tokens": 2119,
+      "completion_tokens": 239,
+      "total_tokens": 2358,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "error": null,
+    "request_sha256": "3202fdd9961ef8a28dc88032c9a700b3a06f1875d559cd0d95e6b66ba3226b25",
+    "response": {
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "tool_submit_c6DVvNPmp8FmX5A3TmNb",
+          "name": "submit",
+          "arguments": "{\"supported_count\":1,\"rejected_count\":7,\"findings\":[{\"observed_values\":[\"100\"],\"fact_id\":\"ok\",\"status\":\"supported\"},{\"status\":\"missing_document\",\"fact_id\":\"missing-doc\",\"observed_values\":[]},{\"fact_id\":\"missing-page\",\"status\":\"missing_page\",\"observed_values\":[]},{\"observed_values\":[\"100\"],\"status\":\"missing_quote\",\"fact_id\":\"no-quote\"},{\"fact_id\":\"invented\",\"observed_values\":[\"100\"],\"status\":\"quote_mismatch\"},{\"fact_id\":\"wrong-key\",\"status\":\"key_mismatch\",\"observed_values\":[\"900\"]},{\"observed_values\":[\"100\"],\"status\":\"value_mismatch\",\"fact_id\":\"wrong-value\"},{\"observed_values\":[\"100\"],\"fact_id\":\"prose\",\"status\":\"malformed_quote\"}]}"
+        }
+      ]
+    },
+    "duration_s": 1.0599574169609696,
+    "finished_at": "2026-12-11T22:22:47.730006+00:00"
+  },
+  {
+    "index": 3,
+    "started_at": "2026-12-11T22:22:47.998950+00:00",
+    "usage": {
+      "prompt_tokens": 2372,
+      "completion_tokens": 2,
+      "total_tokens": 2374,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "error": null,
+    "request_sha256": "985d5785666fc0d4beed7ff76399e46a0d9b4eff8332afe4089d4a60553fc73f",
+    "response": {
+      "content": "Done.\n",
+      "tool_calls": []
+    },
+    "duration_s": 0.4777442499762401,
+    "finished_at": "2026-12-11T22:22:48.477171+00:00"
+  }
+]

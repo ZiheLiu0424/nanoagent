@@ -1,0 +1,150 @@
+{
+  "schema": "policycheck.baseline-evidence/v1",
+  "phase": "supplementary_baseline_post_implementation",
+  "mode": "nanoagent_shared_compatibility_prompt",
+  "case_id": "pc-evidence-audit",
+  "plugin": "pc-evidence-audit",
+  "task": "audit-evidence",
+  "trial": 1,
+  "started_at": "2026-12-11T22:22:44.542938+00:00",
+  "input_sha256": "c0572c72ca4511f937537b2298cb93be103899beae5762bf9a5d1268b2f2db1d",
+  "plugin_source_sha256": "1b62b5a23e1fc815c8e8c92640d16efb0a853b6986ca90489c13d235de9cdc22",
+  "settings": {
+    "temperature": 0,
+    "max_tokens": 16384,
+    "max_steps": 8,
+    "max_model_calls": 8,
+    "token_limit": 100000,
+    "request_timeout_s": 180,
+    "task_timeout_s": 120,
+    "wall_timeout_s": 600
+  },
+  "settings_sha256": "022649967240035c5a762abed84f28a3ab54566edd4c49256bb54ad9b8e20d53",
+  "model": "google/gemini-2.5-flash-lite",
+  "model_identity_source": "Explicit OpenRouter model ID checked against live /api/v1/models; response model field is not independently captured",
+  "execution_environment": "independent_openrouter_api",
+  "rush_attempt_id": null,
+  "success": true,
+  "failure_stage": null,
+  "failure": null,
+  "output": {
+    "supported_count": 1,
+    "rejected_count": 7,
+    "findings": [
+      {
+        "observed_values": [
+          "100"
+        ],
+        "fact_id": "ok",
+        "status": "supported"
+      },
+      {
+        "status": "missing_document",
+        "fact_id": "missing-doc",
+        "observed_values": []
+      },
+      {
+        "fact_id": "missing-page",
+        "status": "missing_page",
+        "observed_values": []
+      },
+      {
+        "observed_values": [
+          "100"
+        ],
+        "status": "missing_quote",
+        "fact_id": "no-quote"
+      },
+      {
+        "fact_id": "invented",
+        "observed_values": [
+          "100"
+        ],
+        "status": "quote_mismatch"
+      },
+      {
+        "fact_id": "wrong-key",
+        "status": "key_mismatch",
+        "observed_values": [
+          "900"
+        ]
+      },
+      {
+        "observed_values": [
+          "100"
+        ],
+        "status": "value_mismatch",
+        "fact_id": "wrong-value"
+      },
+      {
+        "observed_values": [
+          "100"
+        ],
+        "fact_id": "prose",
+        "status": "malformed_quote"
+      }
+    ]
+  },
+  "verdict": {
+    "valid": true,
+    "score": 1.0,
+    "message": "All source lines, field values, statuses, and counts verified",
+    "details": {}
+  },
+  "model_calls": 3,
+  "model_time_s": 2.9414409168530256,
+  "usage": {
+    "prompt_tokens": {
+      "value": 5912,
+      "known_sum": 5912,
+      "missing_calls": 0
+    },
+    "completion_tokens": {
+      "value": 696,
+      "known_sum": 696,
+      "missing_calls": 0
+    },
+    "total_tokens": {
+      "value": 6608,
+      "known_sum": 6608,
+      "missing_calls": 0
+    },
+    "cached_tokens": {
+      "value": 0,
+      "known_sum": 0,
+      "missing_calls": 0
+    },
+    "reasoning_tokens": {
+      "value": 0,
+      "known_sum": 0,
+      "missing_calls": 0
+    }
+  },
+  "wall_s": 4.079152457998134,
+  "runtime_cost_usd": null,
+  "cost_note": "Use the RUSH gateway accounting record; this client does not infer provider billing from static prices.",
+  "original_harness": {
+    "version": "0.7.0",
+    "selected_source_hashes": {
+      "core/agent.py": "467e422d27b03b9e2d1c2fbb8c78b74c335b94bcc44531674c64068e44e86308",
+      "plugin/tasks.py": "27adee21888e553090ae004716b6be27684bc9b25704218779785b9603be55f6",
+      "plugin/runtime.py": "5248ce523ff856b1ba9f1178514400d0d88eab1f94cddf0b874f36b9b1efe96c",
+      "plugin/verifier.py": "2212b5a2f37b5805d4b93a8efd06561a3d0e6c7f1f14e0237536c8a1448eda3c",
+      "runtime/model.py": "08ad5986b19c76bfe4722e6926ba6ed574b22622a54df9e058fccef7d33372ba",
+      "runtime/config.py": "86fc57cba4a76d56bab24b5f5fa975691000714dc92ea7a685e49dd729fb9f57",
+      "inference/providers.py": "e2ec7d3299514c4fb0da354219d52d4599334b7f7737fb570e588ac546d79022",
+      "inference/backends/sglang.py": "d13e1aadbea591c58fe04f7dab0c578257da4e81d39170162b41ee42ad048da4",
+      "profiler/__init__.py": "fc43e642787a4858664bdc34eace6837d2d5c354a5753936dd49825509caa0a7"
+    },
+    "selected_source_sha256": "1aaf0e71527189e29f8fd4d3689da00d6503e3ca76bc9740bae8412d6755264f"
+  },
+  "client_sha256": "e5d6c1112e689955a8105fb8f18a5681df4ae06a18d3e396e1e13a05630503ae",
+  "prompt_profile": {
+    "id": "gemini-explicit-submission-completion/v1",
+    "suffix": "\n\nExecution requirements: Include every required property in a tool call, including properties whose value is null. Copy the complete structured tool result into submit without omitting fields. If a tool reports an argument error, correct the arguments and call it again. After submit returns Submitted., respond with exactly Done. and make no further tool calls.",
+    "sha256": "ea5a452c5d76e632fab51d4752572ebda299544fd07485db0cb31800032ce54a"
+  },
+  "final_verification_observed_s": 0.0763732910854742,
+  "finished_at": "2026-12-11T22:22:48.622006+00:00",
+  "supplementary_timing": "after implementation; not historical Task 0"
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "index": 1,
+    "started_at": "2026-12-11T22:22:41.219642+00:00",
+    "usage": {
+      "prompt_tokens": 1222,
+      "completion_tokens": 299,
+      "total_tokens": 1521,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "error": null,
+    "request_sha256": "dcab41a5a75738ab681d94b3e897561389d40f435d5a2c8e8d9576e3ad7ac0d5",
+    "response": {
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "tool_reconcile_ledger_aAHC7Idk4OAq2AC7SRns",
+          "name": "reconcile_ledger",
+          "arguments": "{\"events\":[{\"event_id\":\"p1\",\"claim_id\":\"a\",\"amount_cents\":300,\"posted_on\":\"2026-11-01\",\"kind\":\"payment\",\"reverses_id\":\"\"},{\"posted_on\":\"2026-11-01\",\"reverses_id\":\"\",\"amount_cents\":300,\"event_id\":\"p1\",\"claim_id\":\"a\",\"kind\":\"payment\"},{\"reverses_id\":\"\",\"amount_cents\":200,\"claim_id\":\"a\",\"event_id\":\"p2\",\"posted_on\":\"2026-11-01\",\"kind\":\"payment\"},{\"event_id\":\"p3\",\"claim_id\":\"a\",\"kind\":\"payment\",\"posted_on\":\"2026-11-03\",\"amount_cents\":100,\"reverses_id\":\"\"}],\"claims\":[{\"claim_id\":\"a\",\"expected_cents\":1000},{\"claim_id\":\"b\",\"expected_cents\":0}],\"as_of\":\"2026-11-02\"}"
+        }
+      ]
+    },
+    "duration_s": 1.049026875058189,
+    "finished_at": "2026-12-11T22:22:42.268815+00:00"
+  },
+  {
+    "index": 2,
+    "started_at": "2026-12-11T22:22:42.709290+00:00",
+    "usage": {
+      "prompt_tokens": 1682,
+      "completion_tokens": 156,
+      "total_tokens": 1838,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "error": null,
+    "request_sha256": "84c3f80881ce0e36ca7a9ff65c13955a4f3324e83f06f56f29a190a4854d5a9d",
+    "response": {
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "tool_submit_XrX9zMI1XaRTK2wYuLA3",
+          "name": "submit",
+          "arguments": "{\"balances\":[{\"claim_id\":\"a\",\"included_event_ids\":[\"p1\",\"p2\"],\"paid_cents\":500,\"status\":\"underpaid\",\"excluded_event_ids\":[\"p3\"],\"balance_cents\":500,\"expected_cents\":1000,\"duplicate_event_ids\":[\"p1\"]},{\"excluded_event_ids\":[],\"duplicate_event_ids\":[],\"included_event_ids\":[],\"claim_id\":\"b\",\"balance_cents\":0,\"paid_cents\":0,\"status\":\"balanced\",\"expected_cents\":0}]}"
+        }
+      ]
+    },
+    "duration_s": 1.0440292080165818,
+    "finished_at": "2026-12-11T22:22:43.753671+00:00"
+  },
+  {
+    "index": 3,
+    "started_at": "2026-12-11T22:22:43.824878+00:00",
+    "usage": {
+      "prompt_tokens": 1852,
+      "completion_tokens": 2,
+      "total_tokens": 1854,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "error": null,
+    "request_sha256": "9638b614e537acac0cb96f61b911926d774b5179fffbae39602078356c3a469c",
+    "response": {
+      "content": "Done.\n",
+      "tool_calls": []
+    },
+    "duration_s": 0.5886534579331055,
+    "finished_at": "2026-12-11T22:22:44.413723+00:00"
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "index": 1,
+    "started_at": "2026-12-11T22:22:32.798393+00:00",
+    "usage": {
+      "prompt_tokens": 1991,
+      "completion_tokens": 476,
+      "total_tokens": 2467,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "error": null,
+    "request_sha256": "bea2032f76443d875ac5023e88d7226e9fd1c6f62425a74e80cb2e3fcad85212",
+    "response": {
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "tool_resolve_coverage_QXpu9oHTSyogpuzrrpSe",
+          "name": "resolve_coverage",
+          "arguments": "{\"endorsements\":[{\"overrides\":[{\"field\":\"deductible_cents\",\"value\":5000}],\"policy_id\":\"P\",\"effective_from\":\"2026-06-01\",\"endorsement_id\":\"e1\",\"category\":\"health\",\"effective_to\":\"2026-08-01\"},{\"effective_to\":null,\"overrides\":[{\"value\":120000,\"field\":\"limit_cents\"}],\"policy_id\":\"P\",\"category\":\"health\",\"endorsement_id\":\"e2\",\"effective_from\":\"2026-07-01\"}],\"policies\":[{\"effective_from\":\"2026-01-01\",\"category\":\"health\",\"effective_to\":\"2026-07-01\",\"terms\":{\"coinsurance_bps\":2000,\"deductible_cents\":10000,\"limit_cents\":100000},\"version_id\":\"v1\",\"policy_id\":\"P\"},{\"terms\":{\"deductible_cents\":20000,\"limit_cents\":200000,\"coinsurance_bps\":1500},\"policy_id\":\"P\",\"category\":\"health\",\"effective_from\":\"2026-07-01\",\"version_id\":\"v2\",\"effective_to\":null}],\"claims\":[{\"event_date\":\"2026-06-30\",\"policy_id\":\"P\",\"category\":\"health\",\"claim_id\":\"before\"},{\"category\":\"health\",\"event_date\":\"2026-07-01\",\"claim_id\":\"boundary\",\"policy_id\":\"P\"},{\"policy_id\":\"Q\",\"claim_id\":\"missing\",\"event_date\":\"2026-07-01\",\"category\":\"health\"}]}"
+        }
+      ]
+    },
+    "duration_s": 1.7505207910435274,
+    "finished_at": "2026-12-11T22:22:34.549204+00:00"
+  },
+  {
+    "index": 2,
+    "started_at": "2026-12-11T22:22:34.899481+00:00",
+    "usage": {
+      "prompt_tokens": 2692,
+      "completion_tokens": 248,
+      "total_tokens": 2940,
+      "cached_tokens": 1789,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "error": null,
+    "request_sha256": "b43a7ed64ffe3f3f762ebf0727d9c6e3f8066242bf5a876efe4f3c1b8935ea7c",
+    "response": {
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "tool_submit_ln4cbViFkubwjXWMr86W",
+          "name": "submit",
+          "arguments": "{\"resolutions\":[{\"conflicting_fields\":[],\"version_id\":\"v1\",\"endorsement_ids\":[\"e1\"],\"candidate_version_ids\":[\"v1\"],\"status\":\"selected\",\"claim_id\":\"before\",\"terms\":{\"coinsurance_bps\":2000,\"deductible_cents\":5000,\"limit_cents\":100000}},{\"status\":\"selected\",\"claim_id\":\"boundary\",\"version_id\":\"v2\",\"terms\":{\"deductible_cents\":5000,\"limit_cents\":120000,\"coinsurance_bps\":1500},\"conflicting_fields\":[],\"candidate_version_ids\":[\"v2\"],\"endorsement_ids\":[\"e1\",\"e2\"]},{\"candidate_version_ids\":[],\"terms\":null,\"status\":\"missing\",\"conflicting_fields\":[],\"version_id\":null,\"claim_id\":\"missing\",\"endorsement_ids\":[]}]}"
+        }
+      ]
+    },
+    "duration_s": 1.2955670000519603,
+    "finished_at": "2026-12-11T22:22:36.195462+00:00"
+  },
+  {
+    "index": 3,
+    "started_at": "2026-12-11T22:22:36.467243+00:00",
+    "usage": {
+      "prompt_tokens": 2942,
+      "completion_tokens": 2,
+      "total_tokens": 2944,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "error": null,
+    "request_sha256": "204ddd5f020e9f8dce7c74861c6be2f589759c8fbb8a06cb9fa5882c93c77b98",
+    "response": {
+      "content": "Done.\n",
+      "tool_calls": []
+    },
+    "duration_s": 0.6454137499677017,
+    "finished_at": "2026-12-11T22:22:37.112996+00:00"
+  }
+]

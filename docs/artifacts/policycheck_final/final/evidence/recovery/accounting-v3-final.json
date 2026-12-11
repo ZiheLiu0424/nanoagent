@@ -1,0 +1,21 @@
+{
+  "schema": "policycheck.accounting-snapshot/v1",
+  "checked_at": "2026-12-11T22:38:30.326386+00:00",
+  "direct": {
+    "usage": 0.18488486,
+    "limit": 0.5,
+    "limit_reset": null,
+    "remaining": 0.31511513999999996
+  },
+  "rush": {
+    "available": false,
+    "not_requeried": true,
+    "last_observation_at": "2026-12-11T19:53:33.484Z",
+    "last_observation": {
+      "available": false,
+      "http_status": 502
+    }
+  },
+  "prior_snapshot_sha256": "be9f35920749ff8d46b6300b36f07c99e6d95e4e429502d37f7abe7a8a78ef0d",
+  "note": "Latest direct-key cumulative observation after the complete v3 experiment. Not a settled invoice; do not add prior cumulative readings or phase deltas. RUSH was not queried again; its USD 0.50 non-resetting cap remains user-confirmed, with no new RUSH calls in this revision."
+}

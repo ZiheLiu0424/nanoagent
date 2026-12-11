@@ -1,0 +1,34 @@
+{
+  "nodes": [
+    {
+      "id": "amount",
+      "dependencies": [],
+      "input_fields": [
+        "claim",
+        "policy"
+      ],
+      "cached": true
+    },
+    {
+      "id": "balance",
+      "dependencies": [
+        "amount"
+      ],
+      "input_fields": [
+        "payments"
+      ],
+      "cached": true
+    },
+    {
+      "id": "report",
+      "dependencies": [
+        "balance"
+      ],
+      "input_fields": [],
+      "cached": true
+    }
+  ],
+  "changed_fields": [
+    "payments"
+  ]
+}

@@ -360,9 +360,61 @@ def test_recovery_allowlist_is_narrow_and_never_reads_raw_diagnostics(tmp_path, 
     for name in forbidden:
         assert not package.allowed(name, 'public')
         assert not package.allowed(name, 'full')
+        assert not package.allowed(name, 'code')
     assert not package.allowed(package.V3_ROOT + '/sequence/baseline/request-00/comparison.json', 'code')
     assert not package.allowed('final/evidence/recovery/independent-audit-v3.json', 'code')
     assert package.allowed(package.V3_ROOT + '/protocol.json', 'code')
+
+
+def test_code_profile_contains_complete_bounded_pilot_and_accounting_fixtures(tmp_path):
+    required = {'final/evidence/recovery/accounting-v3-final.json'}
+    required |= {package.V3_PILOT + '/' + name for name in
+                 ('protocol.json', 'batch.json', 'cost-ledger.json', 'budget-observations.jsonl')}
+    required |= {f'{package.V3_PILOT}/trial-01/{plugin}/{name}' for plugin in package.PLUGINS for name in
+                 ('result.json', 'supplementary.json', 'input.json', 'model-calls.json', 'events.jsonl', 'prompt.json')}
+    excluded = {package.V3_PILOT + '/trial-01/pc-coverage-timeline/' + name for name in
+                ('state.json', 'agent.json', 'runtime.log', 'workspace/data.json', 'history/value.json')}
+    excluded |= {'final/evidence/recovery/independent-audit-v3.json',
+                 package.V3_ROOT + '/sequence/baseline/request-00/result.json'}
+    for name in required | excluded:
+        put(tmp_path, name, b'{}')
+    assert set(package.collect_files(tmp_path, 'code')) == required
+
+
+def test_inventory_refuses_each_missing_pilot_or_accounting_fixture():
+    # A synthetic portable inventory: no real model records or package build.
+    files = {'final/' + name for name in package.TOP_FILES}
+    files |= {'final/experiment/' + name for name in package.EXPERIMENT_NAMES}
+    files |= {'final/recovery/' + name for name in package.RECOVERY_CODE}
+    files |= {'final/evidence/recovery/' + name for name in package.RECOVERY_PROOFS}
+    files |= {'final/datasets/manifest.json', 'final/datasets/oracle/answers.jsonl', 'artifacts/evidence/summary.json',
+              'final/evidence/comparison/model_1-v2/protocol.json',
+              'final/evidence/comparison/model_2-v2/protocol.json',
+              'final/evidence/comparison/model_2-v2/cost-ledger.json',
+              'final/evidence/interruptions/rush-session-01/interruption.json', package.V3_ROOT + '/protocol.json'}
+    fixtures = {'final/evidence/recovery/accounting-v3-final.json'}
+    fixtures |= {package.V3_PILOT + '/' + name for name in
+                 ('protocol.json', 'batch.json', 'cost-ledger.json', 'budget-observations.jsonl')}
+    for plugin in package.PLUGINS:
+        files |= {f'plugins/{plugin}/{name}' for name in
+                  ('nanoagent.yaml', 'contract.py', 'pyproject.toml', 'uv.lock', '.env')}
+        files.add(f'plugins/{plugin}/src/nanoagent_{plugin.replace("-", "_")}.egg-info/PKG-INFO')
+        files |= {f'artifacts/evidence/{plugin}/{name}' for name in
+                  ('summary.json', 'pytest.xml', 'pytest.log', 'mutations.json', 'source-sha256.json')}
+        files |= {f'artifacts/evidence/{plugin}/run-{i}.json' for i in range(package.RUN_COUNTS[plugin])}
+        files |= {f'final/evidence/task0-app/0.1.0/{plugin}/{name}' for name in
+                  ('input.json', 'session.json', 'events.jsonl', 'verification.json')}
+        fixtures |= {f'{package.V3_PILOT}/trial-01/{plugin}/{name}' for name in
+                     ('result.json', 'supplementary.json', 'input.json', 'model-calls.json', 'events.jsonl', 'prompt.json')}
+    for index in range(32):
+        files |= {f'final/evidence/comparison/model_2-v2/synthetic/request-{index}/{name}' for name in
+                  ('comparison.json', 'input.json', 'events.jsonl', 'model-calls.json', 'result.json')}
+    files |= fixtures
+    package.required_sources(files)
+    for missing in fixtures:
+        with pytest.raises(package.PackageError, match='required portable source/fixture missing') as failure:
+            package.required_sources(files - {missing})
+        assert missing in str(failure.value)
 
 
 def v3_fixture(root):

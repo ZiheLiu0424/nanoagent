@@ -74,9 +74,15 @@ Recovery source selection is an exact list, not a recursive inclusion rule:
 `diagnose_transport.py`, `diagnose_completion_prompt.py`, `audit_v3.py`, and the
 named offline recovery tests. Bounded code-profile proof consists of the v3
 formal/pilot protocols and the root recovery freeze, sanitized submission
-diagnosis, runtime preflight and compatibility-check receipts. The v3 formal
-request collection, pilot request traces, budget observations, independent
-final audit and final accounting remain public/full-only.
+diagnosis, runtime preflight, compatibility-check and final accounting receipts.
+The actual report tests also require the pilot batch, cost ledger, budget
+observations, and all five pilot task groups. Each code-profile task group is
+limited to `result.json`, `supplementary.json`, `input.json`, `model-calls.json`,
+`events.jsonl`, and `prompt.json`; the inventory gate requires every one of
+these bounded fixtures. This preserves the real-data tests in a fresh source
+checkout. Pilot workspaces, caches, state and runtime logs are not added to the
+code profile. The v3 formal request collection and its budget observations,
+independent final audit, final analysis and figures remain public/full-only.
 
 `final/evidence/recovery/model_2-diagnostic-01/` and
 `model_2-diagnostic-02/` contain unreviewed original provider diagnostics with

@@ -1,0 +1,74 @@
+[
+  {
+    "index": 1,
+    "started_at": "2026-12-11T22:22:49.108812+00:00",
+    "usage": {
+      "prompt_tokens": 751,
+      "completion_tokens": 98,
+      "total_tokens": 849,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "error": null,
+    "request_sha256": "760c2e3fca30805afc9be7d0b429add65b67c6d9275737481f268edc03c79945",
+    "response": {
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "tool_compute_recheck_plan_n6ym6ukNgj3xud3nhM0y",
+          "name": "compute_recheck_plan",
+          "arguments": "{\"changed_fields\":[\"payments\"],\"nodes\":[{\"dependencies\":[],\"id\":\"amount\",\"cached\":true,\"input_fields\":[\"claim\",\"policy\"]},{\"id\":\"balance\",\"dependencies\":[\"amount\"],\"cached\":true,\"input_fields\":[\"payments\"]},{\"cached\":true,\"dependencies\":[\"balance\"],\"id\":\"report\",\"input_fields\":[]}]}"
+        }
+      ]
+    },
+    "duration_s": 0.6764372499892488,
+    "finished_at": "2026-12-11T22:22:49.785407+00:00"
+  },
+  {
+    "index": 2,
+    "started_at": "2026-12-11T22:22:50.101170+00:00",
+    "usage": {
+      "prompt_tokens": 894,
+      "completion_tokens": 35,
+      "total_tokens": 929,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "error": null,
+    "request_sha256": "101e1b7d7eca912a126622a21ac937107c5059587c907a5de4df2614445ebe3d",
+    "response": {
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "tool_submit_PVeJTLpbCKV87BQ51W8P",
+          "name": "submit",
+          "arguments": "{\"execution_order\":[\"balance\",\"report\"],\"reused_ids\":[\"amount\"],\"rerun_ids\":[\"balance\",\"report\"]}"
+        }
+      ]
+    },
+    "duration_s": 0.529503958998248,
+    "finished_at": "2026-12-11T22:22:50.630894+00:00"
+  },
+  {
+    "index": 3,
+    "started_at": "2026-12-11T22:22:50.699399+00:00",
+    "usage": {
+      "prompt_tokens": 943,
+      "completion_tokens": 2,
+      "total_tokens": 945,
+      "cached_tokens": 721,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "error": null,
+    "request_sha256": "c5d81d32bc00e3a4532e49c76accea39da257831dcf909e6e066d06eb25aff25",
+    "response": {
+      "content": "Done.\n",
+      "tool_calls": []
+    },
+    "duration_s": 0.39516533294226974,
+    "finished_at": "2026-12-11T22:22:51.094851+00:00"
+  }
+]

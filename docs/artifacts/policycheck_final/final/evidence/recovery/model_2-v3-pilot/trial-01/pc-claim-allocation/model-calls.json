@@ -1,0 +1,74 @@
+[
+  {
+    "index": 1,
+    "started_at": "2026-12-11T22:22:37.779611+00:00",
+    "usage": {
+      "prompt_tokens": 1248,
+      "completion_tokens": 246,
+      "total_tokens": 1494,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "error": null,
+    "request_sha256": "923c2685c8b37c64a81c5dbde452a3c7b1f8e107658cb796105721d76adea480",
+    "response": {
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "tool_allocate_claims_LTZ93ERfuwbHG3UE3TOW",
+          "name": "allocate_claims",
+          "arguments": "{\"claims\":[{\"claim_id\":\"health\",\"line_items\":[{\"allowed_cents\":18000,\"line_id\":\"visit\",\"billed_cents\":20000},{\"line_id\":\"lab\",\"allowed_cents\":2000,\"billed_cents\":5000}],\"deductible_used_cents\":6000,\"coinsurance_bps\":2000,\"limit_cents\":10000,\"category\":\"health\",\"deductible_cents\":10000},{\"claim_id\":\"auto\",\"line_items\":[{\"line_id\":\"repair\",\"allowed_cents\":20000,\"billed_cents\":25000}],\"category\":\"auto\",\"deductible_used_cents\":0,\"deductible_cents\":5000,\"limit_cents\":50000,\"coinsurance_bps\":0}]}"
+        }
+      ]
+    },
+    "duration_s": 1.0431871670298278,
+    "finished_at": "2026-12-11T22:22:38.822957+00:00"
+  },
+  {
+    "index": 2,
+    "started_at": "2026-12-11T22:22:39.093844+00:00",
+    "usage": {
+      "prompt_tokens": 1755,
+      "completion_tokens": 259,
+      "total_tokens": 2014,
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "error": null,
+    "request_sha256": "ccdaeff7a3de8de1a67b74a1434caafb97a19d05e59b8cc95713459228398e15",
+    "response": {
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "tool_submit_4KU0v9hXXkegqzJL6L6z",
+          "name": "submit",
+          "arguments": "{\"allocations\":[{\"limit_reduction_cents\":2800,\"coinsurance_cents\":3200,\"insurer_cents\":10000,\"allowed_cents\":20000,\"insurer_before_limit_cents\":12800,\"claim_id\":\"health\",\"deductible_share_cents\":4000,\"remaining_deductible_cents\":4000,\"patient_cents\":10000,\"billed_cents\":25000},{\"patient_cents\":5000,\"insurer_before_limit_cents\":15000,\"limit_reduction_cents\":0,\"coinsurance_cents\":0,\"claim_id\":\"auto\",\"remaining_deductible_cents\":5000,\"insurer_cents\":15000,\"allowed_cents\":20000,\"deductible_share_cents\":5000,\"billed_cents\":25000}]}"
+        }
+      ]
+    },
+    "duration_s": 0.9906074580503628,
+    "finished_at": "2026-12-11T22:22:40.084737+00:00"
+  },
+  {
+    "index": 3,
+    "started_at": "2026-12-11T22:22:40.156229+00:00",
+    "usage": {
+      "prompt_tokens": 2028,
+      "completion_tokens": 2,
+      "total_tokens": 2030,
+      "cached_tokens": 854,
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 0
+    },
+    "error": null,
+    "request_sha256": "32450321721d900b1294360b8deea389b09953620d78153f642c1a463e4693aa",
+    "response": {
+      "content": "Done.\n",
+      "tool_calls": []
+    },
+    "duration_s": 0.4551844160305336,
+    "finished_at": "2026-12-11T22:22:40.611644+00:00"
+  }
+]

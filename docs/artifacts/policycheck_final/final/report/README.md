@@ -7,18 +7,19 @@ The code is prepared for actual `comparison.py` evidence, not expected outputs. 
 Run after the owner supplies the real completed comparison directory:
 
 ```bash
-.venv/bin/python final/tools/analyze_results.py \
+final/.venv/bin/python final/tools/analyze_results.py \
   --comparison-root final/evidence/ACTUAL_COMPLETED_RUN
-.venv/bin/python final/tools/build_final_report.py
+final/.venv/bin/python final/tools/build_final_report.py
 ```
 
-Use another `--comparison-root` only for an independently completed collection from a different real model. Duplicate collections of the same model are rejected rather than silently pooled. The analyzer evaluates completeness only for genuinely selected model slots; the planned second slot is not invented as a result. `--allow-partial --no-plots` permits diagnostic analysis of an unfinished collection, but the final PDF builder refuses incomplete analysis.
+Use another `--comparison-root` only for an independently completed collection from a different real model. Duplicate completed collections of the same model are rejected rather than silently pooled. A distinct old incomplete collection may coexist under its collection path and protocol SHA; it never enters the new completed denominator. The analyzer evaluates completeness only for genuinely selected model slots; the planned second slot is not invented as a result. `--allow-partial --no-plots` permits diagnostic analysis of an unfinished collection, but the final PDF builder refuses incomplete analysis.
 
-The actual second-model attempt stopped early and must instead use `--incomplete-probe-root final/evidence/comparison/model_2-v2`. This audits all observed requests against its original 210-position plan, reports unexecuted positions, retains failures and cost-ledger observations, and writes a separate `incomplete-probe-requests.csv`. It never enters primary plots, primary aggregates or their completeness condition. The retained 32 positions are a reliability/compatibility probe, not a successful second-model five-task comparison. After the primary collection is complete, the intended command is:
+The original second-model attempt stopped early and must use `--incomplete-probe-root final/evidence/comparison/model_2-v2`. This audits all observed requests against its original 210-position plan, reports unexecuted positions, retains failures and cost-ledger observations, and writes a separate `incomplete-probe-requests.csv`. It never enters primary plots, primary aggregates or their completeness condition. The retained 32 positions are a reliability/compatibility probe, not a successful second-model five-task comparison. The new compatibility collection `model_2-v3` completes all 210 positions separately, with 172 successes and 38 retained failures. To reproduce both complete comparisons and the historical probe, use:
 
 ```sh
-.venv/bin/python final/tools/analyze_results.py \
+final/.venv/bin/python final/tools/analyze_results.py \
   --comparison-root final/evidence/comparison/model_1-v2 \
+  --comparison-root final/evidence/comparison/model_2-v3 \
   --supplementary-root final/evidence/supplementary/model_2-v2 \
   --incomplete-probe-root final/evidence/comparison/model_2-v2
 ```
@@ -27,7 +28,7 @@ Use `--supplementary-root <actual-baseline-result-directory>` for later direct-p
 
 Direct-provider `wall_s` includes the GET `/key` budget-admission request before each actual model dispatch. Both arms use the same guard when they dispatch a model. Verified history hits dispatch no model and skip this admission check; saved wall time therefore includes avoided budget-check overhead, not solely avoided model inference. The separate `model_time_s` diagnostic excludes admission, and individual admission durations remain in `measurement.admission.checked` events.
 
-Account reporting prefers the actual `final/evidence/accounting-final.json` if present, otherwise the retained midpoint observation. Its as-of cumulative direct usage is displayed separately from RUSH's availability/unknown amount. The earlier probe cost ledger remains unchanged and is called only that ledger's last observation, not the latest account-wide amount. The report never adds stage deltas to a cumulative reading or converts token counts into an invoice.
+For the compatibility revision, account reporting prefers `final/evidence/recovery/accounting-v3-final.json`; otherwise it uses the actual older final snapshot or retained midpoint observation. The new snapshot explicitly records that RUSH was not queried again. Its as-of cumulative direct usage is displayed separately from RUSH's availability/unknown amount. The earlier probe cost ledger remains unchanged and is called only that ledger's last observation, not the latest account-wide amount. The report never adds stage deltas to a cumulative reading or converts token counts into an invoice.
 
 `project.json` supplies confirmed authorship, actual code/PR delivery URLs, pilot limitations and retained final review prompts. It separately records `pull_request_status`, `pull_request_scope`, `reproduction_url` and `reproduction_status`. PR 62 covers the core harness examples; it does not itself contain the complete dataset/evidence/report package. A null reproduction URL is deliberate and must be updated only from a real release/upload receipt. The original validator-creation prompts were not preserved, so the report discloses this and distinguishes the retained final review prompt from an invented historical record.
 
@@ -45,4 +46,4 @@ Analysis requires the project's NanoAgent dependency for independent re-verifica
 
 After generation, render every page and inspect page boundaries, tables, the actual-data figure and exact prompt appendices. Only then may the PDF be described as final and visually verified. Neither report generation nor a PR receipt establishes Canvas submission.
 
-The report body follows rubric 0-9 and keeps the main numerical comparison, five task-specific discussions and session sensitivity visible. Full validator-review/evaluation prompts are in Appendix B; interruption/recovery details, dependency provenance, pilots and as-of accounting are in Appendix E; detailed incomplete second-model diagnostics are in Appendix F. The body retains a clear second-model failure summary rather than hiding the limitation. The finished PDF is local for Canvas; public delivery is the separate code/evidence ZIP and does not imply public hosting of the report PDF.
+The report body follows rubric 0-9 and keeps the main numerical comparison, five task-specific discussions for each model and session sensitivity visible. Full validator-review/evaluation prompts are in Appendix B; interruption/recovery details, dependency provenance, pilots and as-of accounting are in Appendix E; detailed incomplete second-model diagnostics are in Appendix F. The body retains all 38 failures in the new Gemini collection, including two failed ledger cold controls, and a separate explanation of the original 32-position interruption. Both v3 arms share the same compatibility prompt; cross-model prompt and runtime differences are explicitly disclosed. The finished PDF is local for Canvas; public delivery is the separate code/evidence ZIP and does not imply public hosting of the report PDF.
