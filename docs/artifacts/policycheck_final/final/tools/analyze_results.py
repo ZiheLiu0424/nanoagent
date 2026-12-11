@@ -860,8 +860,8 @@ def plots(analysis, destination):
         groups = sorted([g for g in analysis["groups"] if g["model"] == model and g["kind"] == "matched"],
                         key=lambda g: list(PLUGIN_LABELS).index(g["plugin"]))
         figure, axes = plt.subplots(1, 2, figsize=(10.6, 4.2), constrained_layout=True)
-        baseline_label = ("Baseline (shared compat. prompt)" if any(p["model"] == model and p.get("prompt_profile")
-                                                                  for p in analysis["protocols"]) else "Original NanoAgent")
+        has_compatibility_profile = any(p["model"] == model and p.get("prompt_profile") for p in analysis["protocols"])
+        baseline_label = "Baseline (shared compat. prompt)" if has_compatibility_profile else "Original NanoAgent"
         arm_styles = ((-0.19, "baseline", "#6B7E94", baseline_label),
                       (0.19, "modified", "#218A85", "Verified-result reuse"))
         for axis, metric, title in zip(axes, ("total_tokens", "wall_s"),
@@ -877,6 +877,8 @@ def plots(analysis, destination):
             axis.set_xticks(range(len(groups)), [PLUGIN_LABELS[g["plugin"]] for g in groups])
             axis.set_title(title, loc="left", weight="bold")
             axis.set_ylim(bottom=0)
+            if metric == "total_tokens" and has_compatibility_profile:
+                axis.set_ylim(top=axis.get_ylim()[1] * 1.25)
             axis.grid(axis="y", alpha=0.18)
             axis.set_axisbelow(True)
         axes[0].legend(handles=[Patch(facecolor=color, label=label) for _, _, color, label in arm_styles],

@@ -184,7 +184,8 @@ def test_accounting_text_does_not_imply_rush_was_queried_again():
     assert "The RUSH accounting query returned" not in note
 
 
-def test_plot_legends_survive_missing_first_task_tokens(tmp_path, monkeypatch):
+@pytest.mark.parametrize("compatibility", [False, True])
+def test_plot_legends_survive_missing_first_task_tokens(tmp_path, monkeypatch, compatibility):
     # Unit-only figure data, never experimental evidence or a final-report artifact.
     from matplotlib.figure import Figure
 
@@ -197,14 +198,17 @@ def test_plot_legends_survive_missing_first_task_tokens(tmp_path, monkeypatch):
     def inspect_figure(figure, path, **kwargs):
         figures.append({"legend": [t.get_text() for t in figure.axes[0].get_legend().get_texts()],
                         "na": [t.get_text() for t in figure.axes[0].texts],
-                        "actual_bars": len(figure.axes[0].patches)})
+                        "actual_bars": len(figure.axes[0].patches),
+                        "token_top": figure.axes[0].get_ylim()[1], "data_top": figure.axes[0].dataLim.ymax})
     monkeypatch.setattr(Figure, "savefig", inspect_figure)
     A.plots({"models": ["unit-model"], "groups": groups,
-             "protocols": [{"model": "unit-model", "prompt_profile": {"id": "unit"}}]}, tmp_path)
+             "protocols": [{"model": "unit-model", "prompt_profile": {"id": "unit"} if compatibility else None}]}, tmp_path)
     assert len(figures) == 2  # Both PNG and standalone PDF retain the same complete legend.
     for figure in figures:
-        assert figure["legend"] == ["Baseline (shared compat. prompt)", "Verified-result reuse"]
+        baseline_label = "Baseline (shared compat. prompt)" if compatibility else "Original NanoAgent"
+        assert figure["legend"] == [baseline_label, "Verified-result reuse"]
         assert figure["na"] == ["N/A", "N/A"] and figure["actual_bars"] == 2
+        assert bool(figure["token_top"] >= figure["data_top"] * 1.25) is compatibility
 
 
 def test_final_builder_refuses_partial_or_empty_analysis():
