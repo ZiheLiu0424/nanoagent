@@ -90,6 +90,7 @@ def check_analysis(analysis):
 def build(analysis_path, metadata_path, output):
     from reportlab.lib import colors
     from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+    from reportlab.lib.utils import ImageReader
     from reportlab.platypus import (
         Image,
         LongTable,
@@ -368,10 +369,8 @@ def build(analysis_path, metadata_path, output):
                        and hashlib.sha256(model.encode()).hexdigest()[:8] in f), None)
         if figure is None or not figure.exists():
             raise ValueError("the final report requires a real-data main plot")
-        figure_image = Image(str(figure))
-        figure_image.drawWidth = 528
-        figure_image.drawHeight = 528 * figure_image.imageHeight / figure_image.imageWidth
-        story.append(figure_image)
+        image_width, image_height = ImageReader(str(figure)).getSize()
+        story.append(Image(str(figure), width=528, height=528 * image_height / image_width))
         p("Figure 1. Complete four-request sequence totals, including initial computation and all primary-position failures. "
           "Bars are means and error bars are sample standard deviations across five trials per task and arm. "
           "The repeat workload is 50%; these are not cold-only speedups.", "SmallFinal")
