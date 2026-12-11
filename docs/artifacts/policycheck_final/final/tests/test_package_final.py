@@ -267,6 +267,7 @@ def ready_public_fixture(root):
 
 def test_public_readiness_retains_source_and_frozen_hash_gates_without_a_pdf(tmp_path, monkeypatch):
     monkeypatch.setattr(package, "required_sources", lambda _: None)
+    monkeypatch.setattr(package, "verify_v3_readiness", lambda *_: None)
     files = ready_public_fixture(tmp_path)
     package.verify_readiness(tmp_path, files, profile="public")
     with pytest.raises(package.PackageError, match="source is absent"):
@@ -286,6 +287,7 @@ def test_full_readiness_still_requires_actual_pdf_hash_and_visual_review(tmp_pat
     from pypdf import PdfWriter
 
     monkeypatch.setattr(package, "required_sources", lambda _: None)
+    monkeypatch.setattr(package, "verify_v3_readiness", lambda *_: None)
     ready_public_fixture(tmp_path)
     pdf = tmp_path / "final/report/Project_Final_Report.pdf"
     writer = PdfWriter()
@@ -330,3 +332,255 @@ def test_same_root_dist_is_never_recursively_selected(tmp_path):
     put(tmp_path, "final/README.md")
     package.write_archive(tmp_path, ["final/README.md"], tmp_path / "final/dist/bundle.zip")
     assert package.collect_files(tmp_path) == ["final/README.md"]
+
+
+def test_recovery_allowlist_is_narrow_and_never_reads_raw_diagnostics(tmp_path, monkeypatch):
+    wanted = ['final/recovery/' + name for name in package.RECOVERY_CODE]
+    wanted += ['final/evidence/recovery/' + name for name in package.RECOVERY_PROOFS | package.RECOVERY_RELEASE_PROOFS]
+    wanted += [package.V3_ROOT + '/sequence/baseline/request-00/comparison.json',
+               package.V3_ROOT + '/budget-observations.jsonl', package.V3_PILOT + '/budget-observations.jsonl',
+               package.V3_PILOT + '/trial-01/pc-coverage-timeline/result.json']
+    for name in wanted:
+        put(tmp_path, name, b'{}')
+    forbidden = ['final/evidence/recovery/model_2-diagnostic-01/probe-0.json',
+                 'final/evidence/recovery/model_2-diagnostic-01/protocol.json',
+                 'final/evidence/recovery/model_2-diagnostic-02/cost-ledger.json',
+                 'final/evidence/recovery/unrelated/result.json', 'final/recovery/private.py',
+                 'final/evidence/recovery/model_2-v3-pilot/trial-02/pc-coverage-timeline/result.json']
+    for name in forbidden:
+        put(tmp_path, name, b'not public')
+    original = Path.read_bytes
+
+    def guarded(path):
+        assert path.relative_to(tmp_path).as_posix() not in forbidden
+        return original(path)
+
+    monkeypatch.setattr(Path, 'read_bytes', guarded)
+    assert package.collect_files(tmp_path, 'public') == sorted(wanted)
+    for name in forbidden:
+        assert not package.allowed(name, 'public')
+        assert not package.allowed(name, 'full')
+    assert not package.allowed(package.V3_ROOT + '/sequence/baseline/request-00/comparison.json', 'code')
+    assert not package.allowed('final/evidence/recovery/independent-audit-v3.json', 'code')
+    assert package.allowed(package.V3_ROOT + '/protocol.json', 'code')
+
+
+def v3_fixture(root):
+    """Synthetic protocol/files only; these are never used as experimental results."""
+    def save(name, value):
+        return put(root, name, package.json_bytes(value))
+
+    def canonical(value):
+        return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
+
+    profile = {'id': 'synthetic-compatibility/v1', 'suffix': '\n\nSynthetic completion instruction.'}
+    profile['sha256'] = package.digest(profile['suffix'].encode())
+    for name in package.EXPERIMENT_NAMES:
+        content = '# synthetic frozen fixture\n'
+        if name == 'baseline.py':
+            content += f'COMPATIBILITY_SUFFIX = {profile["suffix"]!r}\nPROMPT_PROFILE = {{"id": {profile["id"]!r}}}\n'
+        put(root, 'final/recovery/v3/' + name, content.encode())
+    source = {name: package.digest((root / 'final/recovery/v3' / name).read_bytes())
+              for name in package.EXPERIMENT_NAMES}
+    old_freeze = save('final/evidence/source-freeze-v2.json', {'source': {'old.py': '0' * 64}})
+    settings_file = save('final/experiment/exploration.json', {'settings': {'max_tokens': 8}})
+    settings = {'max_tokens': 8}
+    cases, controls, paired, cold = [], [], [], []
+    for plugin in package.PLUGINS:
+        for trial in range(5):
+            pair = []
+            for variant in ('A', 'changed'):
+                case_id = f'{plugin}.{trial}.{variant}'
+                cases.append({'case_id': case_id, 'plugin': plugin, 'task': 'synthetic-task',
+                              'family': 'synthetic', 'arguments': {'value': case_id}})
+                pair.append(case_id)
+            paired.append({'model_slot': 'model_2', 'sequence_id': f'model_2.{plugin}.t{trial}',
+                           'trial': trial, 'case_ids': [pair[0], pair[0], pair[1], pair[1]],
+                           'roles': ['cold', 'exact_repeat', 'changed', 'changed_repeat']})
+        case_id = plugin + '.control'
+        controls.append({'case_id': case_id, 'plugin': plugin, 'task': 'synthetic-task',
+                         'family': 'synthetic', 'arguments': {'value': case_id}})
+        cold.append({'model_slot': 'model_2', 'sequence_id': f'model_2.{plugin}.control',
+                     'case_ids': [case_id], 'roles': ['fresh']})
+    plan = {'paired_sequences': paired, 'zero_repeat_controls': cold}
+    for name, values in [('evaluation.jsonl', cases), ('controls.jsonl', controls)]:
+        put(root, 'final/datasets/' + name, b'\n'.join(canonical(value) for value in values) + b'\n')
+    save('final/datasets/plan.json', plan)
+    dataset_files = {name: {'sha256': package.digest((root / 'final/datasets' / name).read_bytes()),
+                            'bytes': (root / 'final/datasets' / name).stat().st_size}
+                     for name in ['evaluation.jsonl', 'controls.jsonl', 'plan.json']}
+    manifest = save('final/datasets/manifest.json', {'files': dataset_files})
+    preflight = save('final/evidence/recovery/runtime-preflight.json', {'success': True, 'model_calls': 0})
+    mechanics = save('final/evidence/recovery/compatibility-mcp-check.json',
+                     {'success': True, 'real_provider_calls': 0, 'real_mcp': True, 'real_independent_verifier': True})
+    common = {'prompt_profile': profile, 'settings': settings, 'model': 'google/gemini-2.5-flash-lite',
+              'execution_environment': 'independent_openrouter_api', 'original_harness': {'version': 'synthetic'}}
+    pilot_cases = [{'case_id': plugin, 'plugin': plugin, 'arguments': {'pilot': plugin}} for plugin in package.PLUGINS]
+    pilot_path = save(package.V3_PILOT + '/protocol.json',
+                      {**common, 'source_files': source, 'config_sha256': package.digest(settings_file.read_bytes()),
+                       'cases': pilot_cases})
+    for case in pilot_cases:
+        folder = package.V3_PILOT + '/trial-01/' + case['case_id']
+        result = {**common, 'success': False, 'failure_stage': 'model_request', 'model_calls': 0}
+        save(folder + '/result.json', result)
+        save(folder + '/supplementary.json', result)
+        save(folder + '/input.json', case['arguments'])
+        save(folder + '/model-calls.json', [])
+        put(root, folder + '/events.jsonl', b'')
+        save(folder + '/prompt.json', {'system': 'Synthetic prompt' + profile['suffix']})
+    protocol = {**common, 'model_slot': 'model_2', 'dataset_files': dataset_files,
+                'dataset_manifest_sha256': package.digest(manifest.read_bytes()), 'plan_sha256': package.digest(canonical(plan)),
+                'controller_sha256': source['comparison.py'], 'baseline_sha256': source['baseline.py'],
+                'history_sha256': source['history.py'], 'independent_gateway_sha256': source['openrouter_gateway.py'],
+                'sources': {plugin: '7' * 64 for plugin in package.PLUGINS}}
+    save(package.V3_ROOT + '/protocol.json', protocol)
+    save(package.V3_FREEZE, {'schema': 'policycheck.source-freeze/v3', 'source_root': 'final/recovery/v3',
+                           'source': source, 'prompt_profile': profile, 'dataset_files': dataset_files,
+                           'dataset_manifest_sha256': protocol['dataset_manifest_sha256'],
+                           'settings_file': 'final/experiment/exploration.json',
+                           'settings_file_sha256': package.digest(settings_file.read_bytes()),
+                           'pilot_protocol_sha256': package.digest(pilot_path.read_bytes()),
+                           'compatibility_check_sha256': package.digest(mechanics.read_bytes()),
+                           'runtime_preflight_sha256': package.digest(preflight.read_bytes()),
+                           'old_v2_freeze_sha256': package.digest(old_freeze.read_bytes())})
+    lookup = {case['case_id']: case for case in cases + controls}
+    records = []
+    for kind, sequences in [('matched', paired), ('zero_repeat', cold)]:
+        for sequence in sequences:
+            for arm in ('baseline', 'modified'):
+                for index, case_id in enumerate(sequence['case_ids']):
+                    case = lookup[case_id]
+                    folder = f'{package.V3_ROOT}/{sequence["sequence_id"]}/{arm}/request-{index:02d}'
+                    record = {**common, 'sequence_id': sequence['sequence_id'], 'sequence_kind': kind, 'arm': arm,
+                              'request_index': index, 'case_id': case_id, 'plugin': case['plugin'], 'task': case['task'],
+                              'trial': sequence.get('trial', 0), 'request_role': sequence['roles'][index], 'family': case['family'],
+                              'plugin_source_sha256': '7' * 64, 'input_sha256': package.digest(canonical(case['arguments'])),
+                              'settings_sha256': package.digest(canonical(settings)), 'success': False,
+                              'failure_stage': 'model_request', 'history_hit': False, 'model_calls': 0,
+                              'output': None, 'verdict': None, 'usage': {}}
+                    save(folder + '/comparison.json', record)
+                    save(folder + '/result.json', record)
+                    save(folder + '/input.json', case['arguments'])
+                    save(folder + '/model-calls.json', [])
+                    put(root, folder + '/events.jsonl', b'')
+                    save(folder + '/prompt.json', {'system': 'Synthetic prompt' + profile['suffix']})
+                    records.append({'evidence_path': folder + '/comparison.json'})
+    analysis = {'request_count': 420, 'requests': records + [{'evidence_path': 'old-collection'}] * 210,
+                'sources': [{'path': item['evidence_path']} for item in records] + [{'path': package.V3_ROOT + '/protocol.json'}]}
+    return package.collect_files(root, 'public'), analysis
+
+
+def test_v3_readiness_requires_complete_identity_but_allows_recorded_failures(tmp_path):
+    files, analysis = v3_fixture(tmp_path)
+    package.verify_v3_readiness(tmp_path, files, analysis)
+    assert sum(name.endswith('/comparison.json') for name in files) == 210
+    assert not any('model_2-diagnostic' in name for name in files)
+
+
+@pytest.mark.parametrize('mutation,expected', [
+    ('missing_position', 'exactly all 210'), ('extra_position', 'exactly all 210'),
+    ('analysis_missing_position', 'absent from analyzed'), ('analysis_missing_collection', 'both complete'),
+    ('frozen_code', 'frozen source changed'), ('profile_sha', 'prompt suffix hash'),
+    ('profile_source', 'prompt profile differs from source'), ('dataset_bytes', 'public dataset bytes changed'),
+    ('old_freeze', 'old v2 freeze identity'), ('protocol_source', 'protocol source hashes'),
+    ('protocol_profile', 'prompt/settings differ'), ('input', 'input/settings hash'),
+    ('record_profile', 'request identity mismatch'), ('calls', 'model-call evidence'),
+    ('prompt', 'actual prompt lacks'), ('failure_without_stage', 'failure stage'),
+    ('missing_pilot_result', 'required artifact missing'), ('pilot_proof', 'freeze proof changed'),
+])
+def test_v3_readiness_rejects_missing_or_drifting_evidence(tmp_path, mutation, expected):
+    files, analysis = v3_fixture(tmp_path)
+    first = next(name for name in files if name.startswith(package.V3_ROOT + '/') and name.endswith('/comparison.json'))
+    folder = str(Path(first).parent)
+    freeze = json.loads((tmp_path / package.V3_FREEZE).read_text())
+
+    def edit(name, key, value):
+        content = json.loads((tmp_path / name).read_text())
+        content[key] = value
+        put(tmp_path, name, package.json_bytes(content))
+
+    if mutation == 'missing_position':
+        files.remove(first)
+    elif mutation == 'extra_position':
+        files.append(package.V3_ROOT + '/unplanned/baseline/request-00/comparison.json')
+    elif mutation == 'analysis_missing_position':
+        analysis['sources'] = [source for source in analysis['sources'] if source['path'] != first]
+    elif mutation == 'analysis_missing_collection':
+        analysis['requests'] = analysis['requests'][:210]
+        analysis['request_count'] = 210
+    elif mutation == 'frozen_code':
+        put(tmp_path, 'final/recovery/v3/history.py', b'changed')
+    elif mutation in {'profile_sha', 'profile_source'}:
+        freeze['prompt_profile']['sha256'] = '0' * 64
+        if mutation == 'profile_source':
+            freeze['prompt_profile']['suffix'] = 'different shared prompt'
+            freeze['prompt_profile']['sha256'] = package.digest(freeze['prompt_profile']['suffix'].encode())
+        put(tmp_path, package.V3_FREEZE, package.json_bytes(freeze))
+    elif mutation == 'dataset_bytes':
+        put(tmp_path, 'final/datasets/evaluation.jsonl', b'{}\n')
+    elif mutation == 'old_freeze':
+        put(tmp_path, 'final/evidence/source-freeze-v2.json', b'{}\n')
+    elif mutation == 'protocol_source':
+        edit(package.V3_ROOT + '/protocol.json', 'baseline_sha256', '0' * 64)
+    elif mutation == 'protocol_profile':
+        edit(package.V3_ROOT + '/protocol.json', 'prompt_profile', {})
+    elif mutation == 'input':
+        put(tmp_path, folder + '/input.json', b'{}')
+    elif mutation == 'record_profile':
+        edit(first, 'prompt_profile', {})
+    elif mutation == 'calls':
+        edit(first, 'model_calls', 1)
+    elif mutation == 'prompt':
+        edit(folder + '/prompt.json', 'system', 'unadjusted original')
+    elif mutation == 'failure_without_stage':
+        edit(first, 'failure_stage', None)
+    elif mutation == 'missing_pilot_result':
+        files.remove(package.V3_PILOT + '/trial-01/pc-coverage-timeline/result.json')
+    elif mutation == 'pilot_proof':
+        edit(package.V3_PILOT + '/protocol.json', 'trial', 99)
+    with pytest.raises(package.PackageError, match=expected):
+        package.verify_v3_readiness(tmp_path, files, analysis)
+
+
+def test_release_readiness_cannot_silently_skip_v3(tmp_path, monkeypatch):
+    monkeypatch.setattr(package, 'required_sources', lambda _: None)
+    files = ready_public_fixture(tmp_path)
+    with pytest.raises(package.PackageError, match='v3 required artifact missing'):
+        package.verify_readiness(tmp_path, files, profile='public')
+
+
+def test_v3_hit_requires_matching_verification_without_demanding_a_model_trace(tmp_path):
+    files, analysis = v3_fixture(tmp_path)
+    first = next(name for name in files if name.startswith(package.V3_ROOT + '/')
+                 and name.endswith('/modified/request-01/comparison.json'))
+    folder = str(Path(first).parent)
+    record = json.loads((tmp_path / first).read_text())
+    verdict = {'valid': True, 'score': 1.0}
+    record.update(success=True, history_hit=True, failure_stage=None, output={'synthetic': 'verified'}, verdict=verdict)
+    put(tmp_path, first, package.json_bytes(record))
+    put(tmp_path, folder + '/result.json', package.json_bytes(record))
+    put(tmp_path, folder + '/hit-verification.json', package.json_bytes(verdict))
+    files.append(folder + '/hit-verification.json')
+    files.remove(folder + '/events.jsonl')
+    files.remove(folder + '/prompt.json')
+    package.verify_v3_readiness(tmp_path, files, analysis)
+    put(tmp_path, folder + '/hit-verification.json', package.json_bytes({'valid': False, 'score': 0}))
+    with pytest.raises(package.PackageError, match='hit lacks matching verification'):
+        package.verify_v3_readiness(tmp_path, files, analysis)
+
+
+def test_v3_retains_zero_call_setup_failure_without_fabricating_prompt(tmp_path):
+    files, analysis = v3_fixture(tmp_path)
+    first = next(name for name in files if name.startswith(package.V3_ROOT + '/') and name.endswith('/comparison.json'))
+    folder = str(Path(first).parent)
+    record = json.loads((tmp_path / first).read_text())
+    record['failure_stage'] = 'runtime_import'
+    put(tmp_path, first, package.json_bytes(record))
+    put(tmp_path, folder + '/result.json', package.json_bytes(record))
+    files.remove(folder + '/prompt.json')
+    package.verify_v3_readiness(tmp_path, files, analysis)
+    record['failure_stage'] = 'model_request'
+    put(tmp_path, first, package.json_bytes(record))
+    put(tmp_path, folder + '/result.json', package.json_bytes(record))
+    with pytest.raises(package.PackageError, match='prompt evidence missing'):
+        package.verify_v3_readiness(tmp_path, files, analysis)

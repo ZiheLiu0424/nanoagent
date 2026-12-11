@@ -74,6 +74,139 @@ def test_execution_environments_cannot_be_pooled_in_a_paired_comparison():
         A.aggregate(records)
 
 
+def test_same_model_new_primary_and_old_probe_have_distinct_collection_identities(tmp_path):
+    registry = []
+    identities = []
+    for name, version, role in (("new", "v3", "primary"), ("old", "v2", "incomplete_probe")):
+        folder = tmp_path / name
+        folder.mkdir()
+        protocol = {"model": "same-unit-model", "version": version}
+        (folder / "protocol.json").write_text(json.dumps(protocol))
+        identity = A.collection_identity(folder)
+        identities.append(identity)
+        A.register_collection(identity, protocol, registry, role)
+    assert len(registry) == 2 and identities[0]["collection_id"] != identities[1]["collection_id"]
+    with pytest.raises(ValueError, match="duplicate collection"):
+        A.register_collection(identities[1], protocol, registry, "incomplete_probe")
+    # Renaming a copy does not make another independent experiment.
+    renamed = {**identities[1], "collection_id": "unit-renamed-copy"}
+    with pytest.raises(ValueError, match="duplicate collection"):
+        A.register_collection(renamed, protocol, registry, "incomplete_probe")
+
+
+def test_distinct_same_model_primary_collections_are_not_silently_pooled():
+    records = [synthetic_record("baseline", 0, 10), synthetic_record("modified", 0, 5)]
+    records[0]["collection_id"], records[1]["collection_id"] = "old", "new"
+    with pytest.raises(ValueError, match="distinct collection identities"):
+        A.aggregate(records)
+
+
+def test_compatibility_profile_must_match_protocol_and_both_arms(tmp_path):
+    import hashlib
+
+    suffix = "\n\nUnit-only shared completion instruction."
+    profile = {"id": "unit-compat", "suffix": suffix, "sha256": hashlib.sha256(suffix.encode()).hexdigest()}
+    assert A.check_prompt_profile({"prompt_profile": profile}, {"prompt_profile": profile}) == profile
+    with pytest.raises(ValueError, match="prompt_profile differs"):
+        A.check_prompt_profile({}, {"prompt_profile": profile})
+    corrupt = {**profile, "sha256": "not-the-suffix-hash"}
+    with pytest.raises(ValueError, match="suffix fingerprint"):
+        A.check_prompt_profile({"prompt_profile": corrupt}, {"prompt_profile": corrupt})
+    records = [synthetic_record("baseline", 0, 10), synthetic_record("modified", 0, 5)]
+    records[0]["prompt_profile"] = profile
+    with pytest.raises(ValueError, match="different prompt profiles"):
+        A.aggregate(records)
+    prompt = {"system": "Original unit system" + suffix, "user": "Unit input"}
+    (tmp_path / "prompt.json").write_text(json.dumps(prompt))
+    messages = [{"role": key, "content": value} for key, value in prompt.items()]
+    event = {"event": "measurement.model.started", "data": {"messages": messages, "tools": [],
+             "request_sha256": A.digest({"messages": messages, "tools": []})}}
+    audited = A.audit_prompt_trace(tmp_path, profile, [event], ("Original unit system", "Unit input"), 1)
+    assert audited["status"] == "verified" and audited["actual_dispatches_checked"] == 1
+    event["data"]["messages"][0]["content"] = "Arm-specific substituted system"
+    with pytest.raises(ValueError, match="actually dispatched"):
+        A.audit_prompt_trace(tmp_path, profile, [event], ("Original unit system", "Unit input"), 1)
+
+
+def test_failure_related_token_reduction_is_flagged_without_deleting_any_trial():
+    records = [synthetic_record("baseline", i, 10, i != 2) for i in range(4)]
+    records += [synthetic_record("modified", i, 1, False) for i in range(4)]
+    episodes, groups, _ = A.aggregate(records)
+    assert len(episodes) == 2 and sum(e["requests"] for e in episodes) == 8
+    assert groups[0]["paired_percent_reduction"]["total_tokens"]["mean"] == 90
+    assert groups[0]["fully_successful_pairs"] == 0 and groups[0]["pairs_with_failed_requests"] == 1
+
+
+def test_reproduction_commands_retain_both_full_collections_and_old_probe():
+    analysis = {"protocols": [{"collection_path": "final/evidence/comparison/model_1-v2"},
+                              {"collection_path": "final/evidence/comparison/model_2-v3"}],
+                "supplementary_exploration": [{"collection_path": "final/evidence/supplementary/model_2-v2"}],
+                "incomplete_probes": [{"collection_path": "final/evidence/comparison/model_2-v2"}]}
+    make, analyzer = B.reproduction_commands(analysis)
+    assert "  SECONDARY_RUN=final/evidence/comparison/model_2-v3" in make
+    assert sum("--comparison-root " in line for line in analyzer) == 2
+    assert "  --incomplete-probe-root final/evidence/comparison/model_2-v2" in analyzer
+
+
+def test_cross_session_task_text_only_applies_to_matching_rush_model():
+    group = {"model": "rush-model", "plugin": "pc-coverage-timeline",
+             "execution_environment": "rush_harness_official_gateway"}
+    analysis = {"session_sensitivity": [{"model": "rush-model", "plugin": "pc-coverage-timeline",
+                "excluded_sequence_ids": ["model_1.pc-coverage-timeline.t2"],
+                "sensitivity": {"arms": {"baseline": {"sequences": 4}}}}]}
+    _, timing = B.task_interpretations(group, analysis)
+    assert "cross-session" in timing and "t2" in timing and "n=4" in timing
+    gemini = {**group, "model": "gemini-unit", "execution_environment": "independent_openrouter_api"}
+    _, timing = B.task_interpretations(gemini, analysis)
+    assert "cross-session" not in timing and "n=4" not in timing
+    assert "cross-session" not in B.task_interpretations(group, {"session_sensitivity": []})[1]
+
+
+def test_control_success_counts_are_separate_from_matched_trials():
+    controls = [{"plugin": plugin, "arms": {arm: {"requests": 1, "successes": int(plugin != "pc-payment-ledger")}
+                 for arm in ("baseline", "modified")}} for plugin in A.PLUGIN_LABELS]
+    note = B.control_success_note(controls)
+    assert "8/10 successfully completed and verified requests" in note
+    assert "Payment ledger 0/2" in note and "outside the 200 requests" in note
+    for group in controls:
+        for arm in group["arms"].values():
+            arm["successes"] = 1
+    note = B.control_success_note(controls)
+    assert "10/10" in note and "tasks with failures" not in note
+
+
+def test_accounting_text_does_not_imply_rush_was_queried_again():
+    accounting = A.read(ROOT / "final/evidence/recovery/accounting-v3-final.json")
+    note = B.rush_accounting_note(accounting["rush"])
+    assert "RUSH was not queried again during this revision" in note
+    assert "last retained observation" in note and "HTTP 502" in note
+    assert accounting["rush"]["last_observation_at"] in note
+    assert "The RUSH accounting query returned" not in note
+
+
+def test_plot_legends_survive_missing_first_task_tokens(tmp_path, monkeypatch):
+    # Unit-only figure data, never experimental evidence or a final-report artifact.
+    from matplotlib.figure import Figure
+
+    groups = []
+    for index, plugin in enumerate(list(A.PLUGIN_LABELS)[:2]):
+        metrics = {"total_tokens": A.stats([None] if index == 0 else [10, 12]), "wall_s": A.stats([1, 2])}
+        groups.append({"model": "unit-model", "kind": "matched", "plugin": plugin,
+                       "arms": {arm: {"metrics": metrics} for arm in ("baseline", "modified")}})
+    figures = []
+    def inspect_figure(figure, path, **kwargs):
+        figures.append({"legend": [t.get_text() for t in figure.axes[0].get_legend().get_texts()],
+                        "na": [t.get_text() for t in figure.axes[0].texts],
+                        "actual_bars": len(figure.axes[0].patches)})
+    monkeypatch.setattr(Figure, "savefig", inspect_figure)
+    A.plots({"models": ["unit-model"], "groups": groups,
+             "protocols": [{"model": "unit-model", "prompt_profile": {"id": "unit"}}]}, tmp_path)
+    assert len(figures) == 2  # Both PNG and standalone PDF retain the same complete legend.
+    for figure in figures:
+        assert figure["legend"] == ["Baseline (shared compat. prompt)", "Verified-result reuse"]
+        assert figure["na"] == ["N/A", "N/A"] and figure["actual_bars"] == 2
+
+
 def test_final_builder_refuses_partial_or_empty_analysis():
     with pytest.raises(ValueError, match="complete audited"):
         B.check_analysis({"schema": "policycheck.final-analysis/v1", "complete": False})
@@ -160,6 +293,59 @@ def test_incomplete_actual_probe_stays_separate_and_preserves_all_failures():
     assert len(sources) >= 32 * 5
 
 
+def retained_output_verifier(workspace):
+    from nanoagent.plugin import load_manifest
+    from nanoagent.plugin.verifier import verify_task
+    from slimconfig import build_output
+
+    manifests = {p: load_manifest(ROOT / "plugins" / p) for p in A.PLUGIN_LABELS}
+    def verify(case, output):
+        manifest = manifests[case["plugin"]]
+        build_output(output, manifest.task(case["task"]).output_type)
+        verdict = verify_task(manifest, case["task"], case["arguments"], output, None, workspace)
+        return verdict.valid and verdict.score == 1
+    return verify
+
+
+def test_posthoc_accepted_submissions_do_not_become_completed_requests(tmp_path):
+    dataset = ROOT / "final/datasets"
+    cases = {r["case_id"]: r for name in ("evaluation.jsonl", "controls.jsonl")
+             for r in [json.loads(line) for line in (dataset / name).read_text().splitlines() if line]}
+    verifier = retained_output_verifier(tmp_path)
+    probe, _ = A.audit_incomplete_probe(ROOT / "final/evidence/comparison/model_2-v2", dataset, cases, verifier)
+    before = copy.deepcopy(probe)
+    diagnostic, proof = A.audit_submission_diagnosis(ROOT / "final/evidence/recovery/submission-diagnosis.json",
+                                                    probe, cases, verifier)
+    assert diagnostic["posthoc_valid_accepted_submissions"] == 19
+    assert diagnostic["classification_counts"] == {
+        "accepted_submission_then_post_submission_provider_error": 19,
+        "required_nullable_fields_omitted_then_no_corrected_submit": 8,
+        "empty_normalized_reply_before_any_submit": 4,
+        "local_budget_admission_interruption": 1,
+    }
+    assert diagnostic["original_completed_verified_requests"] == 0
+    assert diagnostic["promoted_to_primary_results"] == 0 and probe == before
+    assert all("model_2-diagnostic" not in source["path"] for source in proof)
+    corrupted = copy.deepcopy(probe)
+    corrupted["requests"][0]["success"] = True
+    with pytest.raises(ValueError, match="relabels an original result"):
+        A.audit_submission_diagnosis(ROOT / "final/evidence/recovery/submission-diagnosis.json", corrupted, cases, verifier)
+
+
+def test_actual_compatibility_pilot_profiles_and_sources_checked_offline(tmp_path):
+    folder = ROOT / "final/evidence/comparison/model_2-v3"
+    protocol = {**A.read(folder / "protocol.json"), **A.collection_identity(folder)}
+    support, sources = A.audit_compatibility_support([protocol], retained_output_verifier(tmp_path), False)
+    assert support["pilot_successes"] == 5 and support["pilot_model_calls"] == 15
+    assert support["include_pilot_in_primary_comparison"] is False and support["pre_improvement_task0"] is False
+    source_paths = {s["path"] for s in sources}
+    assert "final/evidence/recovery/source-freeze-v3.json" in source_paths
+    assert "final/evidence/recovery/model_2-v3-pilot/batch.json" in source_paths
+    assert "final/evidence/recovery/submission-diagnosis.json" in source_paths
+    assert "final/evidence/recovery/model_2-v3-pilot/budget-observations.jsonl" in source_paths
+    assert sum(p.endswith("/model-calls.json") for p in source_paths) == 5
+
+
 def test_interrupted_attempt_uses_actual_events_and_keeps_unknown_usage():
     interruptions, sources = A.audit_interruptions(ROOT / "final/evidence/interruptions")
     record = next(r for r in interruptions if r["sequence_id"] == "model_1.pc-coverage-timeline.t2")
@@ -242,3 +428,25 @@ def test_accounting_prefers_final_snapshot_and_never_adds_phase_amounts(tmp_path
     observation, sources = A.audit_accounting(tmp_path)
     assert observation["observation_stage"] == "final" and observation["direct"]["usage"] == 0.06
     assert sources[0]["path"].endswith("accounting-final.json")
+    recovery = tmp_path / "recovery"
+    recovery.mkdir()
+    later = copy.deepcopy(final)
+    later.update(checked_at="2026-12-11T23:00:00Z")
+    later["direct"].update(usage=0.12, remaining=0.38)
+    (recovery / "accounting-v3-final.json").write_text(json.dumps(later))
+    observation, sources = A.audit_accounting(tmp_path, compatibility=True)
+    assert observation["direct"]["usage"] == 0.12 and observation["direct"]["remaining"] == 0.38
+    assert sources[0]["path"].endswith("recovery/accounting-v3-final.json")
+    original, _ = A.audit_accounting(tmp_path)
+    assert original["direct"]["usage"] == 0.06  # The earlier collection still uses its original as-of boundary.
+
+
+def test_final_compatibility_analysis_requires_independent_audit_and_accounting(tmp_path, monkeypatch):
+    folder = tmp_path / "final/evidence/recovery"
+    (folder / "model_2-v3-pilot").mkdir(parents=True)
+    for name in ("source-freeze-v3.json", "submission-diagnosis.json", "model_2-v3-pilot/protocol.json",
+                 "model_2-v3-pilot/batch.json"):
+        (folder / name).write_text("{}")
+    monkeypatch.setattr(A, "ROOT", tmp_path)
+    with pytest.raises(ValueError, match="independent-audit-v3.json.*accounting-v3-final.json"):
+        A.audit_compatibility_support([{"prompt_profile": {"id": "unit"}}], lambda c, o: True, True)

@@ -1,0 +1,43 @@
+{
+  "success": true,
+  "real_provider_calls": 0,
+  "consecutive_requests": 2,
+  "real_mcp": true,
+  "real_independent_verifier": true,
+  "results": [
+    {
+      "request": 1,
+      "success": true,
+      "scripted_model_calls": 3,
+      "independent_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 3
+        }
+      },
+      "tool_events": [
+        "resolve_coverage",
+        "submit"
+      ]
+    },
+    {
+      "request": 2,
+      "success": true,
+      "scripted_model_calls": 3,
+      "independent_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 3
+        }
+      },
+      "tool_events": [
+        "resolve_coverage",
+        "submit"
+      ]
+    }
+  ]
+}

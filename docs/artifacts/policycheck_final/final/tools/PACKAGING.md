@@ -21,6 +21,14 @@ historical 282-test / 19-run /
 320-rejected-mutation records retain their original dates; they are not current
 final test results. Fresh-extraction test status is recorded separately.
 
+The current revision keeps two **separate complete 210-position collections**:
+the original RUSH `model_1-v2` experiment and the Gemini `model_2-v3` comparison
+using the same explicit compatibility prompt in both arms. All 420 completed
+positions belong in the final analysis. The old 32-position `model_2-v2` probe
+remains separately labeled and is never overwritten or treated as part of the
+new comparison. Completed failures count as completed positions; packaging does
+not require every task to succeed or remove failures to satisfy a gate.
+
 `evidence/independent-audit.json` also records an additional local audit of
 physical history-cache files. Those 55 cache files are intentionally excluded
 from the archives; repeating that extra physical-cache audit requires the
@@ -61,6 +69,24 @@ public/full bundles; the final PDF remains local-full-only. The inventory gate
 checks the five Task 0 groups, exactly 32 probe
 records and their supporting files as well as all 19 historical runs.
 
+Recovery source selection is an exact list, not a recursive inclusion rule:
+`final/recovery/README.md`, the four `v3/*.py` experiment files,
+`diagnose_transport.py`, `diagnose_completion_prompt.py`, `audit_v3.py`, and the
+named offline recovery tests. Bounded code-profile proof consists of the v3
+formal/pilot protocols and the root recovery freeze, sanitized submission
+diagnosis, runtime preflight and compatibility-check receipts. The v3 formal
+request collection, pilot request traces, budget observations, independent
+final audit and final accounting remain public/full-only.
+
+`final/evidence/recovery/model_2-diagnostic-01/` and
+`model_2-diagnostic-02/` contain unreviewed original provider diagnostics with
+account identifiers. Neither directory is traversed or packaged in any profile.
+The sanitized `submission-diagnosis.json` summarizes the relevant findings and
+retains hashes for provenance; those references do not make the excluded raw
+diagnostics part of the archive. The diagnostic source programs themselves are
+included, but running them would make paid requests and is not part of package
+creation, integrity verification, or the offline test suite.
+
 Keep `final/`, `plugins/`, and `artifacts/` as siblings even when placing this
 workbench beneath `docs/artifacts/policycheck_final/` in the fork. The five plugin
 `.env` files are original **zero-byte placeholders** included in the frozen
@@ -75,7 +101,7 @@ explicit inclusion of this metadata as well.
 
 ## Build the public code/evidence release
 
-Once the primary experiment and audited analysis are complete:
+Once both complete comparisons and their audited analysis are ready:
 
 ```sh
 final/.venv/bin/python final/tools/package_final.py plan --profile public
@@ -93,6 +119,37 @@ they already exist. It keeps standalone figure PDFs in `final/report/analysis/`;
 these are plots, not the final report. The public build does not require a final
 PDF, so the verified public artifact can be published before the report records
 its actual release URL.
+
+The v3 readiness gate additionally verifies all of the following without
+importing an experiment module or contacting a provider:
+
+- `source-freeze-v3.json` has schema `policycheck.source-freeze/v3`, the exact
+  `final/recovery/v3` source root and exactly the four required source hashes.
+  The original `source-freeze-v2.json` is still checked and its own hash must
+  equal the v3 freeze's recorded `old_v2_freeze_sha256`.
+- The prompt profile has an ID, exact suffix and matching UTF-8 SHA-256. Its
+  literal suffix and ID match the frozen baseline source; pilot, formal
+  protocol and every formal request use that same profile. Actual uncached
+  `prompt.json` system prompts end with the shared suffix.
+- Public evaluation/control/plan bytes match their lengths and hashes in both
+  the frozen dataset manifest and the v3 freeze. The settings file and pilot
+  protocol, runtime preflight and offline MCP-check receipts match their
+  separately frozen hashes. The preflight and real-tool offline check passed.
+- All five pilot task results and supporting input/call/event/prompt records
+  are present. Pilot `source_files` and formal protocol's four individual
+  source-hash fields match the v3 freeze, and their settings/runtime identities
+  agree.
+- The frozen plan generates exactly 210 expected Gemini positions. Every
+  completed position and its supporting evidence is included exactly once,
+  with the planned case, task, role, arm, trial, input, settings, source and
+  prompt identity. Call arrays match reported counts, hit-verification records
+  agree with hit outcomes, and failed completions have an explicit stage.
+- The audited analysis contains both complete collections (420 requests), and
+  every v3 comparison record and its protocol are present in its source proof.
+
+An absent freeze, partial collection, missing raw evidence, changed prompt or
+source, or stale analysis blocks release creation. These checks complement the
+analysis program's fresh deterministic verification; they are not model tests.
 
 The publication receipt is intentionally outside the public asset whose hash it
 records. After actual upload, retain that receipt locally, update local report
@@ -121,6 +178,9 @@ analysis, missing analysis source references, changed source hashes, an outdated
 PDF receipt, and unreviewed layout (the latter two gates apply to the local full
 profile). An incomplete *secondary probe* is retained
 and may be packaged when the primary analysis is complete and marks it correctly.
+Keep the already published v1 ZIP/release intact. Use distinct filenames and
+release identity for this two-comparison revision; no code path overwrites an
+existing ZIP.
 
 Selected source bytes are never rewritten or sanitized: credential-like content
 causes rejection with a filename and category, without printing the secret.

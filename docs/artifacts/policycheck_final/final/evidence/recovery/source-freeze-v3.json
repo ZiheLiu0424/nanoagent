@@ -1,0 +1,41 @@
+{
+  "schema": "policycheck.source-freeze/v3",
+  "frozen_at": "2026-12-11T22:23:06.181663+00:00",
+  "source_root": "final/recovery/v3",
+  "source": {
+    "baseline.py": "e5d6c1112e689955a8105fb8f18a5681df4ae06a18d3e396e1e13a05630503ae",
+    "comparison.py": "c06e2517fcfbe48c897d1a23a1413911ab38425f9e7bc0d94cd7823c57c9681f",
+    "history.py": "77b83142f98305c75eb75018a16e031c09c0b697df4e6f68b53e8dfe623773c2",
+    "openrouter_gateway.py": "0a81512038f76469692022ab26cc53426e6ddd3e3b06ad1096b3755513907936"
+  },
+  "prompt_profile": {
+    "id": "gemini-explicit-submission-completion/v1",
+    "suffix": "\n\nExecution requirements: Include every required property in a tool call, including properties whose value is null. Copy the complete structured tool result into submit without omitting fields. If a tool reports an argument error, correct the arguments and call it again. After submit returns Submitted., respond with exactly Done. and make no further tool calls.",
+    "sha256": "ea5a452c5d76e632fab51d4752572ebda299544fd07485db0cb31800032ce54a"
+  },
+  "dataset_files": {
+    "evaluation.jsonl": {
+      "bytes": 63422,
+      "sha256": "9a50307815f6374284ca021fdf07da8a6619c7caf5008b1e926fb649921b3774"
+    },
+    "controls.jsonl": {
+      "bytes": 11783,
+      "sha256": "f52420198fe4b801af7110747a783a2812969132251c41fe031208b3f03dda84"
+    },
+    "plan.json": {
+      "bytes": 31480,
+      "sha256": "d674b56475870aff3bd3e301a704a7be1acb66df90b152972e956a40aa749fcc"
+    }
+  },
+  "dataset_manifest_sha256": "c34bc7e7403fe977570a7d8224927656ab7daf3443e37a208551986ee90a2412",
+  "settings_file": "final/experiment/exploration.json",
+  "settings_file_sha256": "41ddfb3ea56d571590262a00c8257b0175256ffd5a6b2de4dd1b784d3780d753",
+  "pilot_protocol_sha256": "662e66ae0fa32c3ab0fa148f264ddb7c8c2bc5090f735baa165073b8314e593b",
+  "compatibility_check_sha256": "7cf8fa1afea8b2cb42835b789960778f1b3b9e86b69b0b9e3c95081ce6e55419",
+  "runtime_preflight_sha256": "6d41b3c1ec69c26e3b550be8405fe1a59762c51182fb9295c88eae74e7622466",
+  "old_v2_freeze_sha256": "f02e79b312b758a4b96ec553da1a6e30f6910b90499024c111e51cf2d15dd6dc",
+  "purpose": "new independent 210-position comparison; old 32 retained",
+  "pilot_passed": 5,
+  "pilot_model_calls": 15,
+  "formal_output": "final/evidence/comparison/model_2-v3"
+}

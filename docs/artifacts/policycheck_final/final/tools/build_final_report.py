@@ -9,6 +9,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shlex
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -24,8 +26,8 @@ TASK_INTERPRETATIONS = {
         "That date change requires selecting the applicable policy version and effective fields again; only an exact "
         "repeat is eligible for reuse.",
         "The independent verifier still rederives the date-sensitive coverage decision on a hit. Correct missing-coverage "
-        "or conflict findings can count as successful outputs. The cross-session t2 timing difference is additionally "
-        "examined by the four-trial sensitivity table, so the full latency reduction is not assigned solely to reuse."),
+        "or conflict findings can count as successful outputs. The measured time includes both initial and changed-date "
+        "computations as well as provider and orchestration variation."),
     "pc-claim-allocation": (
         "A' increases one allowed amount by one cent, and the dataset audit confirms that the required allocation changes. "
         "The changed request must recompute cent rounding, deductible and coinsurance components, and applicable caps; "
@@ -71,6 +73,73 @@ def mean_sd(summary, digits=1):
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def task_interpretations(group, analysis):
+    change, timing = TASK_INTERPRETATIONS[group["plugin"]]
+    if group.get("execution_environment", "").startswith("rush_"):
+        sensitivity = next((s for s in analysis.get("session_sensitivity", [])
+                            if (s["model"], s["plugin"]) == (group["model"], group["plugin"])), None)
+        if sensitivity:
+            count = sensitivity["sensitivity"]["arms"]["baseline"]["sequences"]
+            timing += (" The cross-session pair " + ", ".join(sensitivity["excluded_sequence_ids"])
+                       + f" is additionally examined by the n={count} sensitivity analysis; its full latency "
+                       "difference is not assigned solely to reuse.")
+    if group.get("pairs_with_failed_requests", 0):
+        timing += (f" Only {group['fully_successful_pairs']}/5 paired sequences completed every request "
+                   "successfully in both arms. Failure-related reductions cannot be interpreted "
+                   "as savings at equal correctness.")
+    return change, timing
+
+
+def control_success_note(controls):
+    requests = sum(g["arms"][arm]["requests"] for g in controls for arm in ("baseline", "modified"))
+    successes = sum(g["arms"][arm]["successes"] for g in controls for arm in ("baseline", "modified"))
+    failed_tasks = []
+    for group in controls:
+        counts = [sum(group["arms"][arm][key] for arm in ("baseline", "modified")) for key in ("successes", "requests")]
+        if counts[0] < counts[1]:
+            failed_tasks.append(f"{LABELS[group['plugin']]} {counts[0]}/{counts[1]}")
+    text = (f"These additional fresh controls produced {successes}/{requests} successfully completed and verified requests. "
+            "They are outside the 200 requests in the matched four-request sequences for this model. ")
+    if failed_tasks:
+        text += "Control tasks with failures: " + "; ".join(failed_tasks) + ". "
+    return text
+
+
+def rush_accounting_note(rush):
+    if rush.get("not_requeried") is True:
+        previous = rush.get("last_observation", {})
+        status = "HTTP " + str(previous["http_status"]) if previous.get("http_status") is not None else "no numerical usage"
+        text = ("RUSH was not queried again during this revision. Its last retained observation, at "
+                + str(rush.get("last_observation_at", "an unrecorded time")) + ", returned " + status + ". ")
+    else:
+        status = "HTTP " + str(rush["http_status"]) if rush.get("http_status") is not None else "no numerical usage"
+        text = "The RUSH accounting query returned " + status + ". "
+    return (text + "Exact cumulative usage and remaining balance are unavailable. The RUSH key's USD 0.50 limit "
+            "was confirmed by the user, not independently verified by the retained unavailable accounting response. "
+            "Its usage may also include earlier milestone work.")
+
+
+def reproduction_commands(analysis):
+    """Generate commands from selected collections so a new model cannot be silently omitted."""
+    primary = [p.get("collection_path", "final/evidence/comparison/model_1-v2") for p in analysis["protocols"]]
+    supplemental = sorted({r.get("collection_path", "final/evidence/supplementary/model_2-v2")
+                           for r in analysis.get("supplementary_exploration", [])})
+    probes = [p.get("collection_path", "final/evidence/comparison/model_2-v2") for p in analysis.get("incomplete_probes", [])]
+    analyzer = ["final/.venv/bin/python final/tools/analyze_results.py"]
+    for flag, paths in (("comparison-root", primary), ("supplementary-root", supplemental), ("incomplete-probe-root", probes)):
+        analyzer += ["  --" + flag + " " + shlex.quote(path) for path in paths]
+    make = None
+    if 1 <= len(primary) <= 2 and len(supplemental) <= 1 and len(probes) <= 1:
+        make = ["make -C final report", "  PRIMARY_RUN=" + shlex.quote(primary[0])]
+        if len(primary) == 2:
+            make.append("  SECONDARY_RUN=" + shlex.quote(primary[1]))
+        if supplemental:
+            make.append("  SUPPLEMENTARY_RUN=" + shlex.quote(supplemental[0]))
+        if probes:
+            make.append("  INCOMPLETE_PROBE=" + shlex.quote(probes[0]))
+    return make, analyzer
 
 
 def check_analysis(analysis):
@@ -163,6 +232,10 @@ def build(analysis_path, metadata_path, output):
           f"<b>{number(min(known_reductions))}% to {number(max(known_reductions))}%</b> across the reported "
           "task/model groups, with initial computation included. Section 8 gives each task's numerical "
           "baseline, correctness and timing results, plus the session-boundary sensitivity check.")
+    if analysis["failures"]:
+        p("<b>Correctness qualification:</b> the completed collection includes failed requests, all retained in the "
+          "denominators. Lower token or time totals for a group with failures do not establish an efficiency gain "
+          "at equal correctness; the success counts and failure categories must be read alongside each reduction.")
     p("<b>Model-availability limitation.</b> The observed RUSH endpoint advertised only "
       "<b>deepseek/deepseek-v4-flash-0731</b>. Five fresh app explorations were completed before implementing the "
       "improvement. The assignment requests exploration with different models. Later supplementary experiments, "
@@ -287,7 +360,7 @@ def build(analysis_path, metadata_path, output):
     h("5. Baseline and Fair Comparisons")
     p("The baseline is the original NanoAgent main-task runner, with measurement and declared limits but without "
       "result-history reuse. Both arms call the same NanoAgent run_task implementation on a miss, with the same "
-      "task prompts, tool schemas, inputs, model and settings. The modified arm adds the history lookup and validation "
+      "task prompts, tool schemas, inputs, model and settings within its declared collection. The modified arm adds the history lookup and validation "
       "path. Neither arm uses a tool-only -local task, an expected answer, or a replacement mock as its baseline.")
     p('Baseline source: <link href="https://github.com/RUSH-LAB/nanoagent">RUSH-LAB/nanoagent</link>. '
       "The report's source manifest retains the exact installed runtime version and selected implementation hashes "
@@ -301,7 +374,22 @@ def build(analysis_path, metadata_path, output):
           f"<b>environment:</b> {escape(protocol.get('execution_environment', 'not_recorded'))}; "
           f"installed NanoAgent {escape(str(protocol['original_harness']['version']))}; "
           f"runtime digest {escape(protocol['original_harness']['selected_source_sha256'][:16])}...", "SmallFinal")
+        profile = protocol.get("prompt_profile")
+        if profile:
+            p("<b>Shared compatibility baseline:</b> this collection applies " + escape(profile["id"]) + " to both "
+              "baseline and modified arms. The appended instruction asks the agent to include every required "
+              "property, including null values, correct rejected calls, submit the complete structured result, "
+              "and finish with Done. after acceptance. This is a prospective protocol change after diagnosing the "
+              "old incomplete attempt. It differs from the original RUSH prompt protocol; the comparison isolates "
+              "history reuse within this shared compatibility configuration, not prompt adaptation itself.")
         table(["Setting", "Fixed value"], [[k, str(v)] for k, v in protocol["settings"].items()], [250, 278])
+    recovery = analysis.get("compatibility_recovery")
+    if recovery:
+        p(f"A separate compatibility pilot completed {len(recovery['pilot'])} tasks, with "
+          f"{recovery['pilot_successes']} verified successes and {recovery['pilot_model_calls']} actual calls before "
+          "the new collection was frozen. Its success did not guarantee success on the formal dataset. Pilot runs "
+          "are outside the matched comparison and are not a second pre-improvement Task 0 model. The former "
+          "32-position attempt remains an independent historical compatibility probe with its original results.")
     p("Each sequence starts with an empty per-trial/per-model history. Arm order is counterbalanced across trials; "
       "runs are sequential. Sequence totals include warm-up, retained completed-position failures, lookup, revalidation and storage. "
       "The same provider may cache prompts independently, so provider cached tokens are retained as a distinct "
@@ -311,7 +399,9 @@ def build(analysis_path, metadata_path, output):
       "is used to attribute an improvement. Any additional environment is a separately labeled robustness check, "
       "not a replacement for an unavailable RUSH app model.")
     p("Fixed conditions mean the same frozen task inputs, NanoAgent implementation, model identifier, model "
-      "settings and four experiment source files. They do not establish identical network/provider state "
+      "settings, declared prompt profile and four experiment source files within each collection. The compatibility "
+      "recovery also uses the same bounded budget-observation reread policy in both arms; it adds no paid model-request "
+      "retries. These conditions do not establish identical network/provider state "
       "throughout the study or byte-identical transitive dependencies across every restored VM session.")
     p("Execution provenance limits the timing interpretation: coverage t2 crosses a session boundary, "
       "and later VM restorations do not establish identical historical dependency imports. The primary "
@@ -360,7 +450,7 @@ def build(analysis_path, metadata_path, output):
     p("Each use case below reports its actual full-sequence measurements and the input change that tests invalidation. "
       "Positive paired reductions denote lower use or latency; negative values denote regressions. The cold controls "
       "and reported variability remain relevant to interpretation of any timing difference.")
-    for model in analysis["models"]:
+    for figure_index, model in enumerate(analysis["models"], 1):
         h(model, 2)
         p("Execution environment: " + escape(analysis.get("environments", {}).get(model, "not_recorded")), "SmallFinal")
         groups = [g for g in analysis["groups"] if g["model"] == model and g["kind"] == "matched"]
@@ -371,9 +461,13 @@ def build(analysis_path, metadata_path, output):
             raise ValueError("the final report requires a real-data main plot")
         image_width, image_height = ImageReader(str(figure)).getSize()
         story.append(Image(str(figure), width=528, height=528 * image_height / image_width))
-        p("Figure 1. Complete four-request sequence totals, including initial computation and all primary-position failures. "
+        p(f"Figure {figure_index}. Complete four-request sequence totals, including initial computation and all primary-position failures. "
           "Bars are means and error bars are sample standard deviations across five trials per task and arm. "
           "The repeat workload is 50%; these are not cold-only speedups.", "SmallFinal")
+        if any(g["arms"][arm]["successes"] != g["arms"][arm]["requests"] for g in groups for arm in ("baseline", "modified")):
+            p("This model's totals include failed requests. Shorter or cheaper failed executions can reduce the "
+              "bars without accomplishing the task; these plots alone do not establish an efficiency benefit at "
+              "matched correctness. The next table reports every success denominator.", "SmallFinal")
         if any(s["model"] == model for s in analysis.get("session_sensitivity", [])):
             p("The primary coverage bars retain the cross-session trial. The separate sensitivity table below "
               "removes that pair without replacing these primary bars.", "SmallFinal")
@@ -390,7 +484,7 @@ def build(analysis_path, metadata_path, output):
                 mean_sd(g["paired_percent_reduction"]["wall_s"], 1) + "%"] for g in groups], [88, 75, 75, 75, 108, 107])
         for g in groups:
             a, b = g["arms"]["baseline"], g["arms"]["modified"]
-            change_interpretation, timing_interpretation = TASK_INTERPRETATIONS[g["plugin"]]
+            change_interpretation, timing_interpretation = task_interpretations(g, analysis)
             h(LABELS[g["plugin"]], 3)
             p(f"Across the five {escape(LABELS[g['plugin']].lower())} sequences, baseline token use was "
               f"{escape(mean_sd(a['metrics']['total_tokens'], 0))} per sequence, compared with "
@@ -405,12 +499,16 @@ def build(analysis_path, metadata_path, output):
               + escape(timing_interpretation))
         controls = [g for g in analysis["groups"] if g["model"] == model and g["kind"] == "zero_repeat"]
         h("Fresh-request controls", 3)
+        table(["Task", "Baseline success", "Reuse success"],
+              [[LABELS[g["plugin"]], f"{g['arms']['baseline']['successes']}/{g['arms']['baseline']['requests']}",
+                f"{g['arms']['modified']['successes']}/{g['arms']['modified']['requests']}"] for g in controls], [248, 140, 140])
         table(["Task", "Baseline tokens", "Reuse tokens", "Baseline seconds", "Reuse seconds"],
               [[LABELS[g["plugin"]], number(g["arms"]["baseline"]["metrics"]["total_tokens"]["mean"], 0),
                 number(g["arms"]["modified"]["metrics"]["total_tokens"]["mean"], 0),
                 number(g["arms"]["baseline"]["metrics"]["wall_s"]["mean"], 2),
                 number(g["arms"]["modified"]["metrics"]["wall_s"]["mean"], 2)] for g in controls], [88, 110, 110, 110, 110])
-        p("Each control has n=1 per arm and a new empty cache. No application reuse is expected; these observations "
+        p(escape(control_success_note(controls)) + "Each control has n=1 per arm and a new empty cache. "
+          "No application reuse is expected; these observations "
           "expose cold-path overhead and model/runtime variation, not a statistical estimate of the overhead.", "SmallFinal")
     for sensitivity in analysis.get("session_sensitivity", []):
         h("Session-boundary sensitivity: " + LABELS[sensitivity["plugin"]], 2)
@@ -433,10 +531,10 @@ def build(analysis_path, metadata_path, output):
           "reduction is not a precise causal estimate of caching alone.")
 
     for probe in analysis.get("incomplete_probes", []):
-        h("Additional model: incomplete compatibility probe", 2)
+        h("Earlier incomplete collection: compatibility probe", 2)
         p(f"{escape(probe['model'])} completed {probe['observed']} of {probe['planned']} planned positions "
           f"({probe['unexecuted']} unexecuted), with {probe['model_calls']} actual calls, "
-          f"{probe['successes']} successful submissions and {probe['history_hits']} verified history hits. "
+          f"{probe['successes']} successfully completed and verified requests and {probe['history_hits']} verified history hits. "
           "It is excluded from the primary efficacy estimates. The observed failure stages are:")
         table(["Failure stage", "Observed positions"],
               [[stage, count] for stage, count in sorted(probe["failure_stages"].items())], [350, 178])
@@ -445,12 +543,24 @@ def build(analysis_path, metadata_path, output):
           "path; they do not isolate the model's intrinsic task ability. With no successful stored results or "
           "hits, differences between its arms cannot establish caching benefit. Appendix F retains task/arm "
           "counts, recorded error messages, missing-usage details and the earlier ledger observation.")
+        diagnosis = probe.get("submission_diagnosis")
+        if diagnosis:
+            p(f"Offline diagnosis found {diagnosis['posthoc_valid_accepted_submissions']} accepted submit-tool outputs "
+              "that pass a fresh independent verifier. Their original executions nevertheless failed on a later "
+              "provider request before task completion and final verdict creation. They are not retrospectively "
+              "counted as completed requests, cached successes or formal comparison results.")
 
     h("Failures and incomplete measurements in the primary comparison", 2)
     if analysis["failures"]:
-        table(["Task / arm", "Stage", "Reason"],
-              [[f"{LABELS[f['plugin']]} / {f['arm']}", f["failure_stage"], json.dumps(f["failure"], ensure_ascii=True)]
-               for f in analysis["failures"]], [120, 95, 313])
+        counts = Counter((f["model"], f["plugin"], f["arm"], f["failure_stage"], json.dumps(f["failure"], ensure_ascii=True))
+                         for f in analysis["failures"])
+        for model in sorted({key[0] for key in counts}):
+            p("Model: " + escape(model), "SmallFinal")
+            table(["Task / arm", "Stage", "Reason", "Count"],
+                  [[f"{LABELS[key[1]]} / {key[2]}", key[3], key[4], count]
+                   for key, count in sorted(counts.items()) if key[0] == model], [120, 85, 278, 45])
+        p("All individual failed positions, their original stage and error, and unknown usage fields remain "
+          "in the request CSV and raw evidence. This table groups identical errors only for readability.", "SmallFinal")
     else:
         p("No comparison request ended in a recorded execution or verifier failure. This statement applies only "
           "to the completed request collection and does not claim that all possible inputs or environments succeed.")
@@ -465,7 +575,11 @@ def build(analysis_path, metadata_path, output):
        if observed_positive else "The paired comparisons quantify where verified-result reuse helps and where it does not ")
       + "under an explicitly 50%-repeat workload. Rechecking cached outputs preserves the independent correctness "
       "criterion while avoiding new model calls on eligible repeats; warm-up, changed inputs and cold controls remain "
-      "visible in the measurements. These results support a scoped systems optimization for repeated pure tasks, "
+      "visible in the measurements. "
+      + ("Groups with failed requests do not establish an efficiency gain at equal task success, even when token totals "
+         "fall; the failure-free RUSH results and the compatibility-adjusted direct-provider results have distinct "
+         "evidentiary limits. " if analysis["failures"] else "")
+      + "These results support only a scoped systems optimization for repeated pure tasks, "
       "not general gains on novel inputs or stateful tools. The limited model availability, five trials, small synthetic "
       "fixture families, infrastructure interruption and provider/network variation constrain generalization. Broader models, observed real-world "
       "repeat rates and repeated cold controls are the next validation steps.")
@@ -497,18 +611,15 @@ def build(analysis_path, metadata_path, output):
       "an authorized model gateway for new model calls. Analysis and figure regeneration are offline. "
       "The five milestone plugins remain version 0.1.0; earlier single-model results are historical and are not pooled "
       "with final trials.")
-    p("Complete report reproduction command from the delivered project root (all three evidence collections "
-      "are required to retain the second-model disclosures):", "SmallFinal")
+    p("Complete report reproduction commands from the delivered project root. Every selected completed collection "
+      "and the retained supplementary/probe collections are required; compatibility support evidence is audited "
+      "automatically when that protocol is selected.", "SmallFinal")
     p("Run each block as one shell command; the backslashes continue onto the following line.", "SmallFinal")
-    shell_command(["make -C final report",
-                   "  PRIMARY_RUN=final/evidence/comparison/model_1-v2",
-                   "  SUPPLEMENTARY_RUN=final/evidence/supplementary/model_2-v2",
-                   "  INCOMPLETE_PROBE=final/evidence/comparison/model_2-v2"])
+    make_command, analyzer_command = reproduction_commands(analysis)
+    if make_command:
+        shell_command(make_command)
     p("Equivalent offline analysis and standalone main-plot command:", "SmallFinal")
-    shell_command(["final/.venv/bin/python final/tools/analyze_results.py",
-                   "  --comparison-root final/evidence/comparison/model_1-v2",
-                   "  --supplementary-root final/evidence/supplementary/model_2-v2",
-                   "  --incomplete-probe-root final/evidence/comparison/model_2-v2"])
+    shell_command(analyzer_command)
     shell_command(["final/.venv/bin/python final/tools/build_final_report.py"])
     p("The default interruption archive is also audited. Rebuilding with only the primary comparison "
       "argument would omit the later baseline exploration and interrupted second-model probe, and would "
@@ -522,11 +633,19 @@ def build(analysis_path, metadata_path, output):
             p("English translation: " + escape(item["translation"]))
         p(f"Provenance: {escape(item['source'])}", "SmallFinal")
 
-    p("No prompt contains a precomputed expected answer. For uncached requests, prompt.json stores the original "
-      "NanoAgent task system and user prompts; events.jsonl stores actual model-start messages/tool schemas, "
+    p("No prompt contains a precomputed expected answer. For uncached requests, prompt.json stores the actual "
+      "NanoAgent task system and user prompts, including any declared shared compatibility suffix; events.jsonl stores actual model-start messages/tool schemas, "
       "model completion usage and actual task outputs. For history hits, hit-verification.json stores the fresh "
       "deterministic verdict and model-calls.json is empty. Request source hashes in the analysis are checked again "
       "before the PDF is generated.")
+    for protocol in analysis["protocols"]:
+        profile = protocol.get("prompt_profile")
+        if profile:
+            p("<b>Exact compatibility suffix, shared by baseline and modified:</b> " + escape(profile["id"]))
+            p(escape(json.dumps(profile["suffix"], ensure_ascii=True)), "CodeFinal")
+            p("Collection: " + escape(protocol["collection_path"]) + "; SHA-256 of suffix: " + escape(profile["sha256"])
+              + ". Every recorded uncached model-start event is checked against the original task prompt plus this "
+              "suffix. Cache hits still carry the same profile identity and dispatch no model.", "SmallFinal")
     selected = []
     for plugin in LABELS:
         r = next((r for r in analysis["requests"] if r["plugin"] == plugin and r["arm"] == "baseline"
@@ -647,10 +766,7 @@ def build(analysis_path, metadata_path, output):
                ["RUSH", number(rush.get("usage"), 8), number(rush.get("limit"), 2),
                 number(rush.get("remaining"), 8)]], [110, 150, 110, 158])
         if rush.get("usage") is None:
-            status = "HTTP " + str(rush["http_status"]) if rush.get("http_status") is not None else "no numerical usage"
-            p("The RUSH accounting query returned " + escape(status) + "; exact cumulative usage and remaining "
-              "balance are unavailable. The RUSH key's USD 0.50 limit was confirmed by the user, not independently "
-              "verified by this unavailable accounting response. Its usage may also include earlier milestone work.")
+            p(escape(rush_accounting_note(rush)))
         p("These are cumulative observations at their stated time, not a settled invoice. No phase delta, earlier "
           "probe/exploration reading, or inferred token price is added to these values. Provider accounting may "
           "update after a run; unknown RUSH amounts remain unknown, and no exact combined study charge is "
@@ -660,9 +776,9 @@ def build(analysis_path, metadata_path, output):
     for probe in analysis.get("incomplete_probes", []):
         h("Supplementary reliability and compatibility probe (incomplete)", 2)
         p(f"<b>Model:</b> {escape(probe['model'])}; <b>environment:</b> {escape(probe['execution_environment'])}. "
-          f"The planned second-model comparison contains {probe['planned']} request positions. "
+          f"This earlier protocol planned {probe['planned']} request positions. "
           f"Only {probe['observed']} positions were executed and preserved; {probe['unexecuted']} were not executed. "
-          "This interrupted collection is not a completed second-model comparison and is excluded from the "
+          "This interrupted collection is distinct from any later completed compatibility collection and is excluded from the "
           "primary five-trial figures, efficacy estimates and completeness condition. The per-request CSV retains "
           "every observed failure, rather than deleting the unsuccessful collection.")
         table(["Task", "Planned", "Observed", "Unexecuted", "Successes", "Calls"],
@@ -674,12 +790,29 @@ def build(analysis_path, metadata_path, output):
         table(["Observed failure stage", "Type and recorded message", "Positions"],
               [[r["stage"], r["type"] + ": " + r["message"], r["count"]] for r in probe["failure_reasons"]],
               [115, 343, 70])
-        p(f"The probe contains {probe['model_calls']} actual model calls, {probe['successes']} successful task "
-          f"submissions and {probe['history_hits']} verified history hits. "
+        p(f"The probe contains {probe['model_calls']} actual model calls, {probe['successes']} successfully completed "
+          f"and verified requests and {probe['history_hits']} verified history hits. "
           f"{probe['calls_without_complete_token_usage']} calls lack complete token usage, which remains unknown. "
           "Differences in calls between its two arms cannot demonstrate a caching benefit in the absence of "
-          "successful stored results or hits. Empty API responses and missing submit calls concern the combined "
+          "successful stored results or hits. Empty API responses and uncompleted task submissions concern the combined "
           "provider/adapter/harness path; this probe does not isolate intrinsic model competence.")
+        diagnosis = probe.get("submission_diagnosis")
+        if diagnosis:
+            labels = {
+                "accepted_submission_then_post_submission_provider_error": "Accepted submit, then later provider failure",
+                "required_nullable_fields_omitted_then_no_corrected_submit": "Required nullable fields omitted; no corrected submit",
+                "empty_normalized_reply_before_any_submit": "Empty normalized reply before any submit",
+                "local_budget_admission_interruption": "Local usage-rollback admission stop",
+            }
+            table(["Posthoc trace classification", "Positions"],
+                  [[labels.get(key, key), value] for key, value in diagnosis["classification_counts"].items()], [450, 78])
+            p(f"The {diagnosis['posthoc_valid_accepted_submissions']} accepted submit outputs independently pass "
+              "schema and semantic verification on offline recheck. NanoAgent continued after submit returned "
+              "Submitted.; a later model request failed before Agent.run returned and before the original task.result "
+              "and final verifier events were produced. These are valid tool submissions within failed executions, "
+              "not retroactively successful requests. Neither formal success counts nor stored cache entries are "
+              "rewritten. The compatibility suffix was chosen after this diagnosis and evaluated prospectively.")
+            p("Diagnostic source: " + escape(diagnosis["source"]), "SmallFinal")
         rollback = any("usage rollback" in (r.get("error") or {}).get("message", "")
                        for r in probe["admission_rejections"])
         if rollback:

@@ -23,13 +23,19 @@ The primary collection at `evidence/comparison/model_1-v2` contains **210 comple
 
 Five fresh pre-improvement app runs are retained under `evidence/task0-app`. The observed RUSH workspace exposed one actual model. Those app measurements include outer routing and inner task agents and are not pooled with the later task-runner comparison.
 
+## Completed second-model compatibility comparison
+
+The new `evidence/comparison/model_2-v3` collection contains **210 completed positions, 172 successfully completed and verified requests, 38 failures, 483 actual model calls and 41 independently reverified history hits**. Each arm succeeds on 86/105 positions. Both arms use the same explicit required-field and post-submit completion instruction; the history library remains byte-identical. The matched workload and ten cold controls are unchanged. The failed positions remain in the denominator: 24 missing submissions, 12 empty-response API failures and two rejected integer-cent ledger outputs. These results do not establish universal gains at equal task success.
+
+The five-task pilot passed before the v3 source freeze, but is separate from the formal denominator and cannot guarantee success on more varied inputs. The budget guard preserves prior usage and the USD 0.50 cap, retrying only read-only accounting observations. See `recovery/README.md` and `evidence/recovery/independent-audit-v3.json`. The RUSH and Gemini comparisons are analyzed separately within their own prompt/runtime conditions; the old 32 records are not spliced into the new 210.
+
 ## Supplementary evidence and limitations
 
-A later, separately authorized `google/gemini-2.5-flash-lite` exploration used the independent OpenRouter environment on all five tasks. Its paired attempt stopped after **32 of 210 planned positions**, with no accepted task outputs or history hits. Retained failures include empty API responses, missing submissions and a local usage-rollback admission stop. This is an incomplete compatibility/reliability probe, not a second completed efficacy comparison or a second pre-improvement app model.
+A later, separately authorized `google/gemini-2.5-flash-lite` exploration used the independent OpenRouter environment on all five tasks. Its paired attempt stopped after **32 of 210 planned positions**, with no successfully completed and verified requests or history hits. Retained failures include empty API responses, missing submissions and a local usage-rollback admission stop. This is an incomplete compatibility/reliability probe, not a second completed efficacy comparison or a second pre-improvement app model. A later offline diagnosis found 19 valid submitted structures whose requests failed on the extra post-submit model turn before the original runner could complete verification. Those post-hoc findings do not change the original outcomes. The separately versioned compatibility experiment is described in `recovery/README.md`; its new collection must remain distinct from this original probe.
 
 Session 01 interrupted one unfinished primary position; its raw events and known partial usage remain archived separately. Only that unfinished position was retried. Coverage trial t2 crosses sessions, so the report retains the primary n=5 results and a separate n=4 sensitivity analysis. Later session transitions occur at complete paired-sequence boundaries. Source/model/settings continuity is documented without claiming that all older transitive dependencies were byte-identical.
 
-Unknown provider usage and costs remain unavailable, never zero. Provider prompt-cache tokens differ from application-level verified-result hits. Pilot/setup and initial instrumentation failures are retained outside the repaired v2 primary denominator. Final cumulative account observations are in `evidence/accounting-final.json`; they are not summed with earlier lagging readings or CLI session charges.
+Unknown provider usage and costs remain unavailable, never zero. Provider prompt-cache tokens differ from application-level verified-result hits. Pilot/setup and initial instrumentation failures are retained outside the repaired v2 primary denominator. The latest direct-key cumulative observation is in `evidence/recovery/accounting-v3-final.json`, with earlier observations preserved; they are not summed with earlier lagging readings or CLI session charges.
 
 ## Reproduce without paid model calls
 
@@ -40,6 +46,7 @@ make -C final install
 make -C final test
 make -C final report \
   PRIMARY_RUN=final/evidence/comparison/model_1-v2 \
+  SECONDARY_RUN=final/evidence/comparison/model_2-v3 \
   SUPPLEMENTARY_RUN=final/evidence/supplementary/model_2-v2 \
   INCOMPLETE_PROBE=final/evidence/comparison/model_2-v2
 ```

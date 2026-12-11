@@ -53,6 +53,69 @@ def file_record(path):
     return {"path": str(name), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "bytes": path.stat().st_size}
 
 
+def collection_identity(folder):
+    """A collection is a retained protocol at a location, not just a model name."""
+    proof = file_record(folder / "protocol.json")
+    return {"collection_id": digest({"protocol_path": proof["path"], "protocol_sha256": proof["sha256"]}),
+            "collection_path": str(Path(proof["path"]).parent), "protocol_sha256": proof["sha256"]}
+
+
+def register_collection(identity, protocol, registry, role):
+    # The same protocol copied to another location is still duplicate evidence.
+    if any(old["collection_id"] == identity["collection_id"] or old["protocol_sha256"] == identity["protocol_sha256"]
+           for old in registry):
+        raise ValueError("duplicate collection/protocol evidence cannot be counted twice")
+    if role == "primary" and any(old["role"] == role and old["model"] == protocol["model"] for old in registry):
+        raise ValueError("multiple primary collections for one model require explicit reconciliation, not silent pooling")
+    registry.append({**identity, "model": protocol["model"], "role": role,
+                     "prompt_profile": protocol.get("prompt_profile")})
+
+
+def check_prompt_profile(record, protocol):
+    profile = protocol.get("prompt_profile")
+    if record.get("prompt_profile") != profile:
+        raise ValueError("request prompt_profile differs from its shared baseline/modified protocol")
+    if profile is not None:
+        if (not isinstance(profile, dict) or not isinstance(profile.get("id"), str)
+                or not isinstance(profile.get("suffix"), str) or not profile["suffix"]
+                or hashlib.sha256(profile["suffix"].encode()).hexdigest() != profile.get("sha256")):
+            raise ValueError("prompt_profile lacks a valid exact suffix fingerprint")
+    return profile
+
+
+def audit_prompt_trace(directory, profile, events, original_prompt, model_calls):
+    """Check the actual prompt dispatched on every uncached compatibility request."""
+    started = [e["data"] for e in events if e["event"] == "measurement.model.started"]
+    if len(started) != model_calls:
+        raise ValueError("compatibility prompt audit lacks the actual model-start events")
+    prompt_path = directory / "prompt.json"
+    if not prompt_path.exists() and not started:
+        return {"profile_id": profile["id"], "actual_dispatches_checked": 0, "status": "failed_before_prompt"}
+    system, user = original_prompt
+    expected = {"system": system + profile["suffix"], "user": user}
+    if read(prompt_path) != expected:
+        raise ValueError("saved compatibility prompt differs from original task plus shared suffix")
+    for event in started:
+        messages = event["messages"]
+        if (not messages or messages[0] != {"role": "system", "content": expected["system"]}
+                or next((m for m in messages if m.get("role") == "user"), None)
+                != {"role": "user", "content": expected["user"]}):
+            raise ValueError("actually dispatched compatibility prompt differs from shared protocol")
+        if event["request_sha256"] != digest({"messages": messages, "tools": event["tools"]}):
+            raise ValueError("actual compatibility request fingerprint mismatch")
+    return {"profile_id": profile["id"], "actual_dispatches_checked": len(started),
+            "system_sha256": hashlib.sha256(expected["system"].encode()).hexdigest(),
+            "user_sha256": hashlib.sha256(user.encode()).hexdigest(), "status": "verified"}
+
+
+def original_task_prompt(case):
+    from nanoagent.plugin import load_manifest
+    from nanoagent.plugin.tasks import task_prompt
+
+    manifest = load_manifest(ROOT / "plugins" / case["plugin"])
+    return task_prompt(manifest, manifest.task(case["task"]), case["arguments"])
+
+
 def current_plugin_source(root):
     """Match baseline.tree_digest byte framing and return proof for every hashed file."""
     hasher = hashlib.sha256()
@@ -89,9 +152,10 @@ def audit_static_sources(dataset_root, plugin_root, protocols):
     return sources
 
 
-def audit_accounting(folder):
+def audit_accounting(folder, compatibility=False):
     """Prefer the final as-of observation; never infer an invoice from phase deltas."""
-    path = next((folder / name for name in ("accounting-final.json", "accounting-midpoint.json")
+    names = (("recovery/accounting-v3-final.json",) if compatibility else ()) + ("accounting-final.json", "accounting-midpoint.json")
+    path = next((folder / name for name in names
                  if (folder / name).exists()), None)
     if path is None:
         return None, []
@@ -107,7 +171,7 @@ def audit_accounting(folder):
             if value is not None and (type(value) not in (int, float) or not math.isfinite(value)):
                 raise ValueError("accounting amount must be finite or unknown")
     return {**snapshot, "source": file_record(path)["path"],
-            "observation_stage": "final" if path.name == "accounting-final.json" else "midpoint"}, [file_record(path)]
+            "observation_stage": "final" if "final" in path.stem else "midpoint"}, [file_record(path)]
 
 
 def stats(values):
@@ -186,6 +250,7 @@ def verify_request(path, protocol, cases, verifier):
     record = read(path)
     directory = path.parent
     case = cases[record["case_id"]]
+    profile = check_prompt_profile(record, protocol)
     arguments = read(directory / "input.json")
     if arguments != case["arguments"] or digest(arguments) != record["input_sha256"]:
         raise ValueError(f"actual input differs from frozen dataset: {path}")
@@ -208,6 +273,7 @@ def verify_request(path, protocol, cases, verifier):
         raise ValueError("success and hit flags must be booleans")
     if type(record["wall_s"]) not in (int, float) or record["wall_s"] < 0 or not math.isfinite(record["wall_s"]):
         raise ValueError("request lacks a finite measured wall time")
+    prompt_audit = None
     if record["history_hit"]:
         if record["arm"] != "modified" or calls or not record["success"]:
             raise ValueError("a verified history hit must succeed in modified arm with zero actual calls")
@@ -215,6 +281,8 @@ def verify_request(path, protocol, cases, verifier):
             raise ValueError("cache hit does not match its actual verification record")
     else:
         event_rows = [json.loads(line) for line in (directory / "events.jsonl").read_text().splitlines() if line]
+        if profile is not None:
+            prompt_audit = audit_prompt_trace(directory, profile, event_rows, original_task_prompt(case), len(calls))
         submitted = [r["data"]["response"] for r in event_rows if r["event"] == "task.result"]
         verdicts = [r["data"] for r in event_rows if r["event"] == "task.verdict"]
         if record["output"] is not None and (not submitted or submitted[-1] != record["output"]):
@@ -233,13 +301,14 @@ def verify_request(path, protocol, cases, verifier):
     sources = [file_record(path), file_record(directory / "input.json"), file_record(directory / "model-calls.json")]
     extras = ["hit-verification.json"] if record["history_hit"] else ["events.jsonl", "prompt.json"]
     sources += [file_record(directory / name) for name in extras if (directory / name).exists()]
-    return {**record, "fresh_verifier_valid": verified, "evidence_path": file_record(path)["path"],
+    return {**record, "fresh_verifier_valid": verified, "prompt_audit": prompt_audit,
+            "evidence_path": file_record(path)["path"],
             "evidence_sha256": hashlib.sha256(path.read_bytes()).hexdigest()}, sources
 
 
 def audit_supplementary(folder, verifier):
     """Later direct-model baseline exploration; never relabeled pre-improvement app exploration."""
-    rows, sources = [], []
+    rows, sources = [], [file_record(folder / "protocol.json")]
     for path in sorted(folder.rglob("result.json")):
         r = read(path)
         if "arm" in r or r.get("history_hit"):
@@ -262,6 +331,7 @@ def audit_supplementary(folder, verifier):
                              or not verifier({"plugin": r["plugin"], "task": r["task"], "arguments": arguments}, r["output"])):
             raise ValueError("supplementary success could not be independently verified")
         rows.append({"plugin": r["plugin"], "task": r["task"], "model": r["model"],
+                     "collection_path": file_record(folder / "protocol.json")["path"].removesuffix("/protocol.json"),
                      "execution_environment": r.get("execution_environment", "not_recorded"),
                      "phase": "post_implementation_supplementary_baseline_exploration",
                      "trial": r["trial"], "input_tokens": r["usage"]["prompt_tokens"]["value"],
@@ -279,9 +349,139 @@ def audit_supplementary(folder, verifier):
     return rows, sources
 
 
+def audit_submission_diagnosis(path, probe, cases, verifier):
+    """Recheck accepted tool submissions without promoting failed task executions."""
+    diagnosis = read(path)
+    if (diagnosis.get("schema") != "policycheck.submission-diagnosis/v1" or diagnosis.get("diagnostic_only") is not True
+            or diagnosis["original_collection"] != probe["collection_path"]
+            or diagnosis["original_protocol"]["sha256"] != probe["protocol_sha256"]):
+        raise ValueError("posthoc diagnosis belongs to a different collection/protocol")
+    records = {str(Path(r["evidence_path"]).parent.relative_to(probe["collection_path"])): r for r in probe["requests"]}
+    if len(diagnosis["positions"]) != len(records) or {r["position"] for r in diagnosis["positions"]} != set(records):
+        raise ValueError("posthoc diagnosis does not cover exactly the original observed requests")
+    counts, sources, accepted_valid = Counter(), [file_record(path)], 0
+    for item in diagnosis["positions"]:
+        original = records[item["position"]]
+        if any(item[a] != original[b] for a, b in (("original_success", "success"),
+                ("original_failure_stage", "failure_stage"), ("original_model_calls", "model_calls"))):
+            raise ValueError("posthoc diagnosis relabels an original result")
+        for proof in item["sources"]:
+            source = file_record(ROOT / proof["path"])
+            if source != proof:
+                raise ValueError("posthoc diagnosis source bytes changed")
+            sources.append(source)
+        directory = ROOT / Path(original["evidence_path"]).parent
+        events = [json.loads(line) for line in (directory / "events.jsonl").read_text().splitlines() if line]
+        submitted = [e["data"] for e in events if e["event"] == "task.tool" and e["data"].get("name") == "submit"]
+        accepted = [e for e in submitted if e.get("isError") is False and e.get("output") == "Submitted."]
+        if item["accepted_submit_events"] != len(accepted) or item["rejected_submit_events"] != sum(e.get("isError") is True for e in submitted):
+            raise ValueError("posthoc diagnosis submit counts disagree with actual tool events")
+        if accepted:
+            output = accepted[-1]["arguments"]
+            if (item["category"] != "accepted_submission_then_post_submission_provider_error"
+                    or item["submit_output_sha256"] != digest(output) or item.get("posthoc_valid") is not True
+                    or not verifier(cases[original["case_id"]], output)):
+                raise ValueError("posthoc accepted submission failed fresh independent verification")
+            # A valid tool call does not imply Agent.run returned or task.verdict was produced.
+            if original["success"] or original["output"] is not None or original["verdict"] is not None:
+                raise ValueError("posthoc-only accepted submission has been promoted into a completed request")
+            accepted_valid += 1
+        counts[item["category"]] += 1
+    if dict(counts) != diagnosis["classification_counts"] or accepted_valid != diagnosis["posthoc_check"]["fresh_official_verifier_valid"]:
+        raise ValueError("posthoc diagnostic aggregate disagrees with retained positions")
+    return {"source": file_record(path)["path"], "diagnostic_only": True,
+            "original_collection_id": probe["collection_id"], "classification_counts": dict(counts),
+            "posthoc_valid_accepted_submissions": accepted_valid,
+            "original_completed_verified_requests": probe["successes"], "promoted_to_primary_results": 0,
+            "interpretation": "Accepted submit arguments were independently checked after failure; original task completion, success, cache state, hits and formal denominators remain unchanged."}, sources
+
+
+def audit_compatibility_support(protocols, verifier, require_complete):
+    """Bind prospective compatibility comparisons to frozen code and real pilot evidence."""
+    chosen = [p for p in protocols if p.get("prompt_profile") is not None]
+    if not chosen:
+        return None, []
+    folder = ROOT / "final/evidence/recovery"
+    required = [folder / name for name in ("source-freeze-v3.json", "submission-diagnosis.json",
+                "model_2-v3-pilot/protocol.json", "model_2-v3-pilot/batch.json")]
+    audit_path = folder / "independent-audit-v3.json"
+    accounting_path = folder / "accounting-v3-final.json"
+    if require_complete:
+        required += [audit_path, accounting_path]
+    missing = [str(path.relative_to(ROOT)) for path in required if not path.exists()]
+    if missing:
+        raise ValueError("compatibility comparison lacks required final supporting evidence: " + ", ".join(missing))
+    freeze = read(folder / "source-freeze-v3.json")
+    sources = [file_record(path) for path in required]
+    field_map = {"baseline.py": "baseline_sha256", "comparison.py": "controller_sha256",
+                 "history.py": "history_sha256", "openrouter_gateway.py": "independent_gateway_sha256"}
+    for name, field in field_map.items():
+        proof = file_record(ROOT / freeze["source_root"] / name)
+        if proof["sha256"] != freeze["source"][name] or any(p[field] != proof["sha256"] for p in chosen):
+            raise ValueError("compatibility frozen source does not match the actual protocol")
+        sources.append(proof)
+    pilot_root = folder / "model_2-v3-pilot"
+    pilot_protocol = read(pilot_root / "protocol.json")
+    if file_record(pilot_root / "protocol.json")["sha256"] != freeze["pilot_protocol_sha256"]:
+        raise ValueError("compatibility pilot protocol differs from the prospective freeze")
+    for protocol in chosen:
+        if (protocol["prompt_profile"] != freeze["prompt_profile"]
+                or pilot_protocol["prompt_profile"] != protocol["prompt_profile"]
+                or pilot_protocol["model"] != protocol["model"]
+                or pilot_protocol["settings"] != protocol["settings"]):
+            raise ValueError("compatibility pilot/freeze/formal model, settings or prompt profile differ")
+        if (protocol["dataset_manifest_sha256"] != freeze["dataset_manifest_sha256"]
+                or protocol["dataset_files"] != freeze["dataset_files"]):
+            raise ValueError("compatibility formal dataset differs from the prospective freeze")
+    if require_complete:
+        audit = read(audit_path)
+        if (audit.get("schema") != "policycheck.independent-audit/v3" or audit.get("success") is not True
+                or audit.get("protocol") not in {p["collection_path"] for p in chosen}
+                or audit.get("results", {}).get("positions") != 210
+                or audit["results"].get("matched_positions") != 200
+                or audit["results"].get("zero_repeat_positions") != 10):
+            raise ValueError("compatibility independent audit is not complete for the selected collection")
+    pilot_rows, proof = audit_supplementary(pilot_root, verifier)
+    sources.extend(proof)
+    batch = read(pilot_root / "batch.json")
+    actual_results = [read(ROOT / r["source"]) for r in pilot_rows]
+    if sorted(batch["results"], key=lambda r: r["plugin"]) != sorted(actual_results, key=lambda r: r["plugin"]):
+        raise ValueError("compatibility pilot batch differs from actual individual results")
+    if len(pilot_rows) != 5 or {r["plugin"] for r in pilot_rows} != set(PLUGIN_LABELS):
+        raise ValueError("compatibility pilot must preserve all five task observations")
+    for record, result in zip(pilot_rows, actual_results, strict=True):
+        profile = check_prompt_profile(result, pilot_protocol)
+        if any(result[key] != pilot_protocol[key] for key in ("model", "settings", "execution_environment", "original_harness")):
+            raise ValueError("compatibility pilot result identity differs from its protocol")
+        directory = (ROOT / record["source"]).parent
+        case = {"plugin": result["plugin"], "task": result["task"], "arguments": read(directory / "input.json")}
+        planned = next(c for c in pilot_protocol["cases"] if c["plugin"] == case["plugin"] and c["task"] == case["task"])
+        if (case["arguments"] != planned["arguments"]
+                or result["plugin_source_sha256"] != chosen[0]["sources"][case["plugin"]]):
+            raise ValueError("compatibility pilot input/source differs from retained protocol")
+        events = [json.loads(line) for line in (directory / "events.jsonl").read_text().splitlines() if line]
+        audit_prompt_trace(directory, profile, events, original_task_prompt(case), result["model_calls"])
+    for name in ("runtime-preflight.json", "compatibility-mcp-check.json", "independent-audit-v3.json"):
+        path = folder / name
+        if path.exists():
+            sources.append(file_record(path))
+    for collection in (pilot_root, *(ROOT / p["collection_path"] for p in chosen)):
+        for name in ("cost-ledger.json", "budget-observations.jsonl"):
+            path = collection / name
+            if path.exists():
+                sources.append(file_record(path))
+    return {"phase": "post_implementation_compatibility_recovery", "source_freeze": file_record(required[0])["path"],
+            "prompt_profile": freeze["prompt_profile"], "pilot": pilot_rows,
+            "pilot_successes": sum(r["success"] for r in pilot_rows),
+            "pilot_model_calls": sum(r["model_calls"] for r in pilot_rows),
+            "include_pilot_in_primary_comparison": False, "pre_improvement_task0": False,
+            "independent_audit": file_record(audit_path)["path"] if audit_path.exists() else None}, sources
+
+
 def audit_incomplete_probe(folder, dataset_root, cases, verifier):
     """Audit an interrupted collection without treating it as a completed efficacy experiment."""
     protocol = read(folder / "protocol.json")
+    identity = collection_identity(folder)
     plan = read(dataset_root / "plan.json")
     if protocol["dataset_manifest_sha256"] != hashlib.sha256((dataset_root / "manifest.json").read_bytes()).hexdigest():
         raise ValueError("probe dataset manifest fingerprint mismatch")
@@ -309,7 +509,7 @@ def audit_incomplete_probe(folder, dataset_root, cases, verifier):
         if any(record[k] != v for k, v in expected[key].items()):
             raise ValueError("probe request has relabeled case/role/trial/family")
         actual.add(key)
-        rows.append(record)
+        rows.append({**record, **identity})
         sources.extend(proof)
         all_calls.extend(read(path.parent / "model-calls.json"))
         events = [json.loads(line) for line in (path.parent / "events.jsonl").read_text().splitlines() if line]
@@ -347,7 +547,7 @@ def audit_incomplete_probe(folder, dataset_root, cases, verifier):
                 "final_observed_spend_usd": ledger["final_observed_spend_usd"],
                 "interpretation": "As-of cumulative key ledger observation, not a settled final invoice; delayed earlier observations must not be added to this cumulative amount or to its run delta."}
         sources.append(file_record(ledger_path))
-    return {"phase": "incomplete_supplementary_reliability_compatibility_probe",
+    return {**identity, "phase": "incomplete_supplementary_reliability_compatibility_probe",
             "include_in_primary_comparison": False, "protocol": protocol,
             "model": protocol["model"], "execution_environment": protocol["execution_environment"],
             "planned": len(expected), "observed": len(rows), "unexecuted": len(expected) - len(rows),
@@ -411,6 +611,12 @@ def audit_interruptions(folder):
 
 
 def aggregate(records):
+    for model in {r["model"] for r in records}:
+        selected = [r for r in records if r["model"] == model]
+        if len({r.get("collection_id") for r in selected}) > 1:
+            raise ValueError("cannot pool distinct collection identities for the same model")
+        if len({canonical(r.get("prompt_profile")) for r in selected}) > 1:
+            raise ValueError("cannot compare baseline/modified arms with different prompt profiles")
     sequences = defaultdict(list)
     for r in records:
         sequences[(r["model"], r["plugin"], r["sequence_kind"], r["sequence_id"], r["arm"])].append(r)
@@ -450,9 +656,14 @@ def aggregate(records):
             for field in ("total_tokens", "wall_s", "model_calls"):
                 a, b = pair["baseline"][field], pair["modified"][field]
                 changes[field] = None if a is None or b is None or a == 0 else 100 * (a - b) / a
-            pair_rows.append({"sequence_id": seq_id, **changes})
+            pair_rows.append({"sequence_id": seq_id,
+                              "both_arms_fully_successful": all(e["successes"] == e["requests"] for e in pair.values()),
+                              **changes})
         groups.append({"model": model, "plugin": plugin, "kind": kind, "arms": arms,
                        "execution_environment": next(iter(environments)),
+                       "collection_id": next((r.get("collection_id") for r in records if r["model"] == model), None),
+                       "fully_successful_pairs": sum(p["both_arms_fully_successful"] for p in pair_rows),
+                       "pairs_with_failed_requests": sum(not p["both_arms_fully_successful"] for p in pair_rows),
                        "paired_percent_reduction": {k: stats([p[k] for p in pair_rows])
                                                     for k in ("total_tokens", "wall_s", "model_calls")}})
     roles = []
@@ -519,6 +730,7 @@ def analyze(comparison_roots, task0_root, dataset_root, allow_partial=False, sup
              for c in [json.loads(line) for line in (dataset_root / name).read_text().splitlines() if line]}
     manifests = {p: load_manifest(ROOT / "plugins" / p) for p in PLUGIN_LABELS}
     records, sources, protocols, missing, supplementary, probes = [], list(static_sources), [], [], [], []
+    collections = []
     actual_models = set()
     with tempfile.TemporaryDirectory(prefix="policycheck-final-report-") as folder:
         workspace = Path(folder)
@@ -532,14 +744,14 @@ def analyze(comparison_roots, task0_root, dataset_root, allow_partial=False, sup
             return checked.valid and checked.score == 1
         for collection in comparison_roots:
             protocol = read(collection / "protocol.json")
-            if protocol["model"] in actual_models:
-                raise ValueError("multiple collections for one model require explicit reconciliation, not silent pooling")
+            identity = collection_identity(collection)
+            register_collection(identity, protocol, collections, "primary")
             actual_models.add(protocol["model"])
             if protocol["dataset_manifest_sha256"] != hashlib.sha256((dataset_root / "manifest.json").read_bytes()).hexdigest():
                 raise ValueError("experiment does not use this frozen dataset manifest")
             if protocol["plan_sha256"] != digest(plan):
                 raise ValueError("experiment plan fingerprint mismatch")
-            protocols.append(protocol)
+            protocols.append({**protocol, **identity})
             sources.append(file_record(collection / "protocol.json"))
             expected = set()
             for kind, entries in (("matched", plan["paired_sequences"]), ("zero_repeat", plan["zero_repeat_controls"])):
@@ -551,7 +763,7 @@ def analyze(comparison_roots, task0_root, dataset_root, allow_partial=False, sup
                             expected.add((sequence["sequence_id"], arm, index))
                             path = collection / sequence["sequence_id"] / arm / f"request-{index:02d}" / "comparison.json"
                             if not path.exists():
-                                missing.append({"model": protocol["model"], "sequence": sequence["sequence_id"],
+                                missing.append({**identity, "model": protocol["model"], "sequence": sequence["sequence_id"],
                                                 "arm": arm, "request_index": index, "path": str(path)})
                                 continue
                             record, proof = verify_request(path, protocol, cases, verifier)
@@ -563,7 +775,7 @@ def analyze(comparison_roots, task0_root, dataset_root, allow_partial=False, sup
                                 raise ValueError("request role was relabeled")
                             if record["family"] != cases[case_id]["family"] or record["trial"] != sequence.get("trial", 0):
                                 raise ValueError("request fixture family or trial was relabeled")
-                            records.append(record)
+                            records.append({**record, **identity})
                             sources.extend(proof)
             actual = set()
             for path in collection.rglob("comparison.json"):
@@ -578,10 +790,16 @@ def analyze(comparison_roots, task0_root, dataset_root, allow_partial=False, sup
             sources.extend(extra_sources)
         for folder in incomplete_probe_roots:
             probe, proof = audit_incomplete_probe(folder, dataset_root, cases, verifier)
-            if probe["model"] in actual_models or any(p["model"] == probe["model"] for p in probes):
-                raise ValueError("an incomplete probe cannot duplicate a primary/probe model collection")
+            register_collection(collection_identity(folder), probe["protocol"], collections, "incomplete_probe")
+            diagnosis_path = ROOT / "final/evidence/recovery/submission-diagnosis.json"
+            if diagnosis_path.exists() and read(diagnosis_path)["original_collection"] == probe["collection_path"]:
+                diagnosis, diagnostic_sources = audit_submission_diagnosis(diagnosis_path, probe, cases, verifier)
+                probe["submission_diagnosis"] = diagnosis
+                proof.extend(diagnostic_sources)
             probes.append(probe)
             sources.extend(proof)
+        compatibility, support_sources = audit_compatibility_support(protocols, verifier, not allow_partial or not missing)
+        sources.extend(support_sources)
     if missing and not allow_partial:
         raise ValueError(f"comparison is incomplete: {len(missing)} request positions are missing; no final analysis written")
     if not records:
@@ -590,15 +808,16 @@ def analyze(comparison_roots, task0_root, dataset_root, allow_partial=False, sup
     sources.extend(task0_sources)
     interruptions, interruption_sources = audit_interruptions(interruption_root or ROOT / "final/evidence/interruptions")
     sources.extend(interruption_sources)
-    accounting, accounting_sources = audit_accounting(ROOT / "final/evidence")
+    accounting, accounting_sources = audit_accounting(ROOT / "final/evidence", compatibility is not None)
     sources.extend(accounting_sources)
     episodes, groups, roles = aggregate(records)
     sensitivity = session_sensitivity(records, interruptions)
     failures = [{k: r.get(k) for k in ("model", "plugin", "sequence_id", "arm", "request_index", "request_role",
                                       "failure_stage", "failure", "wall_s", "evidence_path")} for r in records if not r["success"]]
     return {"schema": "policycheck.final-analysis/v1", "complete": not missing,
-            "missing_requests": missing, "models": sorted(actual_models), "protocols": protocols,
+            "missing_requests": missing, "models": sorted(actual_models), "protocols": protocols, "collections": collections,
             "task0": task0, "supplementary_exploration": supplementary,
+            "compatibility_recovery": compatibility,
             "incomplete_probes": probes,
             "infrastructure_interruptions": interruptions, "session_sensitivity": sensitivity,
             "accounting_observation": accounting,
@@ -613,6 +832,9 @@ def analyze(comparison_roots, task0_root, dataset_root, allow_partial=False, sup
                             "tokens": "provider input + output, not plus cached/reasoning subsets",
                             "missing_usage": "null remains unknown; known_sum is not substituted",
                             "variation": "sample SD across five paired trials; not a confidence interval",
+                            "collection_identity": "retained protocol location plus SHA-256; older incomplete attempts stay separate even when their underlying model matches a completed collection",
+                            "compatibility_prompt": "when declared, both arms use original task prompt plus the same exact compatibility suffix; it is not the original RUSH prompt protocol or a second pre-improvement Task 0 model",
+                            "failure_confounding": "all completed positions, including failures, remain in totals; lower cost or time with failed requests does not by itself demonstrate efficiency at equal correctness",
                             "controls": "one fresh control per task/model/arm, outside five-trial matched estimates"}}
 
 
@@ -629,6 +851,7 @@ def plots(analysis, destination):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.patches import Patch
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11.5, "axes.spines.top": False,
                          "axes.spines.right": False, "pdf.fonttype": 42})
@@ -637,23 +860,27 @@ def plots(analysis, destination):
         groups = sorted([g for g in analysis["groups"] if g["model"] == model and g["kind"] == "matched"],
                         key=lambda g: list(PLUGIN_LABELS).index(g["plugin"]))
         figure, axes = plt.subplots(1, 2, figsize=(10.6, 4.2), constrained_layout=True)
+        baseline_label = ("Baseline (shared compat. prompt)" if any(p["model"] == model and p.get("prompt_profile")
+                                                                  for p in analysis["protocols"]) else "Original NanoAgent")
+        arm_styles = ((-0.19, "baseline", "#6B7E94", baseline_label),
+                      (0.19, "modified", "#218A85", "Verified-result reuse"))
         for axis, metric, title in zip(axes, ("total_tokens", "wall_s"),
                                        ("Tokens per four-request sequence", "Seconds per four-request sequence"), strict=True):
-            for offset, arm, color, label in ((-0.19, "baseline", "#6B7E94", "Original NanoAgent"),
-                                              (0.19, "modified", "#218A85", "Verified-result reuse")):
+            for offset, arm, color, _ in arm_styles:
                 for index, group in enumerate(groups):
                     value = group["arms"][arm]["metrics"][metric]
                     if value["missing"] or value["mean"] is None:
                         axis.text(index + offset, 0, "N/A", rotation=90, va="bottom", ha="center")
                         continue
                     axis.bar(index + offset, value["mean"], width=0.36, color=color,
-                             yerr=value["sample_sd"] or 0, capsize=3, label=label if index == 0 else None)
+                             yerr=value["sample_sd"] or 0, capsize=3)
             axis.set_xticks(range(len(groups)), [PLUGIN_LABELS[g["plugin"]] for g in groups])
             axis.set_title(title, loc="left", weight="bold")
             axis.set_ylim(bottom=0)
             axis.grid(axis="y", alpha=0.18)
             axis.set_axisbelow(True)
-        axes[0].legend(frameon=False, fontsize=10)
+        axes[0].legend(handles=[Patch(facecolor=color, label=label) for _, _, color, label in arm_styles],
+                       frameon=False, fontsize=10)
         environment = analysis.get("environments", {}).get(model, "not_recorded")
         figure.suptitle(f"{model} | {environment}\n50% repeat workload; means ± sample SD, n = 5 per task and arm", fontsize=11)
         stem = "main-comparison-" + hashlib.sha256(model.encode()).hexdigest()[:8]
@@ -690,7 +917,7 @@ def main():
     probe_rows = []
     for probe in analysis["incomplete_probes"]:
         for record in probe["requests"]:
-            row = {k: record[k] for k in ("model", "execution_environment", "plugin", "sequence_id", "arm",
+            row = {k: record[k] for k in ("collection_id", "collection_path", "model", "execution_environment", "plugin", "sequence_id", "arm",
                                          "request_index", "request_role", "success", "history_hit", "model_calls", "wall_s")}
             row.update({k: record["usage"][k]["value"] for k in FIELDS})
             row.update(failure_stage=record["failure_stage"], failure=json.dumps(record["failure"]),
@@ -710,7 +937,7 @@ def main():
     write_csv(args.output / "session-sensitivity.csv", sensitivity_rows)
     request_rows = []
     for r in analysis["requests"]:
-        row = {k: r[k] for k in ("model", "plugin", "sequence_id", "sequence_kind", "trial", "family", "arm",
+        row = {k: r[k] for k in ("collection_id", "collection_path", "model", "plugin", "sequence_id", "sequence_kind", "trial", "family", "arm",
                                  "request_index", "request_role", "success", "history_hit", "model_calls", "wall_s")}
         row.update({k: r["usage"][k]["value"] for k in FIELDS})
         row["execution_environment"] = r.get("execution_environment", "not_recorded")

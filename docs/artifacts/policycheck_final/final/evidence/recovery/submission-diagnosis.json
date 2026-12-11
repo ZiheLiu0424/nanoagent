@@ -1,0 +1,1922 @@
+{
+  "schema": "policycheck.submission-diagnosis/v1",
+  "created_at": "2026-12-11T22:15:31.599505+00:00",
+  "diagnostic_only": true,
+  "original_collection": "final/evidence/comparison/model_2-v2",
+  "original_protocol": {
+    "path": "final/evidence/comparison/model_2-v2/protocol.json",
+    "sha256": "55bf5aa96efed0070e83a6f853c6db9e91154a927bd31bd3fba208c8811f144d",
+    "bytes": 4172
+  },
+  "original_model": "google/gemini-2.5-flash-lite",
+  "original_environment": "independent_openrouter_api",
+  "original_recorded_results": {
+    "positions": 32,
+    "successes": 0,
+    "model_calls": 90,
+    "failure_stages": {
+      "model_request": 19,
+      "missing_submission": 12,
+      "model_admission": 1
+    }
+  },
+  "classification_counts": {
+    "accepted_submission_then_post_submission_provider_error": 19,
+    "required_nullable_fields_omitted_then_no_corrected_submit": 8,
+    "empty_normalized_reply_before_any_submit": 4,
+    "local_budget_admission_interruption": 1
+  },
+  "posthoc_check": {
+    "accepted_submissions_checked": 19,
+    "output_schema_valid": 19,
+    "fresh_official_verifier_valid": 19,
+    "invalid_positions": [],
+    "verifier_sha256": "2212b5a2f37b5805d4b93a8efd06561a3d0e6c7f1f14e0237536c8a1448eda3c",
+    "verifier_matches_original_protocol": true,
+    "real_model_calls_made": 0,
+    "provider_api_requests_made": 0,
+    "interpretation": "19 outputs accepted by the original submit tool are independently valid when checked offline now. Their original task executions still failed after submission, before the original task-result/verdict finalization. These checks do not retroactively create successful formal positions, cache entries or cache hits."
+  },
+  "positions": [
+    {
+      "position": "model_2.pc-coverage-timeline.t0/baseline/request-00",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/comparison.json",
+          "sha256": "2315598ae24b9df7df1e75b964f5fa525914346bbd01492cd97dbd5670460f0c",
+          "bytes": 3694
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/model-calls.json",
+          "sha256": "8c01bfe38460f460d690eae878a4863056ca014a30d42047e9fe8de572994d9d",
+          "bytes": 3404
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/events.jsonl",
+          "sha256": "9bf46ce528948404683a4377327477395ba328a213c6afc90b682a66066a89f2",
+          "bytes": 46531
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/input.json",
+          "sha256": "222e9dc57a5df04d886c5d3b6b44332b39ed2259f86e45de762cd4c0359afa68",
+          "bytes": 1119
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:52:26.728239+00:00",
+      "submit_output_sha256": "e701917192342b6e6060274c29760f78f012fcb0b3d991b605c268230cabda4e",
+      "input_sha256": "e9250475cf02f04b103691891bf24caa4f5dd57e74522314fdfda2eb56411847",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 3
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t0/baseline/request-01",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/comparison.json",
+          "sha256": "e709740facd7f55c389377991f61c91c7c352324271bc4333416e2f78711691e",
+          "bytes": 3708
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/model-calls.json",
+          "sha256": "f67d78275554ed758ccb37f1eee03ddceff0bc613f3dad7d183a87e080dc42da",
+          "bytes": 3410
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/events.jsonl",
+          "sha256": "198a32197433b02f392e6e899c105d7f271b1cc48762e41b3a05076fe5b88754",
+          "bytes": 46548
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/input.json",
+          "sha256": "222e9dc57a5df04d886c5d3b6b44332b39ed2259f86e45de762cd4c0359afa68",
+          "bytes": 1119
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:52:30.344465+00:00",
+      "submit_output_sha256": "e701917192342b6e6060274c29760f78f012fcb0b3d991b605c268230cabda4e",
+      "input_sha256": "e9250475cf02f04b103691891bf24caa4f5dd57e74522314fdfda2eb56411847",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 3
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t0/baseline/request-02",
+      "original_failure_stage": "missing_submission",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 0,
+      "rejected_submit_events": 1,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/comparison.json",
+          "sha256": "f775bf0735fec06f194fa7c740d77dcce857dc0a46affa7f385e9ce2a9ecc70e",
+          "bytes": 3751
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/model-calls.json",
+          "sha256": "5b9fe192254b060a8df9f04e9515b125ac94ee351e80d9acf9ab4ded2a86a832",
+          "bytes": 70649
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/events.jsonl",
+          "sha256": "68f3d8f125b71b93cea26f0515a285f48aa6a9f9c5cb1cd0311dc1c2995a9fda",
+          "bytes": 495600
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/input.json",
+          "sha256": "732631d52e3bd366a49794cdaeeb6a2eeb8ccaff4d275e1971f0a25f37981de3",
+          "bytes": 1119
+        }
+      ],
+      "category": "required_nullable_fields_omitted_then_no_corrected_submit",
+      "submit_errors": [
+        "Error: ValueError: CoverageOutput.resolutions[2] is missing field(s): terms, version_id"
+      ],
+      "final_content_characters": 66883,
+      "final_completion_tokens": 16384,
+      "reached_output_token_cap": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t0/baseline/request-03",
+      "original_failure_stage": "missing_submission",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 0,
+      "rejected_submit_events": 1,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/comparison.json",
+          "sha256": "08006463a26a44fb1ec5725120352bc02c4ba8a40db36e73ad980d6e02b14361",
+          "bytes": 3756
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/model-calls.json",
+          "sha256": "efa57349c5367650a9df644bd121efd865706c284d569b23f7dff0a94540c1e6",
+          "bytes": 70652
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/events.jsonl",
+          "sha256": "2db7ecd486450947b515066a42d09258c8ecd2967f3ed874a56aca38c90b8a3b",
+          "bytes": 495666
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/input.json",
+          "sha256": "732631d52e3bd366a49794cdaeeb6a2eeb8ccaff4d275e1971f0a25f37981de3",
+          "bytes": 1119
+        }
+      ],
+      "category": "required_nullable_fields_omitted_then_no_corrected_submit",
+      "submit_errors": [
+        "Error: ValueError: CoverageOutput.resolutions[2] is missing field(s): terms, version_id"
+      ],
+      "final_content_characters": 66883,
+      "final_completion_tokens": 16384,
+      "reached_output_token_cap": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t0/modified/request-00",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/comparison.json",
+          "sha256": "df40ceff2696286754757af1e785eeeae78947734e29434d581512418bdedefe",
+          "bytes": 3712
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/model-calls.json",
+          "sha256": "66f6ab1c8879f565da8fb24eaba074e080ea799371588da25c9d3440808a932f",
+          "bytes": 3409
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/events.jsonl",
+          "sha256": "1070e5ccf4a3ec1916d39fae45dd4384f8c7d1200bf68685ab6857ec4280d829",
+          "bytes": 46570
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/input.json",
+          "sha256": "222e9dc57a5df04d886c5d3b6b44332b39ed2259f86e45de762cd4c0359afa68",
+          "bytes": 1119
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:53:43.939305+00:00",
+      "submit_output_sha256": "e701917192342b6e6060274c29760f78f012fcb0b3d991b605c268230cabda4e",
+      "input_sha256": "e9250475cf02f04b103691891bf24caa4f5dd57e74522314fdfda2eb56411847",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 3
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t0/modified/request-01",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/comparison.json",
+          "sha256": "a30a4bd4b3e2fe06b599026b21975ed8d4d09f9404f9b73d33dad7d4ca072ef0",
+          "bytes": 3720
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/model-calls.json",
+          "sha256": "f490de8fc0ac18cb117128dc5afbb89f98c3807a11220eaebc268b4e6e8d9434",
+          "bytes": 3410
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/events.jsonl",
+          "sha256": "6cd8583875f35a8cce68314da71dc7e73046b4aa3a74b7cd4ddc5b4f2748bb51",
+          "bytes": 46568
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/input.json",
+          "sha256": "222e9dc57a5df04d886c5d3b6b44332b39ed2259f86e45de762cd4c0359afa68",
+          "bytes": 1119
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:53:48.035110+00:00",
+      "submit_output_sha256": "e701917192342b6e6060274c29760f78f012fcb0b3d991b605c268230cabda4e",
+      "input_sha256": "e9250475cf02f04b103691891bf24caa4f5dd57e74522314fdfda2eb56411847",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 3
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t0/modified/request-02",
+      "original_failure_stage": "missing_submission",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 0,
+      "rejected_submit_events": 1,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/comparison.json",
+          "sha256": "e25fa258f33d737f8c73266186f194c6fdfd84d2ad90d8659b70511c1935d39b",
+          "bytes": 3766
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/model-calls.json",
+          "sha256": "b0b4aec8db9661147179e380e406b8e6a0c67fb4872b5ecc809e06e5709709e9",
+          "bytes": 70652
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/events.jsonl",
+          "sha256": "927cedf113716c6444b3c4702aedd3339a813f059396c11f81db0ccf999b229a",
+          "bytes": 495656
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/input.json",
+          "sha256": "732631d52e3bd366a49794cdaeeb6a2eeb8ccaff4d275e1971f0a25f37981de3",
+          "bytes": 1119
+        }
+      ],
+      "category": "required_nullable_fields_omitted_then_no_corrected_submit",
+      "submit_errors": [
+        "Error: ValueError: CoverageOutput.resolutions[2] is missing field(s): terms, version_id"
+      ],
+      "final_content_characters": 66883,
+      "final_completion_tokens": 16384,
+      "reached_output_token_cap": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t0/modified/request-03",
+      "original_failure_stage": "missing_submission",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 0,
+      "rejected_submit_events": 1,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/comparison.json",
+          "sha256": "c8dd421412f77bde3645cb0b68736f40fdaa022b818251a91f1c10641f208cdb",
+          "bytes": 3773
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/model-calls.json",
+          "sha256": "9708113ce12b69e577e11812bbf87723dde0f0d352af9305fcdb0828471c9ff8",
+          "bytes": 70654
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/events.jsonl",
+          "sha256": "5df624ca29707bd15a3324e8957afb118a2634a3466411ee37c7af5a49c361e4",
+          "bytes": 495662
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/input.json",
+          "sha256": "732631d52e3bd366a49794cdaeeb6a2eeb8ccaff4d275e1971f0a25f37981de3",
+          "bytes": 1119
+        }
+      ],
+      "category": "required_nullable_fields_omitted_then_no_corrected_submit",
+      "submit_errors": [
+        "Error: ValueError: CoverageOutput.resolutions[2] is missing field(s): terms, version_id"
+      ],
+      "final_content_characters": 66883,
+      "final_completion_tokens": 16384,
+      "reached_output_token_cap": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t1/baseline/request-00",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/comparison.json",
+          "sha256": "9e85362c15dc85d2c276bfc43816f2572998c13f70415cbd0a2582dee74eb85b",
+          "bytes": 3699
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/model-calls.json",
+          "sha256": "c81f758013693db2bcfb0a947e8112c206fc4c39f624c3f2c518a471c8ee56ba",
+          "bytes": 5105
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/events.jsonl",
+          "sha256": "8865e9e8d5f6a5071dca3aae04775f759ed44089556c26e1c5ec1c0b9495521f",
+          "bytes": 62829
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/input.json",
+          "sha256": "a06a2925723f41fef6fbb8cefe52e7cd720fe85efecf04fe4b8803ac76f2b763",
+          "bytes": 2614
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:55:28.076124+00:00",
+      "submit_output_sha256": "ec3e694d490bf02e8ff2505513170e3fba863abe12abd48238bde34db23bfffe",
+      "input_sha256": "c0cbd6c09ff23822c42a4cce07ad510e80ee00549ad6b79ec0f047c4c8e891dc",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 5
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t1/baseline/request-01",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/comparison.json",
+          "sha256": "fe829ca5978e5d362356cae7e03306fbd8ffaa4c5678b86cb7aa1f418cf42206",
+          "bytes": 3707
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/model-calls.json",
+          "sha256": "a1df722c65f90a06be8d994290bda7c4c01cf61fc77279730b76517995454d1a",
+          "bytes": 5103
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/events.jsonl",
+          "sha256": "89d6bdc8c048692db0d84453e510d3034470e0563505bf904c79b2af913e9385",
+          "bytes": 62827
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/input.json",
+          "sha256": "a06a2925723f41fef6fbb8cefe52e7cd720fe85efecf04fe4b8803ac76f2b763",
+          "bytes": 2614
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:55:33.060830+00:00",
+      "submit_output_sha256": "ec3e694d490bf02e8ff2505513170e3fba863abe12abd48238bde34db23bfffe",
+      "input_sha256": "c0cbd6c09ff23822c42a4cce07ad510e80ee00549ad6b79ec0f047c4c8e891dc",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 5
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t1/baseline/request-02",
+      "original_failure_stage": "missing_submission",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 0,
+      "rejected_submit_events": 1,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/comparison.json",
+          "sha256": "066c5a5b8683da6c036d6f0936a06f606bc4178ba45d2ad4f08576df7d126cd0",
+          "bytes": 3751
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/model-calls.json",
+          "sha256": "2724178b9c97e3c3f1e4a2aa488b1b1a6149a4384cdaac986663cdaa34474eec",
+          "bytes": 5338
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/events.jsonl",
+          "sha256": "e89f3346f19552f9cea11df92d7c830933251fccbb3ead59072ebd5d57d4bef9",
+          "bytes": 66699
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/input.json",
+          "sha256": "90ee5cff83b51c084cc4d45207e0dabbfde9c0fee4af7e3eb566547a6a864d92",
+          "bytes": 2614
+        }
+      ],
+      "category": "required_nullable_fields_omitted_then_no_corrected_submit",
+      "submit_errors": [
+        "Error: ValueError: CoverageOutput.resolutions[3] is missing field(s): terms"
+      ],
+      "final_content_characters": 120,
+      "final_completion_tokens": 30,
+      "reached_output_token_cap": false
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t1/baseline/request-03",
+      "original_failure_stage": "missing_submission",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 0,
+      "rejected_submit_events": 1,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/comparison.json",
+          "sha256": "4ecb85170aa89e671e5f5b3fc4e93472143e1918c16ad80be576c4fa666de5ef",
+          "bytes": 3760
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/model-calls.json",
+          "sha256": "48c6aacf153bc55e3ef888899615ef44d6bffc7db2c491dc4118204f96f2077b",
+          "bytes": 5337
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/events.jsonl",
+          "sha256": "b404e37503720328f29772137d8c720c88584aef65aabf7acfeae83624cd71e7",
+          "bytes": 66702
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/input.json",
+          "sha256": "90ee5cff83b51c084cc4d45207e0dabbfde9c0fee4af7e3eb566547a6a864d92",
+          "bytes": 2614
+        }
+      ],
+      "category": "required_nullable_fields_omitted_then_no_corrected_submit",
+      "submit_errors": [
+        "Error: ValueError: CoverageOutput.resolutions[3] is missing field(s): terms"
+      ],
+      "final_content_characters": 120,
+      "final_completion_tokens": 30,
+      "reached_output_token_cap": false
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t1/modified/request-00",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/comparison.json",
+          "sha256": "4f63178de97cf0177e7d25936203b2031ff3e53271869cb188ea20dd358c8721",
+          "bytes": 3712
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/model-calls.json",
+          "sha256": "8ac7c4a190d2f15836d034601f9082a69f86b6142a08a4ac3ced085c16c8cb06",
+          "bytes": 5100
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/events.jsonl",
+          "sha256": "89966ab7c3344e823d746b24f1d2f638369379e65d0e01b4616ff3d6ac973bbd",
+          "bytes": 62813
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/input.json",
+          "sha256": "a06a2925723f41fef6fbb8cefe52e7cd720fe85efecf04fe4b8803ac76f2b763",
+          "bytes": 2614
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:55:05.599324+00:00",
+      "submit_output_sha256": "ec3e694d490bf02e8ff2505513170e3fba863abe12abd48238bde34db23bfffe",
+      "input_sha256": "c0cbd6c09ff23822c42a4cce07ad510e80ee00549ad6b79ec0f047c4c8e891dc",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 5
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t1/modified/request-01",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/comparison.json",
+          "sha256": "c55bd6a31d6d03ccfaf927469329ee4faeebe6c771121de3213fa62130e275ba",
+          "bytes": 3722
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/model-calls.json",
+          "sha256": "ae5d517ba477620867e25acc6abbac3f9ed10a9db10b2fb1bce758ec802573ad",
+          "bytes": 5103
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/events.jsonl",
+          "sha256": "9488c66f3c151a590f755cf613a603e969e9c703f3186fa2617cda67e5cce79b",
+          "bytes": 62825
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/input.json",
+          "sha256": "a06a2925723f41fef6fbb8cefe52e7cd720fe85efecf04fe4b8803ac76f2b763",
+          "bytes": 2614
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:55:10.773568+00:00",
+      "submit_output_sha256": "ec3e694d490bf02e8ff2505513170e3fba863abe12abd48238bde34db23bfffe",
+      "input_sha256": "c0cbd6c09ff23822c42a4cce07ad510e80ee00549ad6b79ec0f047c4c8e891dc",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 5
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t1/modified/request-02",
+      "original_failure_stage": "missing_submission",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 0,
+      "rejected_submit_events": 1,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/comparison.json",
+          "sha256": "ffb1b6a8accdc9428d9fa86a6b26aa06f4495c777fd35e2c2e2f712365411e8e",
+          "bytes": 3764
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/model-calls.json",
+          "sha256": "9dcf0ff3f6c49ecfaba13648121dbbeb3b90d1b514075edbf28aeb0a58b37394",
+          "bytes": 5330
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/events.jsonl",
+          "sha256": "1e7a49eb3b2ba501c1609cffad57667b86f5c60a9f379ec756a0bea5a3cdaec4",
+          "bytes": 66685
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/input.json",
+          "sha256": "90ee5cff83b51c084cc4d45207e0dabbfde9c0fee4af7e3eb566547a6a864d92",
+          "bytes": 2614
+        }
+      ],
+      "category": "required_nullable_fields_omitted_then_no_corrected_submit",
+      "submit_errors": [
+        "Error: ValueError: CoverageOutput.resolutions[3] is missing field(s): terms"
+      ],
+      "final_content_characters": 120,
+      "final_completion_tokens": 30,
+      "reached_output_token_cap": false
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t1/modified/request-03",
+      "original_failure_stage": "missing_submission",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 0,
+      "rejected_submit_events": 1,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/comparison.json",
+          "sha256": "db98cfc059f983b5e150e5205c0a5a7034888c1531f852ba58f6914310f29127",
+          "bytes": 3774
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/model-calls.json",
+          "sha256": "117eaf5e04c6131270e79110d878a09add13144fe40007e7913df85ecae45c85",
+          "bytes": 5336
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/events.jsonl",
+          "sha256": "e171b73a5ba431ea74a70301227ff1dd3e02991ab49c2bb536164f37ad49592c",
+          "bytes": 66701
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/input.json",
+          "sha256": "90ee5cff83b51c084cc4d45207e0dabbfde9c0fee4af7e3eb566547a6a864d92",
+          "bytes": 2614
+        }
+      ],
+      "category": "required_nullable_fields_omitted_then_no_corrected_submit",
+      "submit_errors": [
+        "Error: ValueError: CoverageOutput.resolutions[3] is missing field(s): terms"
+      ],
+      "final_content_characters": 120,
+      "final_completion_tokens": 30,
+      "reached_output_token_cap": false
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t2/baseline/request-00",
+      "original_failure_stage": "missing_submission",
+      "original_success": false,
+      "original_model_calls": 2,
+      "accepted_submit_events": 0,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/comparison.json",
+          "sha256": "164958d9f424a72a101697e581e95142ca8fd2a3ea06a28d29f94731bacf3d92",
+          "bytes": 3737
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/model-calls.json",
+          "sha256": "76c30e87e6cf1195a35ba71190c29edfb3d9fd9d4bf4400100b378bb1ee1a08a",
+          "bytes": 4763
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/events.jsonl",
+          "sha256": "a2863138482c3a6a2cad5d227acb8e91c4058e1297cc3f7e33e2fdcb37cf362d",
+          "bytes": 56183
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/input.json",
+          "sha256": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+          "bytes": 4717
+        }
+      ],
+      "category": "empty_normalized_reply_before_any_submit",
+      "normalized_final_response": {
+        "content": null,
+        "tool_calls": []
+      },
+      "normalized_final_usage": {},
+      "wire_level_cause": "Unknown: original evidence does not retain complete SSE chunks or finish reason."
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t2/baseline/request-01",
+      "original_failure_stage": "missing_submission",
+      "original_success": false,
+      "original_model_calls": 2,
+      "accepted_submit_events": 0,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/comparison.json",
+          "sha256": "dcbe0a3a38b7a7887e64c35e2f79b2ec77430e43cf725a6b7f1480e6d2db2ca5",
+          "bytes": 3746
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/model-calls.json",
+          "sha256": "9dcaa9c54d10976b880c06cecb5362d132edee64285ee393fbaf1cf78e0c9aeb",
+          "bytes": 4766
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/events.jsonl",
+          "sha256": "38430a106b71ee3364abc37fa11a128d7bfddb7ab1cb6cc5e88f85eaa15d60e7",
+          "bytes": 56180
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/input.json",
+          "sha256": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+          "bytes": 4717
+        }
+      ],
+      "category": "empty_normalized_reply_before_any_submit",
+      "normalized_final_response": {
+        "content": null,
+        "tool_calls": []
+      },
+      "normalized_final_usage": {},
+      "wire_level_cause": "Unknown: original evidence does not retain complete SSE chunks or finish reason."
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t2/baseline/request-02",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/comparison.json",
+          "sha256": "de2eac0f9b9e3b216fb83b35365e51f36fccc77fc578d49d9646c804c67d1a2d",
+          "bytes": 3710
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/model-calls.json",
+          "sha256": "0c823c9897e78c69dd35ab86ab25cc2490b40a57813a59b02c06f6bafa3d052d",
+          "bytes": 7806
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/events.jsonl",
+          "sha256": "863201a2340b394619a4d780b5aa6c2478967d0a098f7fe6961dd880b59883f7",
+          "bytes": 88266
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/input.json",
+          "sha256": "a5fb0e9dea4473a92a325cd4e6975f07a38bc321fb9d1c4b235c723c53faa2e4",
+          "bytes": 4717
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:56:03.961344+00:00",
+      "submit_output_sha256": "5d7c617a2c9c0ca8d2dd3d19d9ae2fe66c98fc293379ca58c741be83d07389f5",
+      "input_sha256": "37d012de6c79a1d2d0096c2b4ec872160d4a420f8ebc5d2256d88492ea376383",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 9
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t2/baseline/request-03",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/comparison.json",
+          "sha256": "09dfdcabfb9a502e54b06df1f21a54cc9a515578c01008451fb549d214d9c487",
+          "bytes": 3717
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/model-calls.json",
+          "sha256": "bc87ff377942c6dd1903d3305b7f5b0262efd7583f09f898a1d798949a32149b",
+          "bytes": 7807
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/events.jsonl",
+          "sha256": "06ebcd23151e68816f4dbdb44ff3a28e0bafcec5c5ccbdbfc00778bd087f7993",
+          "bytes": 88271
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/input.json",
+          "sha256": "a5fb0e9dea4473a92a325cd4e6975f07a38bc321fb9d1c4b235c723c53faa2e4",
+          "bytes": 4717
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:56:11.003280+00:00",
+      "submit_output_sha256": "5d7c617a2c9c0ca8d2dd3d19d9ae2fe66c98fc293379ca58c741be83d07389f5",
+      "input_sha256": "37d012de6c79a1d2d0096c2b4ec872160d4a420f8ebc5d2256d88492ea376383",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 9
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t2/modified/request-00",
+      "original_failure_stage": "missing_submission",
+      "original_success": false,
+      "original_model_calls": 2,
+      "accepted_submit_events": 0,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/comparison.json",
+          "sha256": "432ba4a5a1331872a907904e0ac34e5150ac733cb0c9c40838e1ebf85e45c778",
+          "bytes": 3751
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/model-calls.json",
+          "sha256": "9cd272dbfc5caab8e157059f067b6e610377c0e178c1171af8d738202b1515b1",
+          "bytes": 4764
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/events.jsonl",
+          "sha256": "19b2b4e50deb75868df6604d6cf98df64ff58442fd60b1c2c2e421388c396f7b",
+          "bytes": 56189
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/input.json",
+          "sha256": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+          "bytes": 4717
+        }
+      ],
+      "category": "empty_normalized_reply_before_any_submit",
+      "normalized_final_response": {
+        "content": null,
+        "tool_calls": []
+      },
+      "normalized_final_usage": {},
+      "wire_level_cause": "Unknown: original evidence does not retain complete SSE chunks or finish reason."
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t2/modified/request-01",
+      "original_failure_stage": "missing_submission",
+      "original_success": false,
+      "original_model_calls": 2,
+      "accepted_submit_events": 0,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/comparison.json",
+          "sha256": "2ba1c2ad2949b6aa143637a3034e22cdd327af590bb4f32d1843d4664865e5c0",
+          "bytes": 3760
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/model-calls.json",
+          "sha256": "d8817f3c75762594b89944537c47d08fb5df027a94126cf4831c2843877ea0a2",
+          "bytes": 4766
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/events.jsonl",
+          "sha256": "624d4b881219f7717ade2b5fda028e181999172a0300d69ae9606c1173a11a04",
+          "bytes": 56188
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/input.json",
+          "sha256": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+          "bytes": 4717
+        }
+      ],
+      "category": "empty_normalized_reply_before_any_submit",
+      "normalized_final_response": {
+        "content": null,
+        "tool_calls": []
+      },
+      "normalized_final_usage": {},
+      "wire_level_cause": "Unknown: original evidence does not retain complete SSE chunks or finish reason."
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t2/modified/request-02",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/comparison.json",
+          "sha256": "5b479eb072944db9cc4158e71c5dceab0018b498e8fbe29c788475d8a30e245e",
+          "bytes": 3724
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/model-calls.json",
+          "sha256": "21ac0a5e0751f4c0a70a9b761afca36d1ba5c23348575803c9c106c9f9651ce8",
+          "bytes": 7806
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/events.jsonl",
+          "sha256": "14df2080054ea2343e56f396fa9b2f7ec31065b17ae62283988ca02841425cfc",
+          "bytes": 88265
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/input.json",
+          "sha256": "a5fb0e9dea4473a92a325cd4e6975f07a38bc321fb9d1c4b235c723c53faa2e4",
+          "bytes": 4717
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:56:35.137901+00:00",
+      "submit_output_sha256": "5d7c617a2c9c0ca8d2dd3d19d9ae2fe66c98fc293379ca58c741be83d07389f5",
+      "input_sha256": "37d012de6c79a1d2d0096c2b4ec872160d4a420f8ebc5d2256d88492ea376383",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 9
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t2/modified/request-03",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/comparison.json",
+          "sha256": "c7c2daa539724a531e6442976264f559657269ac04dcf44e09bc8fddede7de62",
+          "bytes": 3729
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/model-calls.json",
+          "sha256": "ccf2088cd8ab686067c1ea3623453474f660ed5cf374eeb213e672a4bbb2ce38",
+          "bytes": 7809
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/events.jsonl",
+          "sha256": "1962353ead7310178cb253713b640b238a861b95f3d2dcf5e5412339d34c889b",
+          "bytes": 88267
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/input.json",
+          "sha256": "a5fb0e9dea4473a92a325cd4e6975f07a38bc321fb9d1c4b235c723c53faa2e4",
+          "bytes": 4717
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:56:42.219160+00:00",
+      "submit_output_sha256": "5d7c617a2c9c0ca8d2dd3d19d9ae2fe66c98fc293379ca58c741be83d07389f5",
+      "input_sha256": "37d012de6c79a1d2d0096c2b4ec872160d4a420f8ebc5d2256d88492ea376383",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 9
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t3/baseline/request-00",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/comparison.json",
+          "sha256": "a18664859d8bd708e3d31445ec862f08f5c1696789626401d5399626e4ac3543",
+          "bytes": 3699
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/model-calls.json",
+          "sha256": "9ad7312c2f3d01b38e779e9cb1cd23587825fe52f8c55c77a6667872c4f6b861",
+          "bytes": 3409
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/events.jsonl",
+          "sha256": "404365e166267045ff5dc8cc58f76ab3e28fdb76aec1cb8de400be5a44ea6b03",
+          "bytes": 46567
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/input.json",
+          "sha256": "0fd3b5de95ab4d73c2e9f569a75747ae78bb25b2e0b06ac1925352911b480efb",
+          "bytes": 1119
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:57:02.036209+00:00",
+      "submit_output_sha256": "db246b43ed1f26636831b0068f1bac2d53521e00ae9f8315fe1e39c6b3df8e84",
+      "input_sha256": "cda311406b331d1615cde9afc2d11b601b61e26d7aa63629b7203d1f98ccbb9a",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 3
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t3/baseline/request-01",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/comparison.json",
+          "sha256": "32b7ab735dff4aeb568dd290dfa9d2f032254b992a32cc46ce7ebfd49eb833e3",
+          "bytes": 3706
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/model-calls.json",
+          "sha256": "a9fcdd289416b20405f157e080c1c1c85f823d77ca084e17cd09457fb7307238",
+          "bytes": 3410
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/events.jsonl",
+          "sha256": "154ee8aaac35294ba594ed1ac78d3f71dd2b2d707a0af220352fa2bcbe61b60e",
+          "bytes": 46569
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/input.json",
+          "sha256": "0fd3b5de95ab4d73c2e9f569a75747ae78bb25b2e0b06ac1925352911b480efb",
+          "bytes": 1119
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:57:06.181586+00:00",
+      "submit_output_sha256": "db246b43ed1f26636831b0068f1bac2d53521e00ae9f8315fe1e39c6b3df8e84",
+      "input_sha256": "cda311406b331d1615cde9afc2d11b601b61e26d7aa63629b7203d1f98ccbb9a",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 3
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t3/baseline/request-02",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/comparison.json",
+          "sha256": "e3beee264bffd625a2e5f75f0f79b2e5de075b5112d28f87780e2675e8694e83",
+          "bytes": 3709
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/model-calls.json",
+          "sha256": "53b8ac6892cede169a9cd7ba35e1b475aafcab1c000027fd6c207c67647a2e0c",
+          "bytes": 3411
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/events.jsonl",
+          "sha256": "ad69753914f3bb522cd112313c08dcbac6fe4563284b4c91d5b24c3fa938253c",
+          "bytes": 46576
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/input.json",
+          "sha256": "b4310dffa16037637715deb25b0865862ff5e0a037f04e7df0c227b9c212708f",
+          "bytes": 1119
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:57:10.000105+00:00",
+      "submit_output_sha256": "1a8af5c9ad4389f7369afab6720461c2d400efdb7fde433b68c5b0cae93aefa5",
+      "input_sha256": "241d2cb7505583ac7b4cfa039ddb36f24ebf211a33fe0c1bb8cd0d223f163f2f",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 3
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t3/baseline/request-03",
+      "original_failure_stage": "model_admission",
+      "original_success": false,
+      "original_model_calls": 1,
+      "accepted_submit_events": 0,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/comparison.json",
+          "sha256": "c8c4e2d818619d6dcdc995aaba988908473eb4d7fb7f999b9632d656fa11df29",
+          "bytes": 3758
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/model-calls.json",
+          "sha256": "5ebe6b2bc151d625755c9d99af5c115f543dcbb00b9b973650be25b2321c0c02",
+          "bytes": 1596
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/events.jsonl",
+          "sha256": "818024aa6381f618a594c26f7ef2239734c6ba3f4675e9560974c0f9adf36df7",
+          "bytes": 18877
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/input.json",
+          "sha256": "b4310dffa16037637715deb25b0865862ff5e0a037f04e7df0c227b9c212708f",
+          "bytes": 1119
+        }
+      ],
+      "category": "local_budget_admission_interruption",
+      "failure": {
+        "type": "BudgetExceeded",
+        "message": "budget guard observed a usage rollback; inspect account before continuing"
+      },
+      "provider_call_denied_before_dispatch": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t3/modified/request-00",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/comparison.json",
+          "sha256": "3abd760ff4493c70a11481f73ec3d58db68105cea01fdb299a390641839e5e50",
+          "bytes": 3710
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/model-calls.json",
+          "sha256": "204cbdc1f4ffa7e3066ab7beae45e4796ef35e9739f2e91de6175fa7761c94fc",
+          "bytes": 3406
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/events.jsonl",
+          "sha256": "98e541bc68dc2778269d0498246f33f96702e8c99670b8dc0c703776297c75d8",
+          "bytes": 46558
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/input.json",
+          "sha256": "0fd3b5de95ab4d73c2e9f569a75747ae78bb25b2e0b06ac1925352911b480efb",
+          "bytes": 1119
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:56:46.302226+00:00",
+      "submit_output_sha256": "db246b43ed1f26636831b0068f1bac2d53521e00ae9f8315fe1e39c6b3df8e84",
+      "input_sha256": "cda311406b331d1615cde9afc2d11b601b61e26d7aa63629b7203d1f98ccbb9a",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 3
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t3/modified/request-01",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/comparison.json",
+          "sha256": "67597351725f003caa758adde73fafc94a85d97704240792b06311c42058a50c",
+          "bytes": 3719
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/model-calls.json",
+          "sha256": "a6ed8d23b044962c2145510a96d17516e05296c715708529d719d98c7781cf06",
+          "bytes": 3410
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/events.jsonl",
+          "sha256": "4024d4f296ef94618a1af7f87aec6604fa982a2a83b54f181a13c003e22b8a11",
+          "bytes": 46567
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/input.json",
+          "sha256": "0fd3b5de95ab4d73c2e9f569a75747ae78bb25b2e0b06ac1925352911b480efb",
+          "bytes": 1119
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:56:50.760845+00:00",
+      "submit_output_sha256": "db246b43ed1f26636831b0068f1bac2d53521e00ae9f8315fe1e39c6b3df8e84",
+      "input_sha256": "cda311406b331d1615cde9afc2d11b601b61e26d7aa63629b7203d1f98ccbb9a",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 3
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t3/modified/request-02",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/comparison.json",
+          "sha256": "b821b063fa82451b4cefc4a774150e47686c17bf2798c70926b6d8bf238eded1",
+          "bytes": 3724
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/model-calls.json",
+          "sha256": "de46367da5013f1292167eba3452a47b73c35ae33e2f104b45c3cbf3670fa5b2",
+          "bytes": 3408
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/events.jsonl",
+          "sha256": "810f3f1bc3a68a7529b9a32051a82b8c7593dd05163a723d2695eacc2096aae9",
+          "bytes": 46563
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/input.json",
+          "sha256": "b4310dffa16037637715deb25b0865862ff5e0a037f04e7df0c227b9c212708f",
+          "bytes": 1119
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:56:54.881374+00:00",
+      "submit_output_sha256": "1a8af5c9ad4389f7369afab6720461c2d400efdb7fde433b68c5b0cae93aefa5",
+      "input_sha256": "241d2cb7505583ac7b4cfa039ddb36f24ebf211a33fe0c1bb8cd0d223f163f2f",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 3
+        }
+      },
+      "posthoc_valid": true
+    },
+    {
+      "position": "model_2.pc-coverage-timeline.t3/modified/request-03",
+      "original_failure_stage": "model_request",
+      "original_success": false,
+      "original_model_calls": 3,
+      "accepted_submit_events": 1,
+      "rejected_submit_events": 0,
+      "sources": [
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/comparison.json",
+          "sha256": "7d36c5a3904d91b806cc5bf464e796150542e61479212d481971435b8afd1779",
+          "bytes": 3731
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/model-calls.json",
+          "sha256": "295aef95f8be959a37e809257d2c1fa2c5cd218d41499bb0a98726f4e10201b6",
+          "bytes": 3411
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/events.jsonl",
+          "sha256": "fc50319bee27c2646c19a15ad61ab5a8025114689ef77814e2603a2d1f8404df",
+          "bytes": 46578
+        },
+        {
+          "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/input.json",
+          "sha256": "b4310dffa16037637715deb25b0865862ff5e0a037f04e7df0c227b9c212708f",
+          "bytes": 1119
+        }
+      ],
+      "category": "accepted_submission_then_post_submission_provider_error",
+      "submit_event_time": "2026-12-11T17:56:58.546756+00:00",
+      "submit_output_sha256": "1a8af5c9ad4389f7369afab6720461c2d400efdb7fde433b68c5b0cae93aefa5",
+      "input_sha256": "241d2cb7505583ac7b4cfa039ddb36f24ebf211a33fe0c1bb8cd0d223f163f2f",
+      "submit_tool_return": "Submitted.",
+      "later_request_index": 3,
+      "later_request_last_message": {
+        "role": "tool",
+        "content": "Submitted."
+      },
+      "later_request_error": {
+        "type": "APIError",
+        "message": "Provider returned an empty response"
+      },
+      "posthoc_output_schema_valid": true,
+      "posthoc_official_verdict": {
+        "valid": true,
+        "score": 1.0,
+        "message": "every coverage resolution matches the independent temporal audit",
+        "details": {
+          "claims": 3
+        }
+      },
+      "posthoc_valid": true
+    }
+  ],
+  "mechanism": {
+    "confirmed": [
+      "SubmitTool.run stores an output after schema validation and returns Submitted.; it does not terminate Agent.run.",
+      "Agent.run continues after tool calls, and normally terminates when a model reply contains no tool call.",
+      "plugin.tasks._run waits for agent.run to return before emitting task.result and executing the independent verifier.",
+      "All 19 accepted submissions are followed by a third actual model request ending in a provider error. The third request includes the tool result Submitted.",
+      "The recorded traceback reaches OpenAI SDK SSE error handling, which raises APIError from the remote error body. The local tool-call parser is not the source of that error message.",
+      "Eight other positions omit required nullable fields; the original schema correctly rejects them. Four then generate repeated explanation to the 16384-token cap; four return a short natural-language refusal without correcting the submission.",
+      "Four positions end on a normalized reply with no content, no tools and empty usage; the original trace lacks enough wire-level data to establish why.",
+      "The 32-position collection stops because a later local budget admission observes a usage rollback, not because these task failures themselves trigger automatic stopping."
+    ],
+    "not_established": [
+      "Why the upstream provider produced the empty response.",
+      "Whether any unrecorded provider-specific response fields were discarded in the four empty normalized replies.",
+      "Whether a shared required-fields and final-Done prompt will resolve every failure; it must be tested prospectively."
+    ],
+    "installed_code_sources": [
+      {
+        "installed_runtime_relative_path": "plugin/tasks.py",
+        "sha256": "27adee21888e553090ae004716b6be27684bc9b25704218779785b9603be55f6"
+      },
+      {
+        "installed_runtime_relative_path": "core/agent.py",
+        "sha256": "467e422d27b03b9e2d1c2fbb8c78b74c335b94bcc44531674c64068e44e86308"
+      },
+      {
+        "installed_runtime_relative_path": "core/dispatch.py",
+        "sha256": "ebe5b1ee5ddebc2cb37a72466b71615b2f84f0a0b3dbb5a5e9f88d9fd7266e6e"
+      },
+      {
+        "installed_runtime_relative_path": "core/messages.py",
+        "sha256": "8dfbaec812b26786b4cea7e16df7ec14f29402965aeed1b119a5e5459680e0f0"
+      },
+      {
+        "installed_runtime_relative_path": "runtime/model.py",
+        "sha256": "08ad5986b19c76bfe4722e6926ba6ed574b22622a54df9e058fccef7d33372ba"
+      },
+      {
+        "installed_runtime_relative_path": "inference/backends/sglang.py",
+        "sha256": "d13e1aadbea591c58fe04f7dab0c578257da4e81d39170162b41ee42ad048da4"
+      }
+    ]
+  },
+  "followup_live_transport_diagnostic": {
+    "requests": [
+      {
+        "source": {
+          "path": "final/evidence/recovery/model_2-diagnostic-01/probe-0.json",
+          "sha256": "371169eeba344e39e8f27f73e4ae5a921d5797c929b69d13c136efbf6b04ac13",
+          "bytes": 1141
+        },
+        "executed_by": "parent agent, separately authorized live diagnostic; not this offline audit",
+        "streaming": false,
+        "request_sha256": "a60a9ff694c246f160416a54ca5feeaa62cc61bcb49c51018db32117b6d2833c",
+        "dispatched": true,
+        "completed": false,
+        "chunks_observed": 0,
+        "error_type": "InternalServerError",
+        "http_status_code": 502,
+        "error_body_code": 502,
+        "error_message": "Provider returned an empty response",
+        "provider_name": "Google AI Studio",
+        "provider_error_type": null
+      },
+      {
+        "source": {
+          "path": "final/evidence/recovery/model_2-diagnostic-01/probe-1.json",
+          "sha256": "19fec42bafbfef1885278805fb84d230ddc65d12ff68be1e7b987fc87a878b83",
+          "bytes": 976
+        },
+        "executed_by": "parent agent, separately authorized live diagnostic; not this offline audit",
+        "streaming": true,
+        "request_sha256": "a60a9ff694c246f160416a54ca5feeaa62cc61bcb49c51018db32117b6d2833c",
+        "dispatched": true,
+        "completed": false,
+        "chunks_observed": 0,
+        "error_type": "APIError",
+        "http_status_code": null,
+        "error_body_code": 502,
+        "error_message": "Provider returned an empty response",
+        "provider_name": null,
+        "provider_error_type": "provider_unavailable"
+      }
+    ],
+    "interpretation": "The parent repeated the same final-turn request in streaming and non-streaming modes; both failed with provider-side 502/empty-response indications. This weakens a streaming-only parser explanation. It does not identify the provider internal cause."
+  },
+  "prospective_comparison_requirements": [
+    "Keep these 32 original failures unchanged and separately report them.",
+    "Run a new complete 210-position collection from empty per-trial history if changing the compatibility prompt or client behavior.",
+    "Apply identical compatibility wording to baseline and modified arms; vary only history within that new comparison.",
+    "Record exact actual final system/user prompts, suffix text and SHA, transport, settings and source version in protocol and cache identity.",
+    "Describe the new baseline as NanoAgent with the shared compatibility prompt and history disabled, not the unchanged original configuration.",
+    "Do not pool the old 32, original RUSH run or new prompt-adjusted results into one same-configuration estimate.",
+    "Use the ordinary independent verifier prospectively; do not copy the 19 posthoc-validated outputs into new caches or count them as new model completions."
+  ],
+  "original_evidence_integrity": {
+    "checked_raw_files": 96,
+    "unchanged_before_after": true,
+    "sha256_manifest": {
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/comparison.json": "2315598ae24b9df7df1e75b964f5fa525914346bbd01492cd97dbd5670460f0c",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/events.jsonl": "9bf46ce528948404683a4377327477395ba328a213c6afc90b682a66066a89f2",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/model-calls.json": "8c01bfe38460f460d690eae878a4863056ca014a30d42047e9fe8de572994d9d",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/comparison.json": "e709740facd7f55c389377991f61c91c7c352324271bc4333416e2f78711691e",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/events.jsonl": "198a32197433b02f392e6e899c105d7f271b1cc48762e41b3a05076fe5b88754",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/model-calls.json": "f67d78275554ed758ccb37f1eee03ddceff0bc613f3dad7d183a87e080dc42da",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/comparison.json": "f775bf0735fec06f194fa7c740d77dcce857dc0a46affa7f385e9ce2a9ecc70e",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/events.jsonl": "68f3d8f125b71b93cea26f0515a285f48aa6a9f9c5cb1cd0311dc1c2995a9fda",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/model-calls.json": "5b9fe192254b060a8df9f04e9515b125ac94ee351e80d9acf9ab4ded2a86a832",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/comparison.json": "08006463a26a44fb1ec5725120352bc02c4ba8a40db36e73ad980d6e02b14361",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/events.jsonl": "2db7ecd486450947b515066a42d09258c8ecd2967f3ed874a56aca38c90b8a3b",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/model-calls.json": "efa57349c5367650a9df644bd121efd865706c284d569b23f7dff0a94540c1e6",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/comparison.json": "df40ceff2696286754757af1e785eeeae78947734e29434d581512418bdedefe",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/events.jsonl": "1070e5ccf4a3ec1916d39fae45dd4384f8c7d1200bf68685ab6857ec4280d829",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/model-calls.json": "66f6ab1c8879f565da8fb24eaba074e080ea799371588da25c9d3440808a932f",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/comparison.json": "a30a4bd4b3e2fe06b599026b21975ed8d4d09f9404f9b73d33dad7d4ca072ef0",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/events.jsonl": "6cd8583875f35a8cce68314da71dc7e73046b4aa3a74b7cd4ddc5b4f2748bb51",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/model-calls.json": "f490de8fc0ac18cb117128dc5afbb89f98c3807a11220eaebc268b4e6e8d9434",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/comparison.json": "e25fa258f33d737f8c73266186f194c6fdfd84d2ad90d8659b70511c1935d39b",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/events.jsonl": "927cedf113716c6444b3c4702aedd3339a813f059396c11f81db0ccf999b229a",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/model-calls.json": "b0b4aec8db9661147179e380e406b8e6a0c67fb4872b5ecc809e06e5709709e9",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/comparison.json": "c8dd421412f77bde3645cb0b68736f40fdaa022b818251a91f1c10641f208cdb",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/events.jsonl": "5df624ca29707bd15a3324e8957afb118a2634a3466411ee37c7af5a49c361e4",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/model-calls.json": "9708113ce12b69e577e11812bbf87723dde0f0d352af9305fcdb0828471c9ff8",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/comparison.json": "9e85362c15dc85d2c276bfc43816f2572998c13f70415cbd0a2582dee74eb85b",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/events.jsonl": "8865e9e8d5f6a5071dca3aae04775f759ed44089556c26e1c5ec1c0b9495521f",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/model-calls.json": "c81f758013693db2bcfb0a947e8112c206fc4c39f624c3f2c518a471c8ee56ba",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/comparison.json": "fe829ca5978e5d362356cae7e03306fbd8ffaa4c5678b86cb7aa1f418cf42206",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/events.jsonl": "89d6bdc8c048692db0d84453e510d3034470e0563505bf904c79b2af913e9385",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/model-calls.json": "a1df722c65f90a06be8d994290bda7c4c01cf61fc77279730b76517995454d1a",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/comparison.json": "066c5a5b8683da6c036d6f0936a06f606bc4178ba45d2ad4f08576df7d126cd0",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/events.jsonl": "e89f3346f19552f9cea11df92d7c830933251fccbb3ead59072ebd5d57d4bef9",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/model-calls.json": "2724178b9c97e3c3f1e4a2aa488b1b1a6149a4384cdaac986663cdaa34474eec",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/comparison.json": "4ecb85170aa89e671e5f5b3fc4e93472143e1918c16ad80be576c4fa666de5ef",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/events.jsonl": "b404e37503720328f29772137d8c720c88584aef65aabf7acfeae83624cd71e7",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/model-calls.json": "48c6aacf153bc55e3ef888899615ef44d6bffc7db2c491dc4118204f96f2077b",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/comparison.json": "4f63178de97cf0177e7d25936203b2031ff3e53271869cb188ea20dd358c8721",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/events.jsonl": "89966ab7c3344e823d746b24f1d2f638369379e65d0e01b4616ff3d6ac973bbd",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/model-calls.json": "8ac7c4a190d2f15836d034601f9082a69f86b6142a08a4ac3ced085c16c8cb06",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/comparison.json": "c55bd6a31d6d03ccfaf927469329ee4faeebe6c771121de3213fa62130e275ba",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/events.jsonl": "9488c66f3c151a590f755cf613a603e969e9c703f3186fa2617cda67e5cce79b",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/model-calls.json": "ae5d517ba477620867e25acc6abbac3f9ed10a9db10b2fb1bce758ec802573ad",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/comparison.json": "ffb1b6a8accdc9428d9fa86a6b26aa06f4495c777fd35e2c2e2f712365411e8e",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/events.jsonl": "1e7a49eb3b2ba501c1609cffad57667b86f5c60a9f379ec756a0bea5a3cdaec4",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/model-calls.json": "9dcf0ff3f6c49ecfaba13648121dbbeb3b90d1b514075edbf28aeb0a58b37394",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/comparison.json": "db98cfc059f983b5e150e5205c0a5a7034888c1531f852ba58f6914310f29127",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/events.jsonl": "e171b73a5ba431ea74a70301227ff1dd3e02991ab49c2bb536164f37ad49592c",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/model-calls.json": "117eaf5e04c6131270e79110d878a09add13144fe40007e7913df85ecae45c85",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/comparison.json": "164958d9f424a72a101697e581e95142ca8fd2a3ea06a28d29f94731bacf3d92",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/events.jsonl": "a2863138482c3a6a2cad5d227acb8e91c4058e1297cc3f7e33e2fdcb37cf362d",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/model-calls.json": "76c30e87e6cf1195a35ba71190c29edfb3d9fd9d4bf4400100b378bb1ee1a08a",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/comparison.json": "dcbe0a3a38b7a7887e64c35e2f79b2ec77430e43cf725a6b7f1480e6d2db2ca5",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/events.jsonl": "38430a106b71ee3364abc37fa11a128d7bfddb7ab1cb6cc5e88f85eaa15d60e7",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/model-calls.json": "9dcaa9c54d10976b880c06cecb5362d132edee64285ee393fbaf1cf78e0c9aeb",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/comparison.json": "de2eac0f9b9e3b216fb83b35365e51f36fccc77fc578d49d9646c804c67d1a2d",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/events.jsonl": "863201a2340b394619a4d780b5aa6c2478967d0a098f7fe6961dd880b59883f7",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/model-calls.json": "0c823c9897e78c69dd35ab86ab25cc2490b40a57813a59b02c06f6bafa3d052d",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/comparison.json": "09dfdcabfb9a502e54b06df1f21a54cc9a515578c01008451fb549d214d9c487",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/events.jsonl": "06ebcd23151e68816f4dbdb44ff3a28e0bafcec5c5ccbdbfc00778bd087f7993",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/model-calls.json": "bc87ff377942c6dd1903d3305b7f5b0262efd7583f09f898a1d798949a32149b",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/comparison.json": "432ba4a5a1331872a907904e0ac34e5150ac733cb0c9c40838e1ebf85e45c778",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/events.jsonl": "19b2b4e50deb75868df6604d6cf98df64ff58442fd60b1c2c2e421388c396f7b",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/model-calls.json": "9cd272dbfc5caab8e157059f067b6e610377c0e178c1171af8d738202b1515b1",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/comparison.json": "2ba1c2ad2949b6aa143637a3034e22cdd327af590bb4f32d1843d4664865e5c0",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/events.jsonl": "624d4b881219f7717ade2b5fda028e181999172a0300d69ae9606c1173a11a04",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/model-calls.json": "d8817f3c75762594b89944537c47d08fb5df027a94126cf4831c2843877ea0a2",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/comparison.json": "5b479eb072944db9cc4158e71c5dceab0018b498e8fbe29c788475d8a30e245e",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/events.jsonl": "14df2080054ea2343e56f396fa9b2f7ec31065b17ae62283988ca02841425cfc",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/model-calls.json": "21ac0a5e0751f4c0a70a9b761afca36d1ba5c23348575803c9c106c9f9651ce8",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/comparison.json": "c7c2daa539724a531e6442976264f559657269ac04dcf44e09bc8fddede7de62",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/events.jsonl": "1962353ead7310178cb253713b640b238a861b95f3d2dcf5e5412339d34c889b",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/model-calls.json": "ccf2088cd8ab686067c1ea3623453474f660ed5cf374eeb213e672a4bbb2ce38",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/comparison.json": "a18664859d8bd708e3d31445ec862f08f5c1696789626401d5399626e4ac3543",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/events.jsonl": "404365e166267045ff5dc8cc58f76ab3e28fdb76aec1cb8de400be5a44ea6b03",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/model-calls.json": "9ad7312c2f3d01b38e779e9cb1cd23587825fe52f8c55c77a6667872c4f6b861",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/comparison.json": "32b7ab735dff4aeb568dd290dfa9d2f032254b992a32cc46ce7ebfd49eb833e3",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/events.jsonl": "154ee8aaac35294ba594ed1ac78d3f71dd2b2d707a0af220352fa2bcbe61b60e",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/model-calls.json": "a9fcdd289416b20405f157e080c1c1c85f823d77ca084e17cd09457fb7307238",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/comparison.json": "e3beee264bffd625a2e5f75f0f79b2e5de075b5112d28f87780e2675e8694e83",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/events.jsonl": "ad69753914f3bb522cd112313c08dcbac6fe4563284b4c91d5b24c3fa938253c",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/model-calls.json": "53b8ac6892cede169a9cd7ba35e1b475aafcab1c000027fd6c207c67647a2e0c",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/comparison.json": "c8c4e2d818619d6dcdc995aaba988908473eb4d7fb7f999b9632d656fa11df29",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/events.jsonl": "818024aa6381f618a594c26f7ef2239734c6ba3f4675e9560974c0f9adf36df7",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/model-calls.json": "5ebe6b2bc151d625755c9d99af5c115f543dcbb00b9b973650be25b2321c0c02",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/comparison.json": "3abd760ff4493c70a11481f73ec3d58db68105cea01fdb299a390641839e5e50",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/events.jsonl": "98e541bc68dc2778269d0498246f33f96702e8c99670b8dc0c703776297c75d8",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/model-calls.json": "204cbdc1f4ffa7e3066ab7beae45e4796ef35e9739f2e91de6175fa7761c94fc",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/comparison.json": "67597351725f003caa758adde73fafc94a85d97704240792b06311c42058a50c",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/events.jsonl": "4024d4f296ef94618a1af7f87aec6604fa982a2a83b54f181a13c003e22b8a11",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/model-calls.json": "a6ed8d23b044962c2145510a96d17516e05296c715708529d719d98c7781cf06",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/comparison.json": "b821b063fa82451b4cefc4a774150e47686c17bf2798c70926b6d8bf238eded1",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/events.jsonl": "810f3f1bc3a68a7529b9a32051a82b8c7593dd05163a723d2695eacc2096aae9",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/model-calls.json": "de46367da5013f1292167eba3452a47b73c35ae33e2f104b45c3cbf3670fa5b2",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/comparison.json": "7d36c5a3904d91b806cc5bf464e796150542e61479212d481971435b8afd1779",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/events.jsonl": "fc50319bee27c2646c19a15ad61ab5a8025114689ef77814e2603a2d1f8404df",
+      "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/model-calls.json": "295aef95f8be959a37e809257d2c1fa2c5cd218d41499bb0a98726f4e10201b6"
+    }
+  },
+  "privacy": {
+    "credentials_read": false,
+    "raw_api_headers_recorded": false,
+    "account_identifiers_in_live_error_messages_omitted_from_this_summary": true
+  },
+  "audit_program": {
+    "sha256": "05df2f68d4262a23c70e7d150b2aab66d401e051fca9d2acef4fb2ba8fbedcbf",
+    "scope": "Offline classification of retained task/model events, fresh deterministic verification of accepted submit arguments, and selected already-recorded parent diagnostic fields. No network requests or model construction."
+  },
+  "additional_input_source_checks": {
+    "positions": 32,
+    "all_input_digests_match_original_records": true,
+    "all_arguments_match_frozen_public_cases": true,
+    "input_sources": [
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-00/input.json",
+        "sha256": "222e9dc57a5df04d886c5d3b6b44332b39ed2259f86e45de762cd4c0359afa68",
+        "bytes": 1119
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-01/input.json",
+        "sha256": "222e9dc57a5df04d886c5d3b6b44332b39ed2259f86e45de762cd4c0359afa68",
+        "bytes": 1119
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-02/input.json",
+        "sha256": "732631d52e3bd366a49794cdaeeb6a2eeb8ccaff4d275e1971f0a25f37981de3",
+        "bytes": 1119
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/baseline/request-03/input.json",
+        "sha256": "732631d52e3bd366a49794cdaeeb6a2eeb8ccaff4d275e1971f0a25f37981de3",
+        "bytes": 1119
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-00/input.json",
+        "sha256": "222e9dc57a5df04d886c5d3b6b44332b39ed2259f86e45de762cd4c0359afa68",
+        "bytes": 1119
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-01/input.json",
+        "sha256": "222e9dc57a5df04d886c5d3b6b44332b39ed2259f86e45de762cd4c0359afa68",
+        "bytes": 1119
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-02/input.json",
+        "sha256": "732631d52e3bd366a49794cdaeeb6a2eeb8ccaff4d275e1971f0a25f37981de3",
+        "bytes": 1119
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t0/modified/request-03/input.json",
+        "sha256": "732631d52e3bd366a49794cdaeeb6a2eeb8ccaff4d275e1971f0a25f37981de3",
+        "bytes": 1119
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-00/input.json",
+        "sha256": "a06a2925723f41fef6fbb8cefe52e7cd720fe85efecf04fe4b8803ac76f2b763",
+        "bytes": 2614
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-01/input.json",
+        "sha256": "a06a2925723f41fef6fbb8cefe52e7cd720fe85efecf04fe4b8803ac76f2b763",
+        "bytes": 2614
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-02/input.json",
+        "sha256": "90ee5cff83b51c084cc4d45207e0dabbfde9c0fee4af7e3eb566547a6a864d92",
+        "bytes": 2614
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/baseline/request-03/input.json",
+        "sha256": "90ee5cff83b51c084cc4d45207e0dabbfde9c0fee4af7e3eb566547a6a864d92",
+        "bytes": 2614
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-00/input.json",
+        "sha256": "a06a2925723f41fef6fbb8cefe52e7cd720fe85efecf04fe4b8803ac76f2b763",
+        "bytes": 2614
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-01/input.json",
+        "sha256": "a06a2925723f41fef6fbb8cefe52e7cd720fe85efecf04fe4b8803ac76f2b763",
+        "bytes": 2614
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-02/input.json",
+        "sha256": "90ee5cff83b51c084cc4d45207e0dabbfde9c0fee4af7e3eb566547a6a864d92",
+        "bytes": 2614
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t1/modified/request-03/input.json",
+        "sha256": "90ee5cff83b51c084cc4d45207e0dabbfde9c0fee4af7e3eb566547a6a864d92",
+        "bytes": 2614
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-00/input.json",
+        "sha256": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+        "bytes": 4717
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-01/input.json",
+        "sha256": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+        "bytes": 4717
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-02/input.json",
+        "sha256": "a5fb0e9dea4473a92a325cd4e6975f07a38bc321fb9d1c4b235c723c53faa2e4",
+        "bytes": 4717
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/baseline/request-03/input.json",
+        "sha256": "a5fb0e9dea4473a92a325cd4e6975f07a38bc321fb9d1c4b235c723c53faa2e4",
+        "bytes": 4717
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-00/input.json",
+        "sha256": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+        "bytes": 4717
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-01/input.json",
+        "sha256": "cb2b8943c05042c88d5fd73e4129854c3107cfb5197925cc733d89c44db8a90f",
+        "bytes": 4717
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-02/input.json",
+        "sha256": "a5fb0e9dea4473a92a325cd4e6975f07a38bc321fb9d1c4b235c723c53faa2e4",
+        "bytes": 4717
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t2/modified/request-03/input.json",
+        "sha256": "a5fb0e9dea4473a92a325cd4e6975f07a38bc321fb9d1c4b235c723c53faa2e4",
+        "bytes": 4717
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-00/input.json",
+        "sha256": "0fd3b5de95ab4d73c2e9f569a75747ae78bb25b2e0b06ac1925352911b480efb",
+        "bytes": 1119
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-01/input.json",
+        "sha256": "0fd3b5de95ab4d73c2e9f569a75747ae78bb25b2e0b06ac1925352911b480efb",
+        "bytes": 1119
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-02/input.json",
+        "sha256": "b4310dffa16037637715deb25b0865862ff5e0a037f04e7df0c227b9c212708f",
+        "bytes": 1119
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/baseline/request-03/input.json",
+        "sha256": "b4310dffa16037637715deb25b0865862ff5e0a037f04e7df0c227b9c212708f",
+        "bytes": 1119
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-00/input.json",
+        "sha256": "0fd3b5de95ab4d73c2e9f569a75747ae78bb25b2e0b06ac1925352911b480efb",
+        "bytes": 1119
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-01/input.json",
+        "sha256": "0fd3b5de95ab4d73c2e9f569a75747ae78bb25b2e0b06ac1925352911b480efb",
+        "bytes": 1119
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-02/input.json",
+        "sha256": "b4310dffa16037637715deb25b0865862ff5e0a037f04e7df0c227b9c212708f",
+        "bytes": 1119
+      },
+      {
+        "path": "final/evidence/comparison/model_2-v2/model_2.pc-coverage-timeline.t3/modified/request-03/input.json",
+        "sha256": "b4310dffa16037637715deb25b0865862ff5e0a037f04e7df0c227b9c212708f",
+        "bytes": 1119
+      }
+    ],
+    "provider_requests": 0
+  }
+}

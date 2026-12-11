@@ -51,11 +51,12 @@ make -C final report PRIMARY_RUN=final/evidence/ACTUAL_RUSH_COLLECTION
 
 Supply the same model collection variables to each command. Omit `SECONDARY_RUN` or `SUPPLEMENTARY_RUN` when that real collection is not available; do not create dummy evidence. The defaults deliberately require `PRIMARY_RUN` until the owner freezes actual paths. `analyze` and `plot` both run the same auditing and plotting script, so each plot is derived from freshly checked raw evidence rather than a potentially edited summary. `report` runs that audit and plot pipeline before building the PDF. These commands may launch deterministic verifier subprocesses but never a model.
 
-For the actual interrupted second-model attempt, do **not** set `SECONDARY_RUN` to its collection. Instead, once the RUSH collection is complete, use:
+The old interrupted second-model attempt must never be supplied as a completed `SECONDARY_RUN`. The separately frozen compatibility comparison uses `model_2-v3`; the old `model_2-v2` remains an incomplete probe. After the new collection contains all 210 actual positions, use:
 
 ```sh
 make -C final report \
   PRIMARY_RUN=final/evidence/comparison/model_1-v2 \
+  SECONDARY_RUN=final/evidence/comparison/model_2-v3 \
   SUPPLEMENTARY_RUN=final/evidence/supplementary/model_2-v2 \
   INCOMPLETE_PROBE=final/evidence/comparison/model_2-v2
 ```
@@ -67,14 +68,15 @@ The direct equivalent for the actual complete report, and standalone script gene
 ```sh
 final/.venv/bin/python final/tools/analyze_results.py \
   --comparison-root final/evidence/comparison/model_1-v2 \
+  --comparison-root final/evidence/comparison/model_2-v3 \
   --supplementary-root final/evidence/supplementary/model_2-v2 \
   --incomplete-probe-root final/evidence/comparison/model_2-v2
 final/.venv/bin/python final/tools/build_final_report.py
 ```
 
-All three evidence arguments are needed to reproduce the report's full disclosures. Supplying only the primary `--comparison-root` omits the later exploration and interrupted second-model probe. The interruption archive uses its default retained path and remains included automatically.
+All four evidence arguments are needed to reproduce the report's full disclosures. Supplying only the primary `--comparison-root` omits the later exploration and interrupted second-model probe. The interruption archive uses its default retained path and remains included automatically.
 
-The analyzer requires every planned request, both arms, matching protocol and input hashes, retained actual calls/usage/output, and fresh independent verification. It keeps failures, leaves missing provider token fields unknown, rejects mixed environments and duplicate model collections, and includes cold warm-up in the full A,A,A',A' sequence. The ordinary report builder rejects partial analysis. `--allow-partial --no-plots` exists only for diagnostics and cannot produce a final report.
+The analyzer requires every planned request, both arms, matching protocol and input hashes, retained actual calls/usage/output, and fresh independent verification. It keeps failures, leaves missing provider token fields unknown, rejects mixed environments and duplicate evidence collections, and includes cold warm-up in the full A,A,A',A' sequence. The ordinary report builder rejects partial analysis. `--allow-partial --no-plots` exists only for diagnostics and cannot produce a final report.
 
 The separately archived interrupted RUSH attempt remains under `final/evidence/interruptions/rush-session-01`. Preserve it in the evidence bundle: it contains extra actual model starts and one returned usage record, with the remaining usage unknown. The analyzer checks its hashes and derives this overhead without filling missing measurements with zero. Resuming one unfinished position does not remove the earlier completed positions. Because coverage trial t2 has its baseline and modified arms in different sessions, the output also includes `session-sensitivity.csv`: primary n=5 versus n=4 after excluding only that documented pair. Both results are reported; the full primary figure remains unchanged. The apparent one-hour session limit is a qualified explanation, not an independently captured server timeout verdict.
 
@@ -98,3 +100,9 @@ final/.venv/bin/python final/experiment/comparison.py --help
 Use the same complete NanoAgent source and fixed settings for both arms of each model; use a new evidence directory, keep all failures and freeze source/dependency identities before any paid dispatch. Follow the authenticated RUSH gateway setup for the RUSH environment. The separately authorized direct-provider adapter requires its own explicitly configured limited key and budget guard. Never put keys in code, reports or model-visible data. New model calls are intentionally absent from Makefile targets.
 
 Direct-provider wall time includes GET `/key` admission checks before actual model dispatches. Both arms use the same check, but verified history hits make neither model calls nor admission requests. Their measured wall-time reduction includes this avoided overhead; the separate `model_time_s` excludes admission. Cross-environment latency differences are not an estimate of the improvement's effect.
+
+## Gemini compatibility revision
+
+`final/recovery/README.md` documents the separately versioned second-model comparison. Both v3 arms receive the same explicit nullable-field and post-submission completion instruction. The history library remains byte-identical; only the history switch differs between the arms. These are within-configuration estimates, not a controlled comparison between RUSH and Gemini. The old 32-position probe is preserved, including 19 accepted submissions that failed before the original runner completed its final verification; their post-hoc valid verdicts do not change the original outcomes.
+
+The new budget guard inherits the original ledger and permits only bounded read-only accounting retries, with a monotonic high-water mark. `source-freeze-v3.json`, the new protocol and the independent audit bind the implementation, public dataset, effective prompts and raw results. The five-task compatibility pilot is separate from the formal 210 positions and is not a second pre-improvement Task 0 model. A complete collection may contain failures; every planned position must have a real retained outcome, and reduced usage accompanied by failed tasks must not be interpreted as a quality-preserving speedup.

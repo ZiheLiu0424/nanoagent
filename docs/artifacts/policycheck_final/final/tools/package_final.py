@@ -10,6 +10,7 @@ Paths inside every archive preserve final/, plugins/, artifacts/.
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import io
 import json
@@ -29,6 +30,16 @@ PLUGINS = ("pc-coverage-timeline", "pc-claim-allocation", "pc-payment-ledger",
 RUN_COUNTS = dict(zip(PLUGINS, (3, 3, 4, 4, 5), strict=True))
 TOP_FILES = {"README.md", "REPRODUCING.md", "requirements-source.txt", "pyproject.toml", "uv.lock", "Makefile"}
 CODE_DIRS = {"experiment", "datasets", "tests", "tools", "docs", "packaging"}
+EXPERIMENT_NAMES = {"baseline.py", "comparison.py", "history.py", "openrouter_gateway.py"}
+RECOVERY_CODE = {"README.md", "diagnose_transport.py", "diagnose_completion_prompt.py", "audit_v3.py",
+                 "tests/test_budget_recovery.py", "tests/test_audit_v3.py", "tests/compatibility_mcp_check.py"}
+RECOVERY_CODE |= {"v3/" + name for name in EXPERIMENT_NAMES}
+RECOVERY_PROOFS = {"source-freeze-v3.json", "submission-diagnosis.json", "runtime-preflight.json",
+                   "compatibility-mcp-check.json"}
+RECOVERY_RELEASE_PROOFS = {"independent-audit-v3.json", "accounting-v3-final.json"}
+V3_ROOT = "final/evidence/comparison/model_2-v3"
+V3_PILOT = "final/evidence/recovery/model_2-v3-pilot"
+V3_FREEZE = "final/evidence/recovery/source-freeze-v3.json"
 SOURCE_EXTENSIONS = {".py", ".md", ".txt", ".json", ".jsonl", ".yaml", ".yml", ".toml",
                      ".lock", ".csv", ".sh", ".svg", ".css", ".js"}
 REPORT_CODE = {"README.md", "artifact-schema.md", "project.json", "requirements.txt", "test_analysis.py",
@@ -40,7 +51,7 @@ EVIDENCE_ROOTS = {"comparison", "instrumentation-v1", "interruptions", "suppleme
                   "terminal-sessions"}
 EVIDENCE_FILES = {
     "accounting-midpoint.json", "accounting-final.json", "independent-audit.json",
-    "agent.json", "batch.json", "comparison.json", "consecutive-mcp-check.json", "cost-ledger.json",
+    "agent.json", "batch.json", "budget-observations.jsonl", "comparison.json", "consecutive-mcp-check.json", "cost-ledger.json",
     "direct-runtime-preflight.json", "events.jsonl", "failure-trace.json", "hit-verification.json",
     "input.json", "interruption.json", "model-calls.json", "platform-capabilities.json", "prompt.json",
     "protocol.json", "recovery.json", "reproduction-validation.json", "result.json", "runtime-preflight.json",
@@ -118,6 +129,8 @@ def allowed(value, profile="full"):
         return False
     if len(parts) == 2:
         return path.name in TOP_FILES
+    if parts[1] == "recovery":
+        return "/".join(parts[2:]) in RECOVERY_CODE
     if parts[1] in CODE_DIRS:
         return path.suffix in SOURCE_EXTENSIONS
     if parts[1] == "report":
@@ -126,11 +139,25 @@ def allowed(value, profile="full"):
                 or profile in {"public", "full"} and len(parts) == 4 and parts[2] == "analysis"
                 and path.suffix in {".json", ".csv", ".png", ".pdf"})
     if parts[1] == "evidence":
+        if parts[2:3] == ("recovery",):
+            if len(parts) == 4 and path.name in RECOVERY_PROOFS:
+                return True  # Bounded public proof used by offline audit tests.
+            if len(parts) == 4 and path.name in RECOVERY_RELEASE_PROOFS:
+                return profile in {"public", "full"}
+            if value == V3_PILOT + "/protocol.json":
+                return True
+            if profile not in {"public", "full"} or parts[3:4] != ("model_2-v3-pilot",):
+                return False
+            if len(parts) == 5:
+                return path.name in {"protocol.json", "batch.json", "cost-ledger.json", "budget-observations.jsonl"}
+            return (len(parts) == 7 and parts[4] == "trial-01" and parts[5] in PLUGINS
+                    and path.name in EVIDENCE_FILES)
         # These bounded real records are required by the offline audit tests.
         # The complete 210-position primary collection remains release-only.
         code_fixture = (parts[2:4] in {("task0-app", "0.1.0"), ("comparison", "model_2-v2"),
                                       ("interruptions", "rush-session-01")}
-                        or value == "final/evidence/comparison/model_1-v2/protocol.json")
+                        or value in {"final/evidence/comparison/model_1-v2/protocol.json",
+                                     V3_ROOT + "/protocol.json"})
         if profile not in {"public", "full"} and not code_fixture:
             return False
         if len(parts) == 4 and re.fullmatch(r"harness-session-\d+", parts[2]):
@@ -173,7 +200,11 @@ def collect_files(root, profile="full"):
                 # Historical evidence is deliberately not a blanket directory copy.
                 if parent == root / "artifacts/evidence" and name not in PLUGINS:
                     continue
-                if parent == root / "final" and name not in CODE_DIRS | {"report", "evidence", "pr"}:
+                if parent == root / "final" and name not in CODE_DIRS | {"report", "evidence", "pr", "recovery"}:
+                    continue
+                if parent == root / "final/evidence/recovery" and name != "model_2-v3-pilot":
+                    continue  # Raw live diagnostics contain account identifiers; never traverse them.
+                if parent == root / "final/recovery" and name not in {"v3", "tests"}:
                     continue
                 if candidate.is_symlink():
                     raise PackageError(f"symlink directory refused: {relative}")
@@ -251,6 +282,7 @@ def required_sources(files):
     required |= {"final/experiment/baseline.py", "final/experiment/comparison.py", "final/experiment/history.py",
                  "final/experiment/openrouter_gateway.py", "final/datasets/manifest.json",
                  "final/datasets/oracle/answers.jsonl", "artifacts/evidence/summary.json"}
+    required |= {"final/recovery/" + name for name in RECOVERY_CODE}
     for plugin in PLUGINS:
         required |= {f"plugins/{plugin}/{name}" for name in
                      ("nanoagent.yaml", "contract.py", "pyproject.toml", "uv.lock", ".env")}
@@ -278,6 +310,210 @@ def required_sources(files):
     missing = sorted(required - set(files))
     if missing:
         raise PackageError("required portable source/fixture missing: " + ", ".join(missing))
+
+
+def verify_v3_readiness(root, selected, analysis):
+    """Fail closed on the new collection without importing or executing experiment code.
+
+    This checks publication identity/completeness. The separately hashed analysis
+    performs fresh deterministic verification; recorded failures remain admissible.
+    """
+    root, selected = Path(root), set(selected)
+
+    def data(name):
+        if name not in selected:
+            raise PackageError(f"v3 required artifact missing from bundle: {name}")
+        return read_public(root, name)
+
+    def document(name):
+        def pairs(items):
+            result = {}
+            for key, value in items:
+                if key in result:
+                    raise PackageError(f"duplicate v3 JSON key: {name}")
+                result[key] = value
+            return result
+
+        def invalid(_):
+            raise PackageError(f"non-finite v3 JSON value: {name}")
+
+        return json.loads(data(name), object_pairs_hook=pairs, parse_constant=invalid)
+
+    def canonical(value):
+        return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+
+    def check(condition, message):
+        if not condition:
+            raise PackageError("v3 " + message)
+
+    freeze = document(V3_FREEZE)
+    check(freeze.get("schema") == "policycheck.source-freeze/v3"
+          and freeze.get("source_root") == "final/recovery/v3", "freeze schema/source root mismatch")
+    check(isinstance(freeze.get("source"), dict) and set(freeze["source"]) == EXPERIMENT_NAMES,
+          "freeze must identify exactly four experimental sources")
+    for name, expected in freeze["source"].items():
+        check(isinstance(expected, str) and re.fullmatch(r"[a-f0-9]{64}", expected)
+              and digest(data("final/recovery/v3/" + name)) == expected, "frozen source changed: " + name)
+    check(freeze.get("old_v2_freeze_sha256") == digest(data("final/evidence/source-freeze-v2.json")),
+          "old v2 freeze identity changed")
+    profile = freeze.get("prompt_profile")
+    check(isinstance(profile, dict) and set(profile) == {"id", "suffix", "sha256"}
+          and isinstance(profile.get("id"), str) and bool(profile["id"])
+          and isinstance(profile.get("suffix"), str) and bool(profile["suffix"]), "prompt profile malformed")
+    check(profile["sha256"] == digest(profile["suffix"].encode()), "prompt suffix hash mismatch")
+    # Inspect literal declarations only; importing a gateway is not part of packaging.
+    declarations = {}
+    for node in ast.parse(data("final/recovery/v3/baseline.py")).body:
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    declarations[target.id] = node.value
+    try:
+        suffix = ast.literal_eval(declarations["COMPATIBILITY_SUFFIX"])
+        profile_node = declarations["PROMPT_PROFILE"]
+        profile_id = next(ast.literal_eval(value) for key, value in zip(profile_node.keys, profile_node.values, strict=True)
+                          if ast.literal_eval(key) == "id")
+    except (KeyError, ValueError, TypeError, AttributeError, StopIteration) as error:
+        raise PackageError("v3 prompt declarations cannot be statically verified") from error
+    check(suffix == profile["suffix"] and profile_id == profile["id"], "prompt profile differs from source")
+    dataset_names = {"evaluation.jsonl", "controls.jsonl", "plan.json"}
+    check(isinstance(freeze.get("dataset_files"), dict) and set(freeze["dataset_files"]) == dataset_names,
+          "frozen public dataset inventory mismatch")
+    manifest_bytes = data("final/datasets/manifest.json")
+    manifest = document("final/datasets/manifest.json")
+    check(freeze.get("dataset_manifest_sha256") == digest(manifest_bytes), "dataset manifest changed")
+    for name in dataset_names:
+        contents = data("final/datasets/" + name)
+        actual = {"bytes": len(contents), "sha256": digest(contents)}
+        check(freeze["dataset_files"][name] == actual == manifest.get("files", {}).get(name),
+              "public dataset bytes changed: " + name)
+    check(freeze.get("settings_file") == "final/experiment/exploration.json", "unexpected settings path")
+    check(freeze.get("settings_file_sha256") == digest(data(freeze["settings_file"])), "settings file changed")
+    settings = document(freeze["settings_file"])["settings"]
+    bindings = {"pilot_protocol_sha256": V3_PILOT + "/protocol.json",
+                "compatibility_check_sha256": "final/evidence/recovery/compatibility-mcp-check.json",
+                "runtime_preflight_sha256": "final/evidence/recovery/runtime-preflight.json"}
+    for field, name in bindings.items():
+        check(freeze.get(field) == digest(data(name)), "freeze proof changed: " + field)
+    preflight = document(bindings["runtime_preflight_sha256"])
+    check(preflight.get("success") is True and type(preflight.get("model_calls")) is int
+          and preflight["model_calls"] == 0, "runtime preflight did not pass offline")
+    compatibility = document(bindings["compatibility_check_sha256"])
+    check(compatibility.get("success") is True and type(compatibility.get("real_provider_calls")) is int
+          and compatibility["real_provider_calls"] == 0
+          and compatibility.get("real_mcp") is True and compatibility.get("real_independent_verifier") is True,
+          "compatibility mechanics check did not pass offline")
+    pilot, protocol = document(V3_PILOT + "/protocol.json"), document(V3_ROOT + "/protocol.json")
+    check(pilot.get("source_files") == freeze["source"], "pilot source hashes differ from freeze")
+    fields = {"comparison.py": "controller_sha256", "baseline.py": "baseline_sha256",
+              "history.py": "history_sha256", "openrouter_gateway.py": "independent_gateway_sha256"}
+    check(all(protocol.get(field) == freeze["source"][name] for name, field in fields.items()),
+          "formal protocol source hashes differ from freeze")
+    check(protocol.get("model_slot") == "model_2" and protocol.get("model") == "google/gemini-2.5-flash-lite"
+          and protocol.get("execution_environment") == "independent_openrouter_api", "formal model/environment mismatch")
+    for label, item in (("pilot", pilot), ("formal", protocol)):
+        check(item.get("prompt_profile") == profile and item.get("settings") == settings,
+              label + " prompt/settings differ from freeze")
+        check(item.get("model") == protocol["model"]
+              and item.get("execution_environment") == protocol["execution_environment"], label + " model/environment mismatch")
+    check(protocol.get("original_harness") == pilot.get("original_harness"), "pilot/formal harness mismatch")
+    check(pilot.get("config_sha256") == freeze["settings_file_sha256"], "pilot settings file mismatch")
+    pilot_cases = pilot.get("cases", [])
+    check(len(pilot_cases) == 5 and {case.get("plugin") for case in pilot_cases} == set(PLUGINS),
+          "pilot must preserve all five task cases")
+    for case in pilot_cases:
+        case_id = str(safe_relative(case["case_id"]))
+        check(case_id == case["plugin"], "unexpected pilot case directory")
+        folder = V3_PILOT + "/trial-01/" + case_id
+        result = document(folder + "/result.json")
+        check(result == document(folder + "/supplementary.json"), "pilot completion marker differs from result")
+        check(result.get("prompt_profile") == profile and result.get("model") == protocol["model"]
+              and result.get("settings") == settings and type(result.get("success")) is bool,
+              "pilot result identity mismatch")
+        check(result["success"] or bool(result.get("failure_stage")), "pilot failure lacks stage")
+        check(canonical(document(folder + "/input.json")) == canonical(case["arguments"]), "pilot input mismatch")
+        calls = document(folder + "/model-calls.json")
+        check(isinstance(calls, list) and type(result.get("model_calls")) is int
+              and len(calls) == result["model_calls"], "pilot call evidence mismatch")
+        data(folder + "/events.jsonl")
+        prompt = document(folder + "/prompt.json")
+        check(isinstance(prompt.get("system"), str) and prompt["system"].endswith(profile["suffix"]),
+              "pilot actual prompt lacks shared compatibility suffix")
+    check(protocol.get("dataset_manifest_sha256") == freeze["dataset_manifest_sha256"]
+          and protocol.get("dataset_files") == freeze["dataset_files"], "formal dataset identity mismatch")
+    plan = document("final/datasets/plan.json")
+    check(protocol.get("plan_sha256") == digest(canonical(plan)), "formal canonical plan hash mismatch")
+    cases = {case["case_id"]: case for name in ("evaluation.jsonl", "controls.jsonl")
+             for case in (json.loads(line) for line in data("final/datasets/" + name).splitlines() if line.strip())}
+    expected = {}
+    for kind, sequences in (("matched", plan["paired_sequences"]), ("zero_repeat", plan["zero_repeat_controls"])):
+        for sequence in sequences:
+            if sequence["model_slot"] != "model_2":
+                continue
+            for arm in ("baseline", "modified"):
+                for index, case_id in enumerate(sequence["case_ids"]):
+                    folder = V3_ROOT + "/" + str(safe_relative(sequence["sequence_id"])) + f"/{arm}/request-{index:02d}"
+                    check(folder not in expected, "duplicate planned position")
+                    expected[folder] = (sequence, kind, arm, index, cases[case_id])
+    check(len(expected) == 210, "plan must contain exactly 210 new positions")
+    actual = {str(PurePosixPath(name).parent) for name in selected
+              if name.startswith(V3_ROOT + "/") and name.endswith("/comparison.json")}
+    check(actual == set(expected), "formal collection must contain exactly all 210 planned completed positions")
+    analyzed = {source["path"] for source in analysis.get("sources", [])}
+    check({V3_ROOT + "/protocol.json"} | {folder + "/comparison.json" for folder in expected} <= analyzed,
+          "formal protocol or completed positions absent from analyzed sources")
+    analyzed_requests = analysis.get("requests", [])
+    check(analysis.get("request_count") == len(analyzed_requests) == 420,
+          "analysis must contain both complete 210-position collections")
+    v3_analysis_records = [record.get("evidence_path") for record in analyzed_requests
+                          if str(record.get("evidence_path", "")).startswith(V3_ROOT + "/")]
+    check(len(v3_analysis_records) == 210 and set(v3_analysis_records) == {folder + "/comparison.json" for folder in expected},
+          "analysis omits or duplicates v3 completed positions")
+    for folder, (sequence, kind, arm, index, case) in expected.items():
+        record = document(folder + "/comparison.json")
+        identities = {"sequence_id": sequence["sequence_id"], "sequence_kind": kind, "arm": arm,
+                      "request_index": index, "case_id": case["case_id"], "plugin": case["plugin"], "task": case["task"],
+                      "trial": sequence.get("trial", 0), "request_role": sequence["roles"][index], "family": case["family"],
+                      "model": protocol["model"], "execution_environment": protocol["execution_environment"],
+                      "settings": settings, "prompt_profile": profile, "original_harness": protocol["original_harness"],
+                      "plugin_source_sha256": protocol["sources"][case["plugin"]]}
+        check(all(canonical(record.get(key)) == canonical(value) for key, value in identities.items()),
+              "request identity mismatch: " + folder)
+        arguments = document(folder + "/input.json")
+        check(canonical(arguments) == canonical(case["arguments"])
+              and record.get("input_sha256") == digest(canonical(arguments))
+              and record.get("settings_sha256") == digest(canonical(settings)), "request input/settings hash mismatch: " + folder)
+        calls = document(folder + "/model-calls.json")
+        check(isinstance(calls, list) and type(record.get("model_calls")) is int
+              and len(calls) == record["model_calls"], "request model-call evidence mismatch: " + folder)
+        check(type(record.get("success")) is bool and type(record.get("history_hit")) is bool,
+              "request success/hit flags malformed: " + folder)
+        check(record["success"] or bool(record.get("failure_stage")), "failed request lacks failure stage: " + folder)
+        result = document(folder + "/result.json")
+        check(all(canonical(result.get(key)) == canonical(record.get(key))
+                  for key in ("success", "output", "verdict", "usage", "model_calls", "prompt_profile")),
+              "request result differs from completed record: " + folder)
+        if record["history_hit"]:
+            verdict = record.get("verdict")
+            check(arm == "modified" and record["success"] and not calls
+                  and isinstance(verdict, dict) and verdict.get("valid") is True
+                  and type(verdict.get("score")) in (int, float) and verdict["score"] == 1
+                  and document(folder + "/hit-verification.json") == record.get("verdict"),
+                  "hit lacks matching verification: " + folder)
+        else:
+            data(folder + "/events.jsonl")
+            check(not record["success"] or bool(calls), "successful uncached request lacks model calls: " + folder)
+            prompt_path = folder + "/prompt.json"
+            if prompt_path in selected:
+                prompt = document(prompt_path)
+                check(isinstance(prompt.get("system"), str) and prompt["system"].endswith(profile["suffix"]),
+                      "actual prompt lacks shared compatibility suffix: " + folder)
+            else:
+                check(not calls and not record["success"] and record.get("failure_stage") in {"runtime_import", "setup"},
+                      "request prompt evidence missing: " + folder)
+    for name in selected:
+        if name.startswith(V3_ROOT + "/") and "/request-" in name:
+            check(str(PurePosixPath(name).parent) in expected, "unplanned/partial request artifacts: " + name)
 
 
 def verify_readiness(root, files, *, profile="full"):
@@ -312,6 +548,7 @@ def verify_readiness(root, files, *, profile="full"):
     for name, expected in freeze["source"].items():
         if digest(read_public(root, "final/experiment/" + str(safe_relative(name)))) != expected:
             raise PackageError(f"frozen experimental source changed: {name}")
+    verify_v3_readiness(root, selected, analysis)
     if profile == "public":
         if any(f"final/report/{name}" in selected for name in REPORT_OUTPUT):
             raise PackageError("public release must exclude the final PDF and its review/build receipts")

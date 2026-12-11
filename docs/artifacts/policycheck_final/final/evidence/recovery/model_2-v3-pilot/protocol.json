@@ -1,0 +1,416 @@
+{
+  "schema": "policycheck.supplementary-baseline/v1",
+  "phase": "supplementary_baseline_post_implementation",
+  "prompt_profile": {
+    "id": "gemini-explicit-submission-completion/v1",
+    "suffix": "\n\nExecution requirements: Include every required property in a tool call, including properties whose value is null. Copy the complete structured tool result into submit without omitting fields. If a tool reports an argument error, correct the arguments and call it again. After submit returns Submitted., respond with exactly Done. and make no further tool calls.",
+    "sha256": "ea5a452c5d76e632fab51d4752572ebda299544fd07485db0cb31800032ce54a"
+  },
+  "execution_environment": "independent_openrouter_api",
+  "model": "google/gemini-2.5-flash-lite",
+  "settings": {
+    "temperature": 0,
+    "max_tokens": 16384,
+    "max_steps": 8,
+    "max_model_calls": 8,
+    "token_limit": 100000,
+    "request_timeout_s": 180,
+    "task_timeout_s": 120,
+    "wall_timeout_s": 600
+  },
+  "trial": 1,
+  "original_harness": {
+    "version": "0.7.0",
+    "selected_source_hashes": {
+      "core/agent.py": "467e422d27b03b9e2d1c2fbb8c78b74c335b94bcc44531674c64068e44e86308",
+      "plugin/tasks.py": "27adee21888e553090ae004716b6be27684bc9b25704218779785b9603be55f6",
+      "plugin/runtime.py": "5248ce523ff856b1ba9f1178514400d0d88eab1f94cddf0b874f36b9b1efe96c",
+      "plugin/verifier.py": "2212b5a2f37b5805d4b93a8efd06561a3d0e6c7f1f14e0237536c8a1448eda3c",
+      "runtime/model.py": "08ad5986b19c76bfe4722e6926ba6ed574b22622a54df9e058fccef7d33372ba",
+      "runtime/config.py": "86fc57cba4a76d56bab24b5f5fa975691000714dc92ea7a685e49dd729fb9f57",
+      "inference/providers.py": "e2ec7d3299514c4fb0da354219d52d4599334b7f7737fb570e588ac546d79022",
+      "inference/backends/sglang.py": "d13e1aadbea591c58fe04f7dab0c578257da4e81d39170162b41ee42ad048da4",
+      "profiler/__init__.py": "fc43e642787a4858664bdc34eace6837d2d5c354a5753936dd49825509caa0a7"
+    },
+    "selected_source_sha256": "1aaf0e71527189e29f8fd4d3689da00d6503e3ca76bc9740bae8412d6755264f"
+  },
+  "config_sha256": "41ddfb3ea56d571590262a00c8257b0175256ffd5a6b2de4dd1b784d3780d753",
+  "source_files": {
+    "comparison.py": "c06e2517fcfbe48c897d1a23a1413911ab38425f9e7bc0d94cd7823c57c9681f",
+    "baseline.py": "e5d6c1112e689955a8105fb8f18a5681df4ae06a18d3e396e1e13a05630503ae",
+    "history.py": "77b83142f98305c75eb75018a16e031c09c0b697df4e6f68b53e8dfe623773c2",
+    "openrouter_gateway.py": "0a81512038f76469692022ab26cc53426e6ddd3e3b06ad1096b3755513907936"
+  },
+  "gateway_metadata": {
+    "provider": "OpenRouter",
+    "base_url": "https://openrouter.ai/api/v1",
+    "model_metadata": {
+      "id": "google/gemini-2.5-flash-lite",
+      "canonical_slug": "google/gemini-2.5-flash-lite",
+      "context_length": 1048576,
+      "pricing": {
+        "prompt": "0.0000001",
+        "completion": "0.0000004",
+        "image": "0.0000001",
+        "audio": "0.0000003",
+        "input_audio_cache": "0.00000003",
+        "web_search": "0.014",
+        "internal_reasoning": "0.0000004",
+        "input_cache_read": "0.00000001",
+        "input_cache_write": "0.0000000833333333333333"
+      },
+      "top_provider": {
+        "context_length": 1048576,
+        "max_completion_tokens": 65535,
+        "is_moderated": false
+      },
+      "supported_parameters": [
+        "include_reasoning",
+        "max_tokens",
+        "reasoning",
+        "response_format",
+        "seed",
+        "stop",
+        "structured_outputs",
+        "temperature",
+        "tool_choice",
+        "tools",
+        "top_p"
+      ]
+    },
+    "run_budget_usd": "0.50",
+    "required_key_cap_usd": "0.50",
+    "provider_key_reset_allowed": false,
+    "platform_experiment": false,
+    "budget_policy": {
+      "id": "monotonic-budget-bounded-key-reread/v1",
+      "rollback_retry_delays_s": [
+        1,
+        2,
+        4
+      ],
+      "maximum_additional_key_reads": 3,
+      "monotonic_highwater_required": true,
+      "initial_usage_and_prior_checks_preserved": true,
+      "persistent_rollback_action": "pause_before_dispatch",
+      "paid_request_retries_added": 0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "pc-coverage-timeline",
+      "plugin": "pc-coverage-timeline",
+      "task": "resolve-coverage",
+      "input": "inputs/pc-coverage-timeline.json",
+      "arguments": {
+        "policies": [
+          {
+            "policy_id": "P",
+            "version_id": "v1",
+            "category": "health",
+            "effective_from": "2026-01-01",
+            "effective_to": "2026-07-01",
+            "terms": {
+              "deductible_cents": 10000,
+              "coinsurance_bps": 2000,
+              "limit_cents": 100000
+            }
+          },
+          {
+            "policy_id": "P",
+            "version_id": "v2",
+            "category": "health",
+            "effective_from": "2026-07-01",
+            "effective_to": null,
+            "terms": {
+              "deductible_cents": 20000,
+              "coinsurance_bps": 1500,
+              "limit_cents": 200000
+            }
+          }
+        ],
+        "endorsements": [
+          {
+            "endorsement_id": "e1",
+            "policy_id": "P",
+            "category": "health",
+            "effective_from": "2026-06-01",
+            "effective_to": "2026-08-01",
+            "overrides": [
+              {
+                "field": "deductible_cents",
+                "value": 5000
+              }
+            ]
+          },
+          {
+            "endorsement_id": "e2",
+            "policy_id": "P",
+            "category": "health",
+            "effective_from": "2026-07-01",
+            "effective_to": null,
+            "overrides": [
+              {
+                "field": "limit_cents",
+                "value": 120000
+              }
+            ]
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "before",
+            "policy_id": "P",
+            "category": "health",
+            "event_date": "2026-06-30"
+          },
+          {
+            "claim_id": "boundary",
+            "policy_id": "P",
+            "category": "health",
+            "event_date": "2026-07-01"
+          },
+          {
+            "claim_id": "missing",
+            "policy_id": "Q",
+            "category": "health",
+            "event_date": "2026-07-01"
+          }
+        ]
+      },
+      "input_sha256": "8de78a1690624d66ad7370283c8cda922b197c6fca29365ca103fec1a92334de",
+      "plugin_source_sha256": "b96b1f177dcf4052c500c9b27df5e39e969e7495a3fd15e96a780c74b27bec86"
+    },
+    {
+      "case_id": "pc-claim-allocation",
+      "plugin": "pc-claim-allocation",
+      "task": "allocate-claims",
+      "input": "inputs/pc-claim-allocation.json",
+      "arguments": {
+        "claims": [
+          {
+            "claim_id": "health",
+            "category": "health",
+            "line_items": [
+              {
+                "line_id": "visit",
+                "billed_cents": 20000,
+                "allowed_cents": 18000
+              },
+              {
+                "line_id": "lab",
+                "billed_cents": 5000,
+                "allowed_cents": 2000
+              }
+            ],
+            "deductible_cents": 10000,
+            "deductible_used_cents": 6000,
+            "coinsurance_bps": 2000,
+            "limit_cents": 10000
+          },
+          {
+            "claim_id": "auto",
+            "category": "auto",
+            "line_items": [
+              {
+                "line_id": "repair",
+                "billed_cents": 25000,
+                "allowed_cents": 20000
+              }
+            ],
+            "deductible_cents": 5000,
+            "deductible_used_cents": 0,
+            "coinsurance_bps": 0,
+            "limit_cents": 50000
+          }
+        ]
+      },
+      "input_sha256": "7728f163734c54c0b1dfd878df7ce38d5c3ae842a3c4a570e662d3b18aae715c",
+      "plugin_source_sha256": "082ed55f806da05c07213a920f1f27796c541df0ea2ee7506c5e84f368bb6d07"
+    },
+    {
+      "case_id": "pc-payment-ledger",
+      "plugin": "pc-payment-ledger",
+      "task": "reconcile-ledger",
+      "input": "inputs/pc-payment-ledger.json",
+      "arguments": {
+        "as_of": "2026-11-02",
+        "claims": [
+          {
+            "claim_id": "a",
+            "expected_cents": 1000
+          },
+          {
+            "claim_id": "b",
+            "expected_cents": 0
+          }
+        ],
+        "events": [
+          {
+            "event_id": "p1",
+            "claim_id": "a",
+            "posted_on": "2026-11-01",
+            "kind": "payment",
+            "amount_cents": 300,
+            "reverses_id": ""
+          },
+          {
+            "event_id": "p1",
+            "claim_id": "a",
+            "posted_on": "2026-11-01",
+            "kind": "payment",
+            "amount_cents": 300,
+            "reverses_id": ""
+          },
+          {
+            "event_id": "p2",
+            "claim_id": "a",
+            "posted_on": "2026-11-01",
+            "kind": "payment",
+            "amount_cents": 200,
+            "reverses_id": ""
+          },
+          {
+            "event_id": "p3",
+            "claim_id": "a",
+            "posted_on": "2026-11-03",
+            "kind": "payment",
+            "amount_cents": 100,
+            "reverses_id": ""
+          }
+        ]
+      },
+      "input_sha256": "c8c7ac2ace9078878e228ae487da27b7b9c3b30b43bcb727bf51628dc9cad72e",
+      "plugin_source_sha256": "b185408045524d12566d227cd28229908bb32cf39bfbd2b4ff6a7e4b33dca444"
+    },
+    {
+      "case_id": "pc-evidence-audit",
+      "plugin": "pc-evidence-audit",
+      "task": "audit-evidence",
+      "input": "inputs/pc-evidence-audit.json",
+      "arguments": {
+        "documents": [
+          {
+            "document_id": "policy",
+            "pages": [
+              {
+                "page": 1,
+                "text": "deductible=100\nlimit=900\nPolicy summary"
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "fact_id": "ok",
+            "document_id": "policy",
+            "page": 1,
+            "key": "deductible",
+            "value": "100",
+            "quote": "deductible=100"
+          },
+          {
+            "fact_id": "missing-doc",
+            "document_id": "absent",
+            "page": 1,
+            "key": "deductible",
+            "value": "100",
+            "quote": "deductible=100"
+          },
+          {
+            "fact_id": "missing-page",
+            "document_id": "policy",
+            "page": 2,
+            "key": "deductible",
+            "value": "100",
+            "quote": "deductible=100"
+          },
+          {
+            "fact_id": "no-quote",
+            "document_id": "policy",
+            "page": 1,
+            "key": "deductible",
+            "value": "100",
+            "quote": ""
+          },
+          {
+            "fact_id": "invented",
+            "document_id": "policy",
+            "page": 1,
+            "key": "deductible",
+            "value": "100",
+            "quote": "deductible=101"
+          },
+          {
+            "fact_id": "wrong-key",
+            "document_id": "policy",
+            "page": 1,
+            "key": "limit",
+            "value": "100",
+            "quote": "deductible=100"
+          },
+          {
+            "fact_id": "wrong-value",
+            "document_id": "policy",
+            "page": 1,
+            "key": "deductible",
+            "value": "101",
+            "quote": "deductible=100"
+          },
+          {
+            "fact_id": "prose",
+            "document_id": "policy",
+            "page": 1,
+            "key": "deductible",
+            "value": "100",
+            "quote": "Policy summary"
+          }
+        ]
+      },
+      "input_sha256": "c0572c72ca4511f937537b2298cb93be103899beae5762bf9a5d1268b2f2db1d",
+      "plugin_source_sha256": "1b62b5a23e1fc815c8e8c92640d16efb0a853b6986ca90489c13d235de9cdc22"
+    },
+    {
+      "case_id": "pc-recheck-planner",
+      "plugin": "pc-recheck-planner",
+      "task": "plan-rechecks",
+      "input": "inputs/pc-recheck-planner.json",
+      "arguments": {
+        "nodes": [
+          {
+            "id": "amount",
+            "dependencies": [],
+            "input_fields": [
+              "claim",
+              "policy"
+            ],
+            "cached": true
+          },
+          {
+            "id": "balance",
+            "dependencies": [
+              "amount"
+            ],
+            "input_fields": [
+              "payments"
+            ],
+            "cached": true
+          },
+          {
+            "id": "report",
+            "dependencies": [
+              "balance"
+            ],
+            "input_fields": [],
+            "cached": true
+          }
+        ],
+        "changed_fields": [
+          "payments"
+        ]
+      },
+      "input_sha256": "7312d7b8be583c0a59e0765856702b4e4ade14b35fba9fc9e90c160cc26af9ac",
+      "plugin_source_sha256": "30fa9fdd54ca8f257c07b0705d9424f0d0931394b2fcebbf8c9deef8fa570595"
+    }
+  ]
+}

@@ -40,10 +40,10 @@ install:
 	"$(UV)" sync --frozen --python 3.12 --project .
 
 test:
-	$(RUN) -m pytest final/tests final/report/test_analysis.py -q
+	$(RUN) -m pytest final/tests final/recovery/tests final/report/test_analysis.py -q
 
 lint:
-	$(RUN) -m ruff check final/experiment final/tools final/tests final/report/test_analysis.py
+	$(RUN) -m ruff check final/experiment final/recovery/v3 final/recovery/tests final/recovery/audit_v3.py final/tools final/tests final/report/test_analysis.py
 
 analyze:
 	@test -n "$(PRIMARY_RUN)" || { printf '%s\n' 'Set PRIMARY_RUN to a complete real comparison collection; no placeholder results are generated.' >&2; exit 2; }
