@@ -37,6 +37,21 @@ def test_statistics_distinguish_sample_sd_from_single_observation():
     assert A.stats([None, 20]) == {"n": 1, "missing": 1, "mean": 20, "sample_sd": None, "min": 20, "max": 20}
 
 
+@pytest.mark.parametrize("values,mean_text,range_text", [
+    ([0, 0, 0, None, None], "0 (n=3/5)", "0 to 0 (n=3/5)"),
+    ([0, 0, 0, 0, None], "0 (n=4/5)", "0 to 0 (n=4/5)"),
+    ([None] * 5, "N/A (n=0/5)", "N/A (n=0/5)"),
+    ([10, 20, None, None, None], "15 (n=2/5)", "10 to 20 (n=2/5)"),
+    ([0] * 5, "0", "0 to 0"),
+])
+def test_appendix_token_means_and_ranges_show_known_counts(values, mean_text, range_text):
+    summary = A.stats(values)
+    before = copy.deepcopy(summary)
+    assert B.known_mean(summary, 0) == mean_text
+    assert B.known_range(summary, 0) == range_text
+    assert summary == before  # Formatting never fills missing values or changes statistics.
+
+
 def synthetic_record(arm, index, tokens, success=True):
     # Deliberately synthetic unit fixture; never written into final/evidence.
     usage = A.usage_from_calls([{"usage": {field: tokens for field in A.FIELDS}}])

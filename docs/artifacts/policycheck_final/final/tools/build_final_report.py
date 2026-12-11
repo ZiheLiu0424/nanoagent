@@ -71,6 +71,20 @@ def mean_sd(summary, digits=1):
     return number(summary["mean"], digits) + suffix + missing
 
 
+def known_observation_suffix(summary):
+    return f" (n={summary['n']}/{summary['n'] + summary['missing']})" if summary["missing"] else ""
+
+
+def known_mean(summary, digits=1):
+    return number(summary["mean"], digits) + known_observation_suffix(summary)
+
+
+def known_range(summary, digits=1):
+    value = ("N/A" if summary["min"] is None or summary["max"] is None else
+             f"{number(summary['min'], digits)} to {number(summary['max'], digits)}")
+    return value + known_observation_suffix(summary)
+
+
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -669,6 +683,10 @@ def build(analysis_path, metadata_path, output):
     h("Appendix C. Integrity and Metric Ranges")
     p("Dataset manifest SHA-256: " + hashlib.sha256((ROOT / "final/datasets/manifest.json").read_bytes()).hexdigest(), "SmallFinal")
     p("Audited analysis SHA-256: " + hashlib.sha256(analysis_path.read_bytes()).hexdigest(), "SmallFinal")
+    p("Ranges use only observations with complete, known measurements for that metric, including unsuccessful "
+      "executions when their measurements are available. A full-sequence token total is unknown if any request "
+      "within it lacks total usage. Where values are missing, n=k/5 identifies the known sequence observations; "
+      "N/A means none are known. Unknown measurements are not replaced by zero.")
     for model in analysis["models"]:
         p("Model: " + escape(model), "SmallFinal")
         rows = []
@@ -678,14 +696,16 @@ def build(analysis_path, metadata_path, output):
             for arm in ("baseline", "modified"):
                 metrics = g["arms"][arm]["metrics"]
                 rows.append([LABELS[g["plugin"]], arm,
-                             f"{number(metrics['total_tokens']['min'], 0)} to {number(metrics['total_tokens']['max'], 0)}",
-                             f"{number(metrics['wall_s']['min'], 2)} to {number(metrics['wall_s']['max'], 2)}"])
+                             known_range(metrics["total_tokens"], 0), known_range(metrics["wall_s"], 2)])
         table(["Task", "Arm", "Token range", "Seconds range"], rows, [120, 85, 160, 163])
 
     h("Appendix D. Request-Type Diagnostics")
     p("Matched-request diagnostics retain all five positions of each role across trials. Cold and changed requests "
-      "show the miss path, while repeats expose reuse. Means below include unsuccessful attempts. These role means "
-      "are diagnostic; the primary comparison remains the complete sequence including warm-up.")
+      "show the miss path, while repeats expose reuse. Latency means and success denominators include all five "
+      "requests per role, including unsuccessful attempts. Token means use only requests with known total usage. "
+      "For missing token measurements, n=k/5 states the known count; N/A indicates no known values. A zero mean "
+      "with n below 5 describes only the known subset and does not assign zero to the remaining requests. These "
+      "role means are diagnostic; the primary comparison remains the complete sequence including warm-up.")
     for model in analysis["models"]:
         p("Model: " + escape(model), "SmallFinal")
         rows = []
@@ -696,9 +716,9 @@ def build(analysis_path, metadata_path, output):
                 if set(pair) != {"baseline", "modified"}:
                     raise ValueError("missing request-role diagnostics")
                 a, b = pair["baseline"], pair["modified"]
-                rows.append([LABELS[plugin], role.replace("_", " "), number(a["total_tokens"]["mean"], 0),
-                             number(b["total_tokens"]["mean"], 0), number(a["wall_s"]["mean"], 2),
-                             number(b["wall_s"]["mean"], 2), f"{a['successes']}/{a['n']}; {b['successes']}/{b['n']}"])
+                rows.append([LABELS[plugin], role.replace("_", " "), known_mean(a["total_tokens"], 0),
+                             known_mean(b["total_tokens"], 0), known_mean(a["wall_s"], 2),
+                             known_mean(b["wall_s"], 2), f"{a['successes']}/{a['n']}; {b['successes']}/{b['n']}"])
         table(["Task", "Role", "Base tokens", "Reuse tokens", "Base s", "Reuse s", "Success B;R"],
               rows, [92, 92, 75, 75, 58, 58, 78])
 

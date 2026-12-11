@@ -31,7 +31,7 @@
   ],
   "pull_request_status": "Open; ready for review; not merged.",
   "reproduction_url": null,
-  "reproduction_status": "Revision 2 code/evidence prepared; publication pending at this snapshot. The earlier versioned release remains unchanged.",
+  "reproduction_status": "Revision 3 is being prepared to clarify known-observation denominators in the report appendix; revision 2 and its raw data remain preserved. Publication confirmation follows verification.",
   "pull_request_scope": "Core harness example files; full datasets, experiment evidence, analysis and PDF tools are distributed separately.",
   "code_checkin_note": "The complete evaluation workbench and mandatory offline fixtures are maintained on the fork evaluation branch. Upstream PR 62 contains the unchanged four-file core history example. The revision adds a separately frozen 210-position Gemini compatibility comparison and retains the original RUSH collection and 32-position interrupted probe. The PDF remains a separate local Canvas deliverable.",
   "session_recovery_notes": [
